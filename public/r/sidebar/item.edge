@@ -1,0 +1,65 @@
+@let(href = $props.get('href') || null)
+@let(icon = $props.get('icon') || null)
+@let(iconVariant = $props.get('iconVariant') || 'outline')
+@let(iconTrailing = $props.get('iconTrailing') || null)
+@let(iconDot = $ui.bool($props.get('iconDot')))
+@let(current = $ui.bool($props.get('current')))
+@let(accent = $props.get('accent') === undefined ? true : $ui.bool($props.get('accent')))
+@let(badge = $props.get('badge') || null)
+@let(badgeColor = $props.get('badgeColor') || null)
+@let(content = await $slots.main())
+@let(tagName = href ? 'a' : 'button')
+
+@let(styles = $ui.variants({
+  slots: {
+    base: 'relative my-px flex h-8 w-full items-center gap-3 rounded-lg border border-transparent px-3 py-0 text-start text-ui-muted-fg transition in-data-ui-sidebar-on-mobile:h-10 in-data-ui-sidebar-collapsed-desktop:w-10 in-data-ui-sidebar-collapsed-desktop:justify-center',
+    icon: 'size-4 shrink-0 [[data-ui-sidebar-item]:hover_&]:text-current [[data-ui-sidebar-item][data-current]_&]:text-current',
+    dot: 'absolute -end-0.5 -top-0.5 size-1.5 rounded-full bg-ui-muted-fg',
+    text: 'flex-1 truncate text-sm font-medium in-data-ui-sidebar-collapsed-desktop:not-in-data-ui-sidebar-group-dropdown:hidden',
+    trailing: 'size-4 shrink-0 in-data-ui-sidebar-collapsed-desktop:not-in-data-ui-sidebar-group-dropdown:hidden',
+  },
+  variants: {
+    accent: { true: '', false: '' },
+    current: { true: '', false: '' },
+  },
+  compoundVariants: [
+    { accent: true, current: true, class: { base: 'data-current:bg-ui-bg data-current:text-ui-primary data-current:ring-1 data-current:ring-ui-border' } },
+    { accent: false, current: true, class: { base: 'data-current:bg-ui-bg data-current:text-ui-fg data-current:ring-1 data-current:ring-ui-border' } },
+    { accent: true, current: false, class: { base: 'hover:bg-ui-muted hover:text-ui-fg' } },
+    { accent: false, current: false, class: { base: 'hover:text-ui-fg' } },
+  ],
+  defaultVariants: { accent: true, current: false },
+}))
+
+@let(parts = styles({ accent, current }))
+
+<{{ tagName }}
+  data-ui-component
+  data-ui-sidebar-item
+  {{
+    $props.except(['href', 'icon', 'iconVariant', 'iconTrailing', 'iconDot', 'current', 'accent', 'badge', 'badgeColor', 'tooltip', 'tooltipPosition', 'tooltipKbd', 'class'])
+      .mergeIf(href, { href })
+      .mergeIf(!href, { type: 'button' })
+      .mergeIf(current, { 'data-current': true })
+      .merge({ class: parts.base({ class: $props.get('class') }) })
+      .toAttrs()
+  }}
+>
+  @if(icon)
+    <span class="relative shrink-0">
+      @svg($ui.iconName(icon), { class: parts.icon(), variant: iconVariant })
+      @if(iconDot)
+        <span class="{{ parts.dot() }}"></span>
+      @end
+    </span>
+  @end
+  @if(content?.trim())
+    <span class="{{ parts.text() }}" data-content>{{{ content }}}</span>
+  @end
+  @if(iconTrailing)
+    @svg($ui.iconName(iconTrailing), { class: parts.trailing(), variant: iconVariant })
+  @end
+  @if(badge)
+    <ui::navlist.badge color="{{ badgeColor }}">{{ badge }}</ui::navlist.badge>
+  @end
+</{{ tagName }}>

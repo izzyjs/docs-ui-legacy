@@ -1,0 +1,8 @@
+@let(as = $props.get('as') || null)
+@if(as === 'button')
+  <button {{ $props.except(['as']).merge({ type: 'button' }).toAttrs() }}>
+    {{{ await $slots.main() }}}
+  </button>
+@else
+  <div {{ $props.except(['as']).toAttrs() }}>{{{ await $slots.main() }}}</div>
+@end

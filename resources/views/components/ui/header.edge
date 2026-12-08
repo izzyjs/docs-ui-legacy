@@ -1,0 +1,43 @@
+@let(sticky = $ui.bool($props.get('sticky')))
+@let(container = $ui.bool($props.get('container')))
+@let(styles = $ui.variants({
+  slots: {
+    base: '[grid-area:header] z-10 min-h-14',
+    container: 'mx-auto w-full h-full [:where(&)]:max-w-7xl px-6 lg:px-8 flex items-center',
+  },
+  variants: {
+    sticky: {
+      true: { base: '' },
+      false: { base: '' },
+    },
+    container: {
+      true: { base: '' },
+      false: { base: 'flex items-center px-6 lg:px-8' },
+    },
+  },
+  defaultVariants: { sticky: false, container: false },
+}))
+@let(parts = styles({ sticky, container }))
+
+<header
+  data-ui-header
+  {{
+    $props
+      .except(['sticky', 'container', 'class'])
+      .merge({
+        class: parts.base({ class: $props.get('class') }),
+      })
+      .mergeIf(sticky, {
+        'x-data': true,
+        'x-bind:style':
+          "{ position: 'sticky', top: $el.offsetTop + 'px', 'max-height': 'calc(100vh - ' + $el.offsetTop + 'px)' }",
+      })
+      .toAttrs()
+  }}
+>
+  @if(container)
+    <div class="{{ parts.container() }}">{{{ await $slots.main() }}}</div>
+  @else
+    {{{ await $slots.main() }}}
+  @end
+</header>

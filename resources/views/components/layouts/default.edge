@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    @!site.head({ title, description })
+  </head>
+  {{--
+    The registry's layout components each target a named grid area and none of
+    them declares the template, so the shell owns exactly this one rule.
+  --}}
+  <body
+    class="grid min-h-screen grid-cols-1 [grid-template-areas:'header''main''footer'] [grid-template-rows:auto_1fr_auto] bg-ui-bg text-ui-fg antialiased"
+  >
+    <a
+      href="#content"
+      class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-ui-sm focus:bg-ui-bg focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:shadow-ui-md focus:ring-1 focus:ring-ui-border"
+    >
+      Skip to content
+    </a>
+
+    @!site.header({ sidebar: false })
+
+    <ui::main id="content" class="p-0">
+      {{{ await $slots.main() }}}
+    </ui::main>
+
+    @!site.footer()
+
+    @livewireScripts
+  </body>
+</html>

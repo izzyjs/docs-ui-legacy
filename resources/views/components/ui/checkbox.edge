@@ -1,0 +1,74 @@
+@let(variant = $props.get('variant') || 'default')
+@let(allProps = $ui.props.all())
+@let(wireModelEntry = Object.entries(allProps).find(([key]) => key.startsWith('wire:model')))
+@let(name = $props.get('name') ?? (wireModelEntry ? wireModelEntry[1] : null))
+@let(showName = $props.get('name') !== undefined)
+@let(indeterminate = $ui.bool($props.get('indeterminate')))
+@let(checked = $ui.bool($props.get('checked')))
+@let(componentProps = [
+  'variant',
+  'name',
+  'label',
+  'description',
+  'indeterminate',
+  'checked',
+  'class',
+])
+@let(fieldProps = {
+  name,
+  label: $props.get('label') || null,
+  description: $props.get('description') || null,
+  ...$ui.scopedProps('field', componentProps),
+  ...$ui.scopedProps('label', componentProps),
+  ...$ui.scopedProps('description', componentProps),
+  ...$ui.scopedProps('error', componentProps),
+})
+@let(styles = $ui.variants({
+  slots: {
+    base: 'relative mt-px flex size-[1.125rem] shrink-0 items-center justify-center rounded-[.3rem] border border-ui-border bg-ui-bg text-ui-fg shadow-xs transition has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-75 has-[:checked]:border-ui-primary has-[:checked]:bg-ui-primary has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ui-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-ui-bg',
+    input: 'peer absolute inset-0 cursor-pointer opacity-0',
+    check: 'hidden size-3 text-ui-primary-fg peer-checked:block',
+    minus: 'hidden size-3 text-ui-primary-fg',
+  },
+  variants: {
+    variant: { default: '' },
+    indeterminate: {
+      true: {
+        base: 'border-ui-primary bg-ui-primary',
+        check: 'hidden!',
+        minus: 'block',
+      },
+      false: '',
+    },
+  },
+  defaultVariants: { variant: 'default', indeterminate: false },
+}))
+@let(parts = styles({ variant, indeterminate }))
+@component('ui::with-inline-field', fieldProps)
+  <span
+    data-ui-checkbox
+    {{
+      $props
+        .only(['class'])
+        .merge({ class: parts.base({ class: $props.get('class') }) })
+        .mergeIf(checked, { 'data-checked': true })
+        .mergeIf(indeterminate, { 'data-indeterminate': true })
+        .toAttrs()
+    }}
+  >
+    <input
+      data-ui-control
+      type="checkbox"
+      {{
+        $props
+          .except(componentProps)
+          .merge({ class: parts.input() })
+          .mergeIf(showName, { name })
+          .mergeIf(checked, { checked: true })
+          .toAttrs()
+      }}
+    />
+    @svg('ph:check-bold', { class: parts.check() })
+    @svg('ph:minus-bold', { class: parts.minus() })
+  </span>
+@end

@@ -1,0 +1,74 @@
+@let(heading = $props.get('heading') || null)
+@let(expandable = $ui.bool($props.get('expandable')))
+@let(expanded = $props.get('expanded') === undefined ? true : $ui.bool($props.get('expanded')))
+@let(styles = $ui.variants({
+  slots: {
+    base: 'block space-y-[2px]',
+    button:
+      'w-full h-10 lg:h-8 flex items-center group/disclosure-button mb-[2px] rounded-lg hover:bg-zinc-800/5 dark:hover:bg-white/[7%] text-zinc-500 hover:text-zinc-800 dark:text-white/80 dark:hover:text-white',
+    heading: 'px-3 py-2 text-sm text-zinc-400 font-medium leading-none',
+    body: 'relative hidden data-open:block space-y-[2px] ps-7',
+    border: 'absolute inset-y-[3px] w-px bg-zinc-200 dark:bg-white/30 start-0 ms-4',
+  },
+}))
+@let(parts = styles())
+@if(expandable && heading)
+  <ui-disclosure
+    data-ui-navlist-group
+    {{
+      $props
+        .except(['heading', 'expandable', 'expanded', 'class'])
+        .mergeIf(expanded, { open: true })
+        .merge({ class: 'group/disclosure ' + parts.base({ class: $props.get('class') }) })
+        .toAttrs()
+    }}
+  >
+    <button type="button" class="{{ parts.button() }}">
+      <div class="ps-3 pe-4">
+        @svg('ph:caret-down', {
+          class: 'size-3! hidden group-data-open/disclosure-button:block',
+        })
+        @svg('ph:caret-right', {
+          class: 'size-3! block group-data-open/disclosure-button:hidden rtl:rotate-180',
+        })
+      </div>
+      <span class="text-sm font-medium leading-none">{{ heading }}</span>
+    </button>
+    @if(expanded)
+      <div class="{{ parts.body() }}" data-open>
+        <div class="{{ parts.border() }}"></div>
+        {{{ await $slots.main() }}}
+      </div>
+    @else
+      <div class="{{ parts.body() }}">
+        <div class="{{ parts.border() }}"></div>
+        {{{ await $slots.main() }}}
+      </div>
+    @end
+  </ui-disclosure>
+@elseif(heading)
+  <div
+    data-ui-navlist-group
+    {{
+      $props
+        .except(['heading', 'expandable', 'expanded', 'class'])
+        .merge({ class: parts.base({ class: $props.get('class') }) })
+        .toAttrs()
+    }}
+  >
+    <div class="{{ parts.heading() }}">{{ heading }}</div>
+    <div>{{{ await $slots.main() }}}</div>
+  </div>
+@else
+  <div
+    data-ui-navlist-group
+    {{
+      $props
+        .except(['heading', 'expandable', 'expanded', 'class'])
+        .merge({ class: parts.base({ class: $props.get('class') }) })
+        .toAttrs()
+    }}
+  >
+    {{{ await $slots.main() }}}
+  </div>
+@end

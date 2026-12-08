@@ -1,0 +1,32 @@
+@let(size = $props.get('size') || 'base')
+@let(animate = $props.get('animate') || null)
+@let(styles = $ui.variants({
+  base: 'w-full group-data-[animate=pulse]/skeleton:animate-pulse group-data-[animate=shimmer]/skeleton:relative group-data-[animate=shimmer]/skeleton:overflow-hidden group-data-[animate=shimmer]/skeleton:isolate group-data-[animate=shimmer]/skeleton:[--ui-shimmer-color:white] dark:group-data-[animate=shimmer]/skeleton:[--ui-shimmer-color:var(--color-zinc-900)] group-data-[animate=shimmer]/skeleton:before:absolute group-data-[animate=shimmer]/skeleton:before:inset-0 group-data-[animate=shimmer]/skeleton:before:-translate-x-full group-data-[animate=shimmer]/skeleton:before:z-10 group-data-[animate=shimmer]/skeleton:before:animate-[ui-shimmer_2s_infinite] group-data-[animate=shimmer]/skeleton:before:bg-gradient-to-r group-data-[animate=shimmer]/skeleton:before:from-transparent group-data-[animate=shimmer]/skeleton:before:via-[var(--ui-shimmer-color)]/50 dark:group-data-[animate=shimmer]/skeleton:before:via-[var(--ui-shimmer-color)]/50 group-data-[animate=shimmer]/skeleton:before:to-transparent',
+  variants: {
+    size: {
+      base: 'h-5 py-[3px]',
+      lg: 'h-6 py-[2px]',
+    },
+    animate: {
+      pulse: 'animate-pulse',
+      false: '',
+      shimmer:
+        'relative overflow-hidden isolate [--ui-shimmer-color:white] dark:[--ui-shimmer-color:var(--color-zinc-900)] before:absolute before:inset-0 before:-translate-x-full before:z-10 before:animate-[ui-shimmer_2s_infinite] before:bg-gradient-to-r before:from-transparent before:via-[var(--ui-shimmer-color)]/50 dark:before:via-[var(--ui-shimmer-color)]/50 before:to-transparent',
+    },
+  },
+  defaultVariants: { size: 'base', animate: null },
+}))
+
+<div
+  data-ui-skeleton-line
+  {{
+    $props
+      .except(['size', 'animate', 'class'])
+      .merge({
+        class: styles({ size, animate, class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  <div class="h-full w-full rounded bg-zinc-400/20">{{{ await $slots.main() }}}</div>
+</div>

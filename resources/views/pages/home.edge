@@ -1,0 +1,511 @@
+{{--
+  THESIS: A developer-first marketing surface for Izzy UI that establishes credibility through real Edge component demonstrations and clear architectural positioning before commercial tiers.
+  OWN-WORLD: Geist + Geist Mono, restrained zinc-50/zinc-950 foundation, focused orange-600/700 brand accents (--ui-primary), crisp hairline borders, subtle elevation shadows, real component previews.
+  STORY: What is Izzy UI (Edge components for AdonisJS Livewire) -> Code ownership -> Interactive components -> Product philosophy -> CLI-to-code progression -> Free & Pro tiers -> Direct action.
+  FIRST VIEWPORT: Centered hero with stack badge, high-contrast headline emphasizing code ownership, live terminal install snippet with copy interaction, primary/secondary CTAs, and quiet trust claims.
+  FORM: 7-section structured developer landing page with responsive bento gallery.
+  FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+--}}
+
+@layouts.default({
+  description: 'Source-first Edge components for AdonisJS. Install the source, own the code, and ship with browser primitives and optional Livewire reactivity.',
+})
+  {{-- =====================================================================
+       1. HERO SECTION
+       ===================================================================== --}}
+  <section class="relative mx-auto max-w-6xl px-6 pt-16 pb-20 text-center sm:pt-24 sm:pb-28 lg:pt-32 lg:pb-32">
+    <div class="inline-flex items-center">
+      <ui::badge size="sm" color="orange" variant="outline" class="font-medium">
+        Source-first components for AdonisJS
+      </ui::badge>
+    </div>
+
+    <ui::heading level="1" size="xl" class="mx-auto mt-6 max-w-4xl text-4xl font-bold tracking-tight text-ui-fg sm:text-6xl lg:text-7xl">
+      Install the source. Shape it
+      <span class="block text-ui-primary">for your application.</span>
+    </ui::heading>
+
+    <ui::text size="lg" class="mx-auto mt-6 max-w-2xl text-lg text-ui-fg-muted sm:text-xl">
+      Source-first Edge components you install, read, and own. Browser primitives handle interactive behavior. A CLI-driven workflow that puts the code in your hands — with optional Livewire reactivity when you need it.
+    </ui::text>
+
+    <div class="mx-auto mt-8 max-w-md text-start">
+      <ui::input.group>
+        <ui::input.group.prefix class="font-mono text-ui-fg-subtle">$</ui::input.group.prefix>
+        <ui::input value="node ace ui:add button" readonly class="font-mono text-sm" />
+        <ui::input.group.suffix>
+          <ui::input.copyable aria-label="Copy the install snippet" />
+        </ui::input.group.suffix>
+      </ui::input.group>
+    </div>
+
+    <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <ui::button href="{{ route('docs.index') }}" variant="primary" size="base" iconTrailing="ph:arrow-right" class="w-full sm:w-auto">
+        Browse components
+      </ui::button>
+      <ui::button href="{{ route('docs.show', { section: 'guides', slug: 'installation' }) }}" variant="outline" size="base" class="w-full sm:w-auto">
+        Get started
+      </ui::button>
+    </div>
+
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-ui-fg-subtle sm:gap-6 sm:text-sm">
+      <span>Source-first</span>
+      <span class="text-ui-border">·</span>
+      <span>Browser primitives</span>
+      <span class="text-ui-border">·</span>
+      <span>CLI-driven</span>
+    </div>
+  </section>
+
+  {{-- =====================================================================
+       2. COMPONENT SHOWCASE (BENTO GALLERY)
+       ===================================================================== --}}
+  <section class="border-t border-ui-border bg-ui-bg-subtle/50 py-20 lg:py-28">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="text-center">
+        <ui::heading level="2" size="xl" class="text-3xl font-bold tracking-tight text-ui-fg sm:text-4xl">
+          Everything you need
+        </ui::heading>
+        <ui::text size="lg" class="mx-auto mt-3 max-w-xl text-ui-fg-muted">
+          Built for real applications. Crafted with pure Edge templates and Livewire reactivity.
+        </ui::text>
+      </div>
+
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {{-- Card 1: Buttons --}}
+        <ui::card class="flex flex-col justify-between space-y-4 p-6 sm:col-span-2 lg:col-span-2">
+          <div>
+            <div class="flex items-center justify-between">
+              <ui::heading level="3" size="base" class="font-semibold text-ui-fg">Buttons & Actions</ui::heading>
+              <ui::badge size="sm" color="zinc">Button</ui::badge>
+            </div>
+            <ui::text size="sm" class="mt-1 text-ui-fg-muted">Primary, outline, filled, subtle, ghost and danger states with icons and loading protection.</ui::text>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <ui::button variant="primary" iconLeading="ph:sparkle">Primary</ui::button>
+            <ui::button variant="outline">Secondary</ui::button>
+            <ui::button variant="filled">Filled</ui::button>
+            <ui::button variant="ghost">Ghost</ui::button>
+            <ui::button variant="danger" iconLeading="ph:trash">Delete</ui::button>
+          </div>
+        </ui::card>
+
+        {{-- Card 2: Dropdown --}}
+        <ui::card class="flex flex-col justify-between space-y-4 p-6 sm:col-span-1 lg:col-span-1">
+          <div>
+            <div class="flex items-center justify-between">
+              <ui::heading level="3" size="base" class="font-semibold text-ui-fg">Dropdown Menu</ui::heading>
+              <ui::badge size="sm" color="zinc">Dropdown</ui::badge>
+            </div>
+            <ui::text size="sm" class="mt-1 text-ui-fg-muted">Floating action panels anchored to any trigger.</ui::text>
+          </div>
+          <div class="flex items-center pt-2">
+            <ui::dropdown>
+              @slot('trigger')
+                <ui::button variant="outline" iconTrailing="ph:caret-down">Manage project</ui::button>
+              @end
+              <ui::menu.item icon="ph:pencil-simple">Edit project</ui::menu.item>
+              <ui::menu.item icon="ph:copy">Duplicate</ui::menu.item>
+              <ui::menu.item icon="ph:share-network">Share access</ui::menu.item>
+              <ui::separator />
+              <ui::menu.item icon="ph:archive" variant="danger">Archive</ui::menu.item>
+            </ui::dropdown>
+          </div>
+        </ui::card>
+
+        {{-- Card 3: OTP Input --}}
+        <ui::card class="flex flex-col justify-between space-y-4 p-6 sm:col-span-1 lg:col-span-1">
+          <div>
+            <div class="flex items-center justify-between">
+              <ui::heading level="3" size="base" class="font-semibold text-ui-fg">Passcode Input</ui::heading>
+              <ui::badge size="sm" color="zinc">OTP</ui::badge>
+            </div>
+            <ui::text size="sm" class="mt-1 text-ui-fg-muted">Segmented verification with auto-focus.</ui::text>
+          </div>
+          <div class="pt-2">
+            <ui::otp length="4" label="Two-factor authentication" description="Enter the 4-digit code" />
+          </div>
+        </ui::card>
+
+        {{-- Card 4: Modal Confirmation --}}
+        <ui::card class="flex flex-col justify-between space-y-4 p-6 sm:col-span-1 lg:col-span-2">
+          <div>
+            <div class="flex items-center justify-between">
+              <ui::heading level="3" size="base" class="font-semibold text-ui-fg">Modal Dialog</ui::heading>
+              <ui::badge size="sm" color="zinc">Modal</ui::badge>
+            </div>
+            <ui::text size="sm" class="mt-1 text-ui-fg-muted">Accessible dialogs for focused workflows, confirmations, and alerts.</ui::text>
+          </div>
+          <div class="flex items-center gap-3 pt-2">
+            <ui::modal.trigger name="homepage-demo-modal">
+              <ui::button variant="outline" iconLeading="ph:warning-circle">Open sample modal</ui::button>
+            </ui::modal.trigger>
+
+            <ui::modal name="homepage-demo-modal">
+              <div class="space-y-4 p-6">
+                <ui::heading level="3" size="lg">Delete repository?</ui::heading>
+                <ui::text class="text-ui-fg-muted">
+                  Are you sure you want to delete this repository? This action cannot be undone and will permanently remove all branches and issues.
+                </ui::text>
+                <div class="flex justify-end gap-3 pt-2">
+                  <ui::modal.close>
+                    <ui::button variant="ghost">Cancel</ui::button>
+                  </ui::modal.close>
+                  <ui::button variant="danger">Delete repository</ui::button>
+                </div>
+              </div>
+            </ui::modal>
+          </div>
+        </ui::card>
+
+        {{-- Card 5: Select & Controls --}}
+        <ui::card class="flex flex-col justify-between space-y-4 p-6 sm:col-span-1 lg:col-span-1">
+          <div>
+            <div class="flex items-center justify-between">
+              <ui::heading level="3" size="base" class="font-semibold text-ui-fg">Native Select</ui::heading>
+              <ui::badge size="sm" color="zinc">Select</ui::badge>
+            </div>
+            <ui::text size="sm" class="mt-1 text-ui-fg-muted">Clean select menus with full Edge support.</ui::text>
+          </div>
+          <div class="pt-2">
+            <ui::select label="Stack choice" name="stack" placeholder="Select a framework...">
+              <ui::select.option value="adonis">AdonisJS 7</ui::select.option>
+              <ui::select.option value="livewire">AdonisJS Livewire</ui::select.option>
+              <ui::select.option value="edge">Edge Templates</ui::select.option>
+            </ui::select>
+          </div>
+        </ui::card>
+
+        {{-- Card 6: Interactive Inputs & Badges --}}
+        <ui::card class="flex flex-col justify-between space-y-4 p-6 sm:col-span-1 lg:col-span-2">
+          <div>
+            <div class="flex items-center justify-between">
+              <ui::heading level="3" size="base" class="font-semibold text-ui-fg">Input & Form Controls</ui::heading>
+              <ui::badge size="sm" color="zinc">Input</ui::badge>
+            </div>
+            <ui::text size="sm" class="mt-1 text-ui-fg-muted">Input fields with prefix/suffix addons, copyable values, and validation decoration.</ui::text>
+          </div>
+          <div class="grid gap-3 pt-2 sm:grid-cols-2">
+            <ui::input label="Username" iconLeading="ph:at" placeholder="adalovelace" />
+            <ui::input label="Search components" iconLeading="ph:magnifying-glass" placeholder="Type to filter..." />
+          </div>
+        </ui::card>
+
+        {{-- Card 7: Table (Full Width) --}}
+        <ui::card class="space-y-4 p-6 sm:col-span-2 lg:col-span-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <ui::heading level="3" size="base" class="font-semibold text-ui-fg">Table</ui::heading>
+              <ui::text size="sm" class="mt-0.5 text-ui-fg-muted">Structured tables with column alignments, status badges, and formatted records.</ui::text>
+            </div>
+            <ui::badge size="sm" color="zinc">Table</ui::badge>
+          </div>
+          <div class="overflow-x-auto pt-2">
+            <ui::table>
+              <ui::table.columns>
+                <ui::table.column>Customer</ui::table.column>
+                <ui::table.column>Plan</ui::table.column>
+                <ui::table.column>Status</ui::table.column>
+                <ui::table.column class="text-end">Amount</ui::table.column>
+              </ui::table.columns>
+              <ui::table.rows>
+                <ui::table.row>
+                  <ui::table.cell class="font-medium text-ui-fg">Ada Lovelace</ui::table.cell>
+                  <ui::table.cell>Pro Subscription</ui::table.cell>
+                  <ui::table.cell><ui::badge color="green" size="sm">Active</ui::badge></ui::table.cell>
+                  <ui::table.cell class="text-end font-mono">$199.00</ui::table.cell>
+                </ui::table.row>
+                <ui::table.row>
+                  <ui::table.cell class="font-medium text-ui-fg">Grace Hopper</ui::table.cell>
+                  <ui::table.cell>Team License</ui::table.cell>
+                  <ui::table.cell><ui::badge color="blue" size="sm">Verified</ui::badge></ui::table.cell>
+                  <ui::table.cell class="text-end font-mono">$399.00</ui::table.cell>
+                </ui::table.row>
+                <ui::table.row>
+                  <ui::table.cell class="font-medium text-ui-fg">Margaret Hamilton</ui::table.cell>
+                  <ui::table.cell>Community Free</ui::table.cell>
+                  <ui::table.cell><ui::badge color="zinc" size="sm">Free</ui::badge></ui::table.cell>
+                  <ui::table.cell class="text-end font-mono">$0.00</ui::table.cell>
+                </ui::table.row>
+              </ui::table.rows>
+            </ui::table>
+          </div>
+        </ui::card>
+      </div>
+
+      <div class="mt-10 text-center">
+        <ui::button href="{{ route('docs.index') }}" variant="outline" size="base" iconTrailing="ph:arrow-right">
+          Explore all {{ componentCount }} components
+        </ui::button>
+      </div>
+    </div>
+  </section>
+
+  {{-- =====================================================================
+       3. PRODUCT PHILOSOPHY
+       ===================================================================== --}}
+  <section class="py-20 lg:py-28">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="text-center">
+        <ui::heading level="2" size="xl" class="text-3xl font-bold tracking-tight text-ui-fg sm:text-4xl">
+          How Izzy works.
+        </ui::heading>
+        <ui::text size="lg" class="mx-auto mt-3 max-w-2xl text-ui-fg-muted">
+          No runtime dependency. No opaque package. Just source you control.
+        </ui::text>
+      </div>
+
+      <div class="mt-14 grid gap-8 md:grid-cols-3">
+        <ui::card class="space-y-4 p-8">
+          <div class="inline-flex size-12 items-center justify-center rounded-ui-lg bg-ui-primary/10 text-ui-primary">
+            @svg('ph:code', { class: 'size-6' })
+          </div>
+          <ui::heading level="3" size="lg" class="font-bold text-ui-fg">
+            Own the component.
+          </ui::heading>
+          <ui::text class="leading-relaxed text-ui-fg-muted">
+            The CLI copies component source directly into your project. Read it, modify it, extend it — there is no hidden layer between you and the code.
+          </ui::text>
+        </ui::card>
+
+        <ui::card class="space-y-4 p-8">
+          <div class="inline-flex size-12 items-center justify-center rounded-ui-lg bg-ui-primary/10 text-ui-primary">
+            @svg('ph:file-code', { class: 'size-6' })
+          </div>
+          <ui::heading level="3" size="lg" class="font-bold text-ui-fg">
+            Made for Edge.
+          </ui::heading>
+          <ui::text class="leading-relaxed text-ui-fg-muted">
+            Every component is written in Edge — AdonisJS's native templating engine. Slots, components, and props work the way Edge already works. Nothing extra to learn.
+          </ui::text>
+        </ui::card>
+
+        <ui::card class="space-y-4 p-8">
+          <div class="inline-flex size-12 items-center justify-center rounded-ui-lg bg-ui-primary/10 text-ui-primary">
+            @svg('ph:lightning', { class: 'size-6' })
+          </div>
+          <ui::heading level="3" size="lg" class="font-bold text-ui-fg">
+            Reactive when you need it.
+          </ui::heading>
+          <ui::text class="leading-relaxed text-ui-fg-muted">
+            Interactive behavior is handled by browser primitives — standard HTML, events, and lightweight scripts. Add <code class="font-mono text-xs text-ui-fg">adonisjs-livewire</code> when you need server-driven reactivity, with no client build step.
+          </ui::text>
+        </ui::card>
+      </div>
+    </div>
+  </section>
+
+  {{-- =====================================================================
+       4. INSTALL-TO-INTERFACE
+       ===================================================================== --}}
+  <section class="border-t border-ui-border bg-ui-bg-subtle/50 py-20 lg:py-28">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="text-center">
+        <ui::heading level="2" size="xl" class="text-3xl font-bold tracking-tight text-ui-fg sm:text-4xl">
+          From terminal to component.
+        </ui::heading>
+        <ui::text size="lg" class="mx-auto mt-3 max-w-xl text-ui-fg-muted">
+          Install the source into your project. Render it instantly in Edge.
+        </ui::text>
+      </div>
+
+      <div class="mt-14 grid gap-8 lg:grid-cols-2">
+        {{-- Left: CLI + Code --}}
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <ui::text size="sm" variant="strong" class="text-ui-fg">1. Install into your repository</ui::text>
+            <div class="overflow-hidden rounded-ui-lg border border-ui-border bg-ui-bg">
+              <div class="flex items-center gap-2 border-b border-ui-border bg-ui-bg-muted px-4 py-2">
+                <span class="size-2.5 rounded-full bg-red-400"></span>
+                <span class="size-2.5 rounded-full bg-yellow-400"></span>
+                <span class="size-2.5 rounded-full bg-green-400"></span>
+                <span class="ms-2 font-mono text-xs text-ui-fg-subtle">bash</span>
+              </div>
+              <div class="p-4 font-mono text-xs leading-relaxed text-ui-fg">
+                <p class="text-ui-primary">$ node ace ui:add dropdown</p>
+                <p class="mt-2 text-ui-fg-muted">✓ Resolving dependencies</p>
+                <p class="text-ui-fg-muted">✓ Installing dropdown</p>
+                <p class="text-ui-fg-muted">✓ Installing button</p>
+                <p class="mt-3 text-ui-fg-subtle">CREATE resources/views/components/ui/dropdown.edge</p>
+                <p class="text-ui-fg-subtle">CREATE resources/views/components/ui/button.edge</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <ui::text size="sm" variant="strong" class="text-ui-fg">2. Use the component in Edge</ui::text>
+            @!site.code({
+              code: `<ui::dropdown>
+  @slot('trigger')
+    <ui::button iconTrailing="ph:caret-down">Options</ui::button>
+  @end
+
+  <ui::menu.item icon="ph:pencil-simple">Edit</ui::menu.item>
+  <ui::menu.item icon="ph:copy">Duplicate</ui::menu.item>
+  <ui::separator />
+  <ui::menu.item icon="ph:trash" variant="danger">Delete</ui::menu.item>
+</ui::dropdown>`,
+              lang: 'edge',
+              title: 'resources/views/pages/dashboard.edge'
+            })
+          </div>
+        </div>
+
+        {{-- Right: Live Rendered Output --}}
+        <div class="flex flex-col justify-between space-y-2">
+          <ui::text size="sm" variant="strong" class="text-ui-fg">3. Rendered result</ui::text>
+          <div class="flex min-h-[18rem] flex-1 items-center justify-center rounded-ui-lg border border-ui-border bg-ui-bg p-8 shadow-xs">
+            <div class="text-center">
+              <ui::dropdown>
+                @slot('trigger')
+                  <ui::button variant="primary" iconTrailing="ph:caret-down">
+                    Options menu
+                  </ui::button>
+                @end
+                <ui::menu.item icon="ph:pencil-simple">Edit profile</ui::menu.item>
+                <ui::menu.item icon="ph:copy">Duplicate token</ui::menu.item>
+                <ui::menu.item icon="ph:share-network">Share project</ui::menu.item>
+                <ui::separator />
+                <ui::menu.item icon="ph:trash" variant="danger">Delete account</ui::menu.item>
+              </ui::dropdown>
+              <ui::text size="sm" variant="subtle" class="mt-4">
+                Click to open the live dropdown preview
+              </ui::text>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{-- =====================================================================
+       5. FREE AND PRO
+       ===================================================================== --}}
+  <section id="pricing" class="py-20 lg:py-28">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="text-center">
+        <ui::heading level="2" size="xl" class="text-3xl font-bold tracking-tight text-ui-fg sm:text-4xl">
+          Start free.
+        </ui::heading>
+        <ui::text size="lg" class="mx-auto mt-3 max-w-xl text-ui-fg-muted">
+          Go Pro when you need advanced patterns and continuous ecosystem updates.
+        </ui::text>
+      </div>
+
+      <div class="mx-auto mt-14 grid max-w-4xl gap-8 md:grid-cols-2">
+        {{-- Free Plan --}}
+        <ui::card class="flex flex-col justify-between space-y-6 p-8">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <ui::heading level="3" size="lg" class="font-bold text-ui-fg">Free</ui::heading>
+              <ui::badge color="zinc" size="sm">Forever</ui::badge>
+            </div>
+            <ui::text variant="strong" size="xl" class="text-2xl font-bold text-ui-fg">Open source</ui::text>
+            <ui::text size="sm" class="text-ui-fg-muted">Everything you need to build solid AdonisJS interfaces.</ui::text>
+
+            <ul class="space-y-3 pt-2">
+              <li class="flex items-start gap-2.5">
+                @svg('ph:check', { class: 'mt-0.5 size-4 shrink-0 text-ui-primary' })
+                <ui::text size="sm" class="text-ui-fg">Every public component ({{ componentCount }} components)</ui::text>
+              </li>
+              <li class="flex items-start gap-2.5">
+                @svg('ph:check', { class: 'mt-0.5 size-4 shrink-0 text-ui-primary' })
+                <ui::text size="sm" class="text-ui-fg">Full documentation with live previews</ui::text>
+              </li>
+              <li class="flex items-start gap-2.5">
+                @svg('ph:check', { class: 'mt-0.5 size-4 shrink-0 text-ui-primary' })
+                <ui::text size="sm" class="text-ui-fg">CLI installation directly into your repo</ui::text>
+              </li>
+              <li class="flex items-start gap-2.5">
+                @svg('ph:check', { class: 'mt-0.5 size-4 shrink-0 text-ui-primary' })
+                <ui::text size="sm" class="text-ui-fg">No signup required</ui::text>
+              </li>
+            </ul>
+          </div>
+
+          <ui::button href="{{ route('docs.index') }}" variant="outline" size="base" class="w-full">
+            Browse components
+          </ui::button>
+        </ui::card>
+
+        {{-- Pro Plan --}}
+        <ui::card class="relative flex flex-col justify-between space-y-6 border-ui-primary/30 p-8 shadow-ui-md">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <ui::heading level="3" size="lg" class="font-bold text-ui-fg">Pro</ui::heading>
+              <ui::badge color="orange" variant="solid" size="sm">Pro</ui::badge>
+            </div>
+            <ui::text variant="strong" size="xl" class="text-2xl font-bold text-ui-fg">Subscription</ui::text>
+            <ui::text size="sm" class="text-ui-fg-muted">For developers and teams building ambitious applications.</ui::text>
+
+            <ul class="space-y-3 pt-2">
+              <li class="flex items-start gap-2.5">
+                @svg('ph:check', { class: 'mt-0.5 size-4 shrink-0 text-ui-primary' })
+                <ui::text size="sm" class="text-ui-fg">Premium application components</ui::text>
+              </li>
+              <li class="flex items-start gap-2.5">
+                @svg('ph:check', { class: 'mt-0.5 size-4 shrink-0 text-ui-primary' })
+                <ui::text size="sm" class="text-ui-fg">Access to the Pro component registry</ui::text>
+              </li>
+              <li class="flex items-start gap-2.5">
+                @svg('ph:check', { class: 'mt-0.5 size-4 shrink-0 text-ui-primary' })
+                <ui::text size="sm" class="text-ui-fg">Advanced layouts and application patterns</ui::text>
+              </li>
+              <li class="flex items-start gap-2.5">
+                @svg('ph:check', { class: 'mt-0.5 size-4 shrink-0 text-ui-primary' })
+                <ui::text size="sm" class="text-ui-fg">Continuous updates and new releases</ui::text>
+              </li>
+            </ul>
+          </div>
+
+          <ui::button href="{{ route('pricing.index') }}" variant="primary" size="base" class="w-full">
+            Get Izzy Pro →
+          </ui::button>
+        </ui::card>
+      </div>
+    </div>
+  </section>
+
+  {{-- =====================================================================
+       6. FINAL CTA (DARK CONTAINER)
+       ===================================================================== --}}
+  <section class="dark border-t border-zinc-900 bg-zinc-950 text-white">
+    <div class="mx-auto max-w-6xl px-6 py-20 text-center sm:py-24 lg:py-28">
+      <ui::heading level="2" size="xl" class="mx-auto max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+        Stop rebuilding UI primitives.
+        <span class="block pt-2 text-ui-primary">Build your next AdonisJS app with Izzy.</span>
+      </ui::heading>
+
+      <ui::text size="lg" class="mx-auto mt-4 max-w-xl text-zinc-400">
+        Copy what you need. Own the source. Ship faster with Edge and Livewire.
+      </ui::text>
+
+      <div class="mx-auto mt-8 max-w-md text-start">
+        <ui::input.group>
+          <ui::input.group.prefix class="font-mono text-ui-fg-subtle">$</ui::input.group.prefix>
+          <ui::input value="node ace ui:add button" readonly class="font-mono text-sm" />
+          <ui::input.group.suffix>
+            <ui::input.copyable aria-label="Copy the install snippet" />
+          </ui::input.group.suffix>
+        </ui::input.group>
+      </div>
+
+      <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <ui::button href="{{ route('docs.show', { section: 'guides', slug: 'installation' }) }}" variant="primary" size="base" iconTrailing="ph:arrow-right" class="w-full sm:w-auto">
+          Get started
+        </ui::button>
+        <ui::button
+          href="https://github.com/izzyjs"
+          target="_blank"
+          rel="noreferrer"
+          variant="outline"
+          size="base"
+          icon="ph:github-logo"
+          class="w-full border-zinc-800 bg-zinc-900/50 text-zinc-200 hover:bg-zinc-800 hover:text-white sm:w-auto"
+        >
+          View on GitHub
+        </ui::button>
+      </div>
+    </div>
+  </section>
+@end

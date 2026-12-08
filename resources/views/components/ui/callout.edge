@@ -1,0 +1,187 @@
+@let(icon = $props.get('icon') || null)
+@let(iconVariant = $props.get('iconVariant') || 'mini')
+@let(color = $props.get('color') || 'white')
+@let(variant = $props.get('variant') || null)
+@let(heading = $props.get('heading') || null)
+@let(text = $props.get('text') || null)
+@let(content = $props.get('content') || null)
+@let(inline = $ui.bool($props.get('inline')))
+@let(mainSlot = await $slots.main())
+@let(actionsSlot = $slots.actions ? await $slots.actions() : null)
+@let(controlsSlot = $slots.controls ? await $slots.controls() : null)
+@let(iconSlot = $slots.icon ? await $slots.icon() : null)
+@if(color === 'gray')
+  @assign(color = 'zinc')
+@end
+@if(variant === 'success')
+  @assign(color = 'green')
+@elseif(variant === 'danger')
+  @assign(color = 'red')
+@elseif(variant === 'warning')
+  @assign(color = 'yellow')
+@elseif(variant === 'secondary')
+  @assign(color = 'zinc')
+@end
+@let(styles = $ui.variants({
+  slots: {
+    base: 'flex border rounded-xl @container',
+    iconWrapper: 'ps-2 py-2 pe-0 flex items-baseline',
+    icon: 'inline-block size-5',
+    body: 'ps-2 flex-1',
+    content: 'flex-1 py-2 pe-3 @md:pe-4 flex flex-col justify-center gap-2',
+    actions: 'self-start flex items-center gap-2',
+    controls: 'ps-2',
+  },
+  variants: {
+    color: {
+      white: {
+        base: 'border-ui-border bg-ui-bg [&_[data-ui-callout-heading]]:text-ui-fg [&_[data-ui-callout-text]]:text-ui-fg-muted',
+        icon: 'text-ui-fg-muted',
+      },
+      zinc: {
+        base: 'border-zinc-200 bg-zinc-50 [&_[data-ui-callout-heading]]:text-zinc-800 [&_[data-ui-callout-text]]:text-zinc-500 dark:border-white/5 dark:bg-zinc-400/10 dark:[&_[data-ui-callout-heading]]:text-zinc-200 dark:[&_[data-ui-callout-text]]:text-zinc-300',
+        icon: 'text-zinc-400 dark:text-zinc-400',
+      },
+      red: {
+        base: 'border-red-200 bg-red-50 [&_[data-ui-callout-heading]]:text-red-700 [&_[data-ui-callout-text]]:text-red-700 dark:border-red-400/50 dark:bg-red-400/10 dark:[&_[data-ui-callout-heading]]:text-red-200 dark:[&_[data-ui-callout-text]]:text-red-300',
+        icon: 'text-red-400 dark:text-red-400',
+      },
+      orange: {
+        base: 'border-orange-200 bg-orange-50 [&_[data-ui-callout-heading]]:text-orange-600 [&_[data-ui-callout-text]]:text-orange-600 dark:border-orange-400/50 dark:bg-orange-400/10 dark:[&_[data-ui-callout-heading]]:text-orange-200 dark:[&_[data-ui-callout-text]]:text-orange-300',
+        icon: 'text-orange-500 dark:text-orange-400',
+      },
+      amber: {
+        base: 'border-amber-400 bg-amber-50 [&_[data-ui-callout-heading]]:text-amber-600 [&_[data-ui-callout-text]]:text-amber-600 dark:border-amber-400/50 dark:bg-amber-400/10 dark:[&_[data-ui-callout-heading]]:text-amber-200 dark:[&_[data-ui-callout-text]]:text-amber-300',
+        icon: 'text-amber-500 dark:text-amber-400',
+      },
+      yellow: {
+        base: 'border-yellow-400 bg-yellow-50 [&_[data-ui-callout-heading]]:text-yellow-600 [&_[data-ui-callout-text]]:text-yellow-700 dark:border-yellow-400/50 dark:bg-yellow-400/10 dark:[&_[data-ui-callout-heading]]:text-yellow-200 dark:[&_[data-ui-callout-text]]:text-yellow-300',
+        icon: 'text-yellow-500 dark:text-yellow-400',
+      },
+      lime: {
+        base: 'border-lime-400 bg-lime-50 [&_[data-ui-callout-heading]]:text-lime-700 [&_[data-ui-callout-text]]:text-lime-600 dark:border-lime-400/50 dark:bg-lime-400/10 dark:[&_[data-ui-callout-heading]]:text-lime-200 dark:[&_[data-ui-callout-text]]:text-lime-300',
+        icon: 'text-lime-500 dark:text-lime-400',
+      },
+      green: {
+        base: 'border-green-300 bg-green-50 [&_[data-ui-callout-heading]]:text-green-600 [&_[data-ui-callout-text]]:text-green-600 dark:border-green-400/50 dark:bg-green-400/10 dark:[&_[data-ui-callout-heading]]:text-green-200 dark:[&_[data-ui-callout-text]]:text-green-300',
+        icon: 'text-green-500 dark:text-green-400',
+      },
+      emerald: {
+        base: 'border-emerald-200 bg-emerald-50 [&_[data-ui-callout-heading]]:text-emerald-600 [&_[data-ui-callout-text]]:text-emerald-600 dark:border-emerald-400/50 dark:bg-emerald-400/10 dark:[&_[data-ui-callout-heading]]:text-emerald-200 dark:[&_[data-ui-callout-text]]:text-emerald-300',
+        icon: 'text-emerald-500 dark:text-emerald-400',
+      },
+      teal: {
+        base: 'border-teal-200 bg-teal-50 [&_[data-ui-callout-heading]]:text-teal-600 [&_[data-ui-callout-text]]:text-teal-600 dark:border-teal-400/50 dark:bg-teal-400/10 dark:[&_[data-ui-callout-heading]]:text-teal-200 dark:[&_[data-ui-callout-text]]:text-teal-300',
+        icon: 'text-teal-500 dark:text-teal-400',
+      },
+      cyan: {
+        base: 'border-cyan-200 bg-cyan-50 [&_[data-ui-callout-heading]]:text-cyan-600 [&_[data-ui-callout-text]]:text-cyan-600 dark:border-cyan-400/50 dark:bg-cyan-400/10 dark:[&_[data-ui-callout-heading]]:text-cyan-200 dark:[&_[data-ui-callout-text]]:text-cyan-300',
+        icon: 'text-cyan-500 dark:text-cyan-400',
+      },
+      sky: {
+        base: 'border-sky-200 bg-sky-50 [&_[data-ui-callout-heading]]:text-sky-600 [&_[data-ui-callout-text]]:text-sky-600 dark:border-sky-400/50 dark:bg-sky-400/10 dark:[&_[data-ui-callout-heading]]:text-sky-200 dark:[&_[data-ui-callout-text]]:text-sky-300',
+        icon: 'text-sky-500 dark:text-sky-400',
+      },
+      blue: {
+        base: 'border-blue-200 bg-blue-50 [&_[data-ui-callout-heading]]:text-blue-600 [&_[data-ui-callout-text]]:text-blue-600 dark:border-blue-400/50 dark:bg-blue-400/10 dark:[&_[data-ui-callout-heading]]:text-blue-200 dark:[&_[data-ui-callout-text]]:text-blue-300',
+        icon: 'text-blue-500 dark:text-blue-400',
+      },
+      indigo: {
+        base: 'border-indigo-200 bg-indigo-50 [&_[data-ui-callout-heading]]:text-indigo-600 [&_[data-ui-callout-text]]:text-indigo-600 dark:border-indigo-400/50 dark:bg-indigo-400/10 dark:[&_[data-ui-callout-heading]]:text-indigo-200 dark:[&_[data-ui-callout-text]]:text-indigo-300',
+        icon: 'text-indigo-500 dark:text-indigo-400',
+      },
+      violet: {
+        base: 'border-violet-200 bg-violet-50 [&_[data-ui-callout-heading]]:text-violet-600 [&_[data-ui-callout-text]]:text-violet-600 dark:border-violet-400/50 dark:bg-violet-400/10 dark:[&_[data-ui-callout-heading]]:text-violet-200 dark:[&_[data-ui-callout-text]]:text-violet-300',
+        icon: 'text-violet-500 dark:text-violet-400',
+      },
+      purple: {
+        base: 'border-purple-300 bg-purple-50 [&_[data-ui-callout-heading]]:text-purple-800 [&_[data-ui-callout-text]]:text-purple-700 dark:border-purple-400/50 dark:bg-purple-400/10 dark:[&_[data-ui-callout-heading]]:text-purple-200 dark:[&_[data-ui-callout-text]]:text-purple-300',
+        icon: 'text-purple-500 dark:text-purple-400',
+      },
+      fuchsia: {
+        base: 'border-fuchsia-200 bg-fuchsia-50 [&_[data-ui-callout-heading]]:text-fuchsia-600 [&_[data-ui-callout-text]]:text-fuchsia-600 dark:border-fuchsia-400/50 dark:bg-fuchsia-400/10 dark:[&_[data-ui-callout-heading]]:text-fuchsia-200 dark:[&_[data-ui-callout-text]]:text-fuchsia-300',
+        icon: 'text-fuchsia-500 dark:text-fuchsia-400',
+      },
+      pink: {
+        base: 'border-pink-200 bg-pink-50 [&_[data-ui-callout-heading]]:text-pink-600 [&_[data-ui-callout-text]]:text-pink-600 dark:border-pink-400/50 dark:bg-pink-400/10 dark:[&_[data-ui-callout-heading]]:text-pink-200 dark:[&_[data-ui-callout-text]]:text-pink-300',
+        icon: 'text-pink-500 dark:text-pink-400',
+      },
+      rose: {
+        base: 'border-rose-200 bg-rose-50 [&_[data-ui-callout-heading]]:text-rose-600 [&_[data-ui-callout-text]]:text-rose-600 dark:border-rose-400/50 dark:bg-rose-400/10 dark:[&_[data-ui-callout-heading]]:text-rose-200 dark:[&_[data-ui-callout-text]]:text-rose-300',
+        icon: 'text-rose-500 dark:text-rose-400',
+      },
+    },
+    inline: {
+      true: {
+        body: '@md:flex @md:[&>[data-ui-callout-content]:has([data-ui-callout-heading]:has([data-ui-callout-text])+[data-ui-callout-actions])]:p-2',
+      },
+      false: '',
+    },
+  },
+  compoundVariants: [
+    {
+      inline: true,
+      class: {
+        actions: '@max-md:py-2 @md:m-[-2px] @md:ps-4 @md:justify-end @md:flex-row-reverse',
+        controls: 'm-[-2px]',
+      },
+    },
+    { inline: false, class: { actions: 'py-2' } },
+  ],
+  defaultVariants: { color: 'white', inline: false },
+}))
+@let(parts = styles({ color, inline }))
+
+<div
+  data-ui-callout
+  {{
+    $props
+      .except([
+        'icon',
+        'iconVariant',
+        'color',
+        'variant',
+        'heading',
+        'text',
+        'content',
+        'inline',
+        'class',
+      ])
+      .merge({ class: parts.base({ class: $props.get('class') }) })
+      .toAttrs()
+  }}
+>
+  @if(typeof icon === 'string' && icon)
+    <div class="{{ parts.iconWrapper() }}">
+      @!component('ui::icon', { name: icon, variant: iconVariant, class: parts.icon() })
+    </div>
+  @elseif(iconSlot)
+    <div class="{{ parts.iconWrapper() }}">{{{ iconSlot }}}</div>
+  @end
+
+  <div class="{{ parts.body() }}">
+    <div class="{{ parts.content() }}" data-ui-callout-content>
+      @if(heading)
+        @component('ui::callout/heading', {})
+          {{ heading }}
+        @end
+      @end
+      @if(text)
+        @component('ui::callout/text', {})
+          {{ text }}
+        @end
+      @end
+      @if(content)
+        {{ content }}
+      @else
+        {{{ mainSlot }}}
+      @end
+    </div>
+    @if(actionsSlot)
+      <div class="{{ parts.actions() }}" data-ui-callout-actions>{{{ actionsSlot }}}</div>
+    @end
+  </div>
+  @if(controlsSlot)
+    <div class="{{ parts.controls() }}" data-ui-callout-controls>{{{ controlsSlot }}}</div>
+  @end
+</div>

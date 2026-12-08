@@ -1,0 +1,13 @@
+@let(styles = $ui.variants({
+  base: 'fixed inset-0 z-10 bg-black/50 transition-opacity lg:hidden data-[closed]:hidden',
+}))
+
+<ui-sidebar-backdrop
+  data-ui-sidebar-backdrop
+  {{
+    $props
+      .except(['class'])
+      .merge({ class: styles({ class: $props.get('class') }) })
+      .toAttrs()
+  }}
+></ui-sidebar-backdrop>

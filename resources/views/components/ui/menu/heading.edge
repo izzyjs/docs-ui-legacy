@@ -1,0 +1,22 @@
+@let(styles = $ui.variants({
+  slots: {
+    base: 'flex w-full items-center p-2 pb-1 text-start text-xs font-medium text-ui-fg-muted',
+    iconSpacer: 'hidden w-7 [[data-ui-menu]:has(>[data-ui-menu-item-has-icon])_&]:block',
+  },
+}))
+@let(parts = styles())
+
+<div
+  data-ui-menu-heading
+  {{
+    $props
+      .except(['class'])
+      .merge({
+        class: parts.base({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  <div class="{{ parts.iconSpacer() }}"></div>
+  <div>{{{ await $slots.main() }}}</div>
+</div>

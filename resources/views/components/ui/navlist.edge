@@ -1,0 +1,19 @@
+@let(variant = $props.get('variant') || null)
+@let(styles = $ui.variants({
+  base: 'flex flex-col overflow-visible min-h-auto',
+}))
+
+<nav
+  data-ui-navlist
+  {{
+    $props
+      .except(['variant', 'class'])
+      .mergeIf(variant, { 'data-ui-navlist-variant': variant })
+      .merge({
+        class: styles({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</nav>

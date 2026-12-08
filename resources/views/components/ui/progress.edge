@@ -1,0 +1,58 @@
+@let(rawVal = Number($props.get('value') || 0))
+@let(rawMax = Number($props.get('max') || 100))
+@let(maxVal = Number.isFinite(rawMax) && rawMax > 0 ? rawMax : 100)
+@let(val = Number.isFinite(rawVal) ? Math.min(maxVal, Math.max(0, rawVal)) : 0)
+@let(pct = Math.round((val / maxVal) * 100))
+@let(color = $props.get('color') || 'accent')
+@let(styles = $ui.variants({
+  slots: {
+    track:
+      'h-1.5 relative w-full overflow-hidden rounded-ui-full bg-ui-accent [print-color-adjust:exact]',
+    bar: 'h-full rounded-ui-full transition-[width] duration-300 ease-out',
+  },
+  variants: {
+    color: {
+      accent: { bar: 'bg-ui-primary' },
+      red: { bar: 'bg-red-600 dark:bg-red-400' },
+      orange: { bar: 'bg-orange-600 dark:bg-orange-400' },
+      amber: { bar: 'bg-amber-600 dark:bg-amber-400' },
+      yellow: { bar: 'bg-yellow-600 dark:bg-yellow-400' },
+      lime: { bar: 'bg-lime-600 dark:bg-lime-400' },
+      green: { bar: 'bg-green-600 dark:bg-green-400' },
+      emerald: { bar: 'bg-emerald-600 dark:bg-emerald-400' },
+      teal: { bar: 'bg-teal-600 dark:bg-teal-400' },
+      cyan: { bar: 'bg-cyan-600 dark:bg-cyan-400' },
+      sky: { bar: 'bg-sky-600 dark:bg-sky-400' },
+      blue: { bar: 'bg-blue-600 dark:bg-blue-400' },
+      indigo: { bar: 'bg-indigo-600 dark:bg-indigo-400' },
+      violet: { bar: 'bg-violet-600 dark:bg-violet-400' },
+      purple: { bar: 'bg-purple-600 dark:bg-purple-400' },
+      fuchsia: { bar: 'bg-fuchsia-600 dark:bg-fuchsia-400' },
+      pink: { bar: 'bg-pink-600 dark:bg-pink-400' },
+      rose: { bar: 'bg-rose-600 dark:bg-rose-400' },
+    },
+  },
+  defaultVariants: {
+    color: 'accent',
+  },
+}))
+@let(parts = styles({ color }))
+
+<ui-progress
+  data-ui-progress
+  data-ui-progress
+  role="progressbar"
+  aria-valuenow="{{ val }}"
+  aria-valuemin="0"
+  aria-valuemax="{{ maxVal }}"
+  {{
+    $props
+      .except(['value', 'max', 'color', 'class'])
+      .merge({
+        class: parts.track({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  <div class="{{ parts.bar() }}" style="width: {{ pct }}%"></div>
+</ui-progress>

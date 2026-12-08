@@ -1,0 +1,13 @@
+@let(position = $props.get('position') || 'bottom end')
+@let(expanded = $ui.bool($props.get('expanded')))
+@let(rootProps = $props.except(['position', 'expanded']))
+
+<ui-toast-group
+  data-ui-toast-group
+  popover="manual"
+  position="{{ position }}"
+  wire:ignore
+  {{ rootProps.mergeIf(expanded, { expanded: true }).toAttrs() }}
+>
+  {{{ await $slots.main() }}}
+</ui-toast-group>

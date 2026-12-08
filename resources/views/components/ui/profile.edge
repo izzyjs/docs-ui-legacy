@@ -1,0 +1,72 @@
+@let(iconVariant = $props.get('iconVariant') || 'micro')
+@let(initials = $props.get('initials') || null)
+@let(chevron = $props.get('chevron') ?? true)
+@let(circle = $ui.bool($props.get('circle')))
+@let(avatar = $props.get('avatar') || null)
+@let(name = $props.get('name') || null)
+@let(iconTrailing = $props.get('iconTrailing') ?? ($ui.bool(chevron) ? 'caret-down' : null))
+@let(avatarSlot = $slots.avatar ? await $slots.avatar() : null)
+@let(iconTrailingSlot = $slots.iconTrailing ? await $slots.iconTrailing() : null)
+@let(styles = $ui.variants({
+  slots: {
+    base: 'group flex items-center rounded-ui-lg p-1 hover:bg-ui-bg-muted',
+    avatar: 'shrink-0',
+    name: 'mx-2 truncate text-sm font-medium text-ui-fg-muted group-hover:text-ui-fg',
+    iconTrailing: 'ml-auto flex size-8 shrink-0 items-center justify-center',
+    icon: 'text-ui-fg-muted group-hover:text-ui-fg',
+  },
+  variants: {
+    iconVariant: {
+      outline: { icon: 'size-4' },
+      solid: {},
+      mini: {},
+      micro: {},
+    },
+  },
+  defaultVariants: {
+    iconVariant: 'micro',
+  },
+}))
+@let(parts = styles({ iconVariant }))
+
+<button
+  type="button"
+  data-ui-profile
+  {{
+    $props
+      .except([
+        'iconVariant',
+        'initials',
+        'chevron',
+        'circle',
+        'avatar',
+        'name',
+        'iconTrailing',
+        'class',
+      ])
+      .merge({ class: parts.base({ class: $props.get('class') }) })
+      .toAttrs()
+  }}
+>
+  <div class="{{ parts.avatar() }}">
+    @if(avatarSlot)
+      {{{ avatarSlot }}}
+    @else
+      @!component('ui::avatar', { src: avatar, size: 'sm', circle, name, initials })
+    @end
+  </div>
+  @if(name)
+    <span class="{{ parts.name() }}">{{ name }}</span>
+  @end
+  @if(iconTrailingSlot)
+    {{{ iconTrailingSlot }}}
+  @elseif(typeof iconTrailing === 'string' && iconTrailing)
+    <div class="{{ parts.iconTrailing() }}">
+      @!component('ui::icon', {
+        name: iconTrailing,
+        variant: iconVariant,
+        class: parts.icon(),
+      })
+    </div>
+  @end
+</button>

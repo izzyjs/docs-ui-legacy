@@ -1,0 +1,25 @@
+@let(scrollable = $ui.bool($props.get('scrollable')))
+@let(styles = $ui.variants({
+  base: 'flex items-center gap-1 py-3',
+  variants: {
+    scrollable: {
+      true: 'overflow-x-auto overflow-y-hidden',
+      false: '',
+    },
+  },
+  defaultVariants: { scrollable: false },
+}))
+
+<nav
+  data-ui-navbar
+  {{
+    $props
+      .except(['scrollable', 'variant', 'class'])
+      .merge({
+        class: styles({ scrollable, class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</nav>

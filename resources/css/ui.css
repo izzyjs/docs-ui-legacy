@@ -1,0 +1,151 @@
+/* Izzy UI - Design Tokens */
+/* Customize your theme by modifying these CSS variables */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    /* Backgrounds */
+    --ui-bg: #ffffff;
+    --ui-bg-muted: #f4f4f5;
+    --ui-bg-subtle: #fafafa;
+    --ui-bg-elevated: #ffffff;
+
+    /* Foregrounds */
+    --ui-fg: #18181b;
+    --ui-fg-muted: #52525b;
+    --ui-fg-subtle: #a1a1aa;
+
+    /* Muted surface — hover grounds for nav and list rows */
+    --ui-muted: #f4f4f5;
+    --ui-muted-fg: #52525b;
+
+    /* Borders */
+    --ui-border: #e4e4e7;
+    --ui-border-muted: #f4f4f5;
+    --ui-border-subtle: #f4f4f5;
+
+    /* Primary (brand color) */
+    --ui-primary: #ea580c;
+    --ui-primary-fg: #ffffff;
+
+    /* Destructive */
+    --ui-destructive: #dc2626;
+    --ui-destructive-fg: #ffffff;
+
+    /* Accent */
+    --ui-accent: #f4f4f5;
+    --ui-accent-fg: #18181b;
+
+    /* Ring/Focus */
+    --ui-ring: #ea580c;
+
+    /* Radius */
+    --ui-radius: 0.5rem;
+    --ui-radius-sm: calc(var(--ui-radius) - 0.125rem);
+    --ui-radius-lg: var(--ui-radius);
+    --ui-radius-full: calc(infinity * 1px);
+
+    /* Shadows */
+    --ui-shadow: 0 1px 3px 0 rgb(24 24 27 / 0.08), 0 1px 2px -1px rgb(24 24 27 / 0.06);
+    --ui-shadow-md: 0 4px 6px -1px rgb(24 24 27 / 0.08), 0 2px 4px -2px rgb(24 24 27 / 0.06);
+    --ui-shadow-lg: 0 10px 15px -3px rgb(24 24 27 / 0.1), 0 4px 6px -4px rgb(24 24 27 / 0.08);
+
+    /* Animations */
+    --ui-duration: 150ms;
+    --ui-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Avatar specific */
+    --avatar-radius: calc(infinity * 1px);
+
+    /* Accent content — consumed by navlist's current state */
+    --color-accent-content: #c2410c;
+  }
+
+  .dark {
+    --ui-bg: #09090b;
+    --ui-bg-muted: #18181b;
+    --ui-bg-subtle: #131316;
+    --ui-bg-elevated: #18181b;
+
+    --ui-fg: #fafafa;
+    --ui-fg-muted: #a1a1aa;
+    --ui-fg-subtle: #71717a;
+
+    --ui-muted: #27272a;
+    --ui-muted-fg: #a1a1aa;
+
+    --ui-border: #27272a;
+    --ui-border-muted: #1f1f23;
+    --ui-border-subtle: #1f1f23;
+
+    /* Orange reads hot on near-black; step up in lightness, not saturation. */
+    --ui-primary: #f97316;
+    --ui-primary-fg: #1c0a00;
+
+    --ui-destructive: #ef4444;
+    --ui-destructive-fg: #1a0505;
+
+    --ui-accent: #27272a;
+    --ui-accent-fg: #fafafa;
+
+    --ui-ring: #f97316;
+
+    --ui-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.5), 0 1px 2px -1px rgb(0 0 0 / 0.4);
+    --ui-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+    --ui-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.6), 0 4px 6px -4px rgb(0 0 0 / 0.45);
+
+    --color-accent-content: #fdba74;
+  }
+}
+
+@theme {
+  --color-ui-bg: var(--ui-bg);
+  --color-ui-bg-muted: var(--ui-bg-muted);
+  --color-ui-bg-subtle: var(--ui-bg-subtle);
+  --color-ui-bg-elevated: var(--ui-bg-elevated);
+
+  --color-ui-fg: var(--ui-fg);
+  --color-ui-fg-muted: var(--ui-fg-muted);
+  --color-ui-fg-subtle: var(--ui-fg-subtle);
+
+  --color-ui-muted: var(--ui-muted);
+  --color-ui-muted-fg: var(--ui-muted-fg);
+
+  --color-ui-border: var(--ui-border);
+  --color-ui-border-muted: var(--ui-border-muted);
+  --color-ui-border-subtle: var(--ui-border-subtle);
+
+  --color-ui-primary: var(--ui-primary);
+  --color-ui-primary-fg: var(--ui-primary-fg);
+
+  --color-ui-destructive: var(--ui-destructive);
+  --color-ui-destructive-fg: var(--ui-destructive-fg);
+
+  --color-ui-accent: var(--ui-accent);
+  --color-ui-accent-fg: var(--ui-accent-fg);
+
+  --color-ui-ring: var(--ui-ring);
+
+  --radius-ui: var(--ui-radius);
+  --radius-ui-sm: var(--ui-radius-sm);
+  --radius-ui-lg: var(--ui-radius-lg);
+  --radius-ui-full: var(--ui-radius-full);
+
+  /* The registry emits `rounded-ui-radius-{sm,lg}` in a few components. */
+  --radius-ui-radius-sm: var(--ui-radius-sm);
+  --radius-ui-radius-lg: var(--ui-radius-lg);
+
+  --shadow-ui: var(--ui-shadow);
+  --shadow-ui-md: var(--ui-shadow-md);
+  --shadow-ui-lg: var(--ui-shadow-lg);
+}
+
+@keyframes ui-shimmer {
+  0% {
+    transform: translate(-100%);
+  }
+  100% {
+    transform: translate(100%);
+  }
+}

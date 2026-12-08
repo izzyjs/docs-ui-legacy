@@ -1,0 +1,55 @@
+{{--
+  The documentation rail. Registry `ui::navlist` paints the current item as a
+  filled pill, which reads as a button in a list this long; a docs rail wants
+  the quieter convention — one hairline per group with the active segment
+  darkened — so the markup lives here instead of forking the registry.
+--}}
+<nav aria-label="Documentation" class="flex flex-col gap-6">
+  @each(group in groups)
+    <div>
+      <p class="mb-2 text-sm font-medium text-ui-fg">{{ group.label }}</p>
+      @if(group.groups)
+        @each(subgroup in group.groups)
+          <p class="mb-1 mt-3 text-xs font-medium text-ui-fg-muted">{{ subgroup.label }}</p>
+          <ul class="border-s border-ui-border">
+            @each(item in subgroup.items)
+              @let(current = $ui.isCurrent(item.href))
+              <li>
+                <a
+                  href="{{ item.href }}"
+                  aria-current="{{ current ? 'page' : 'false' }}"
+                  class="-ms-px block border-s py-1.5 ps-4 text-sm transition {{
+                    current
+                      ? 'border-ui-primary font-medium text-ui-fg'
+                      : 'border-transparent text-ui-fg-muted hover:border-ui-fg-subtle hover:text-ui-fg'
+                  }}"
+                >
+                  {{ item.title }}
+                </a>
+              </li>
+            @end
+          </ul>
+        @end
+      @else
+        <ul class="border-s border-ui-border">
+          @each(item in group.items)
+            @let(current = $ui.isCurrent(item.href))
+            <li>
+              <a
+                href="{{ item.href }}"
+                aria-current="{{ current ? 'page' : 'false' }}"
+                class="-ms-px block border-s py-1.5 ps-4 text-sm transition {{
+                  current
+                    ? 'border-ui-primary font-medium text-ui-fg'
+                    : 'border-transparent text-ui-fg-muted hover:border-ui-fg-subtle hover:text-ui-fg'
+                }}"
+              >
+                {{ item.title }}
+              </a>
+            </li>
+          @end
+        </ul>
+      @endif
+    </div>
+  @end
+</nav>

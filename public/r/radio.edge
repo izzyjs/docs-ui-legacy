@@ -1,0 +1,174 @@
+@let(variant = $props.get('variant') || 'default')
+@let(size = $props.get('size') || 'base')
+@let(allProps = $ui.props.all())
+@let(wireModelEntry = Object.entries(allProps).find(([key]) => key.startsWith('wire:model')))
+@let(name = $props.get('name') ?? (wireModelEntry ? wireModelEntry[1] : null))
+@let(showName = $props.get('name') !== undefined)
+@let(checked = $ui.bool($props.get('checked')))
+@let(accent = $props.get('accent') === undefined ? true : $ui.bool($props.get('accent')))
+@let(label = $props.get('label') || null)
+@let(description = $props.get('description') || null)
+@let(icon = $props.get('icon') || null)
+@let(iconTrailing = $props.get('iconTrailing') || null)
+@let(indicator =
+  $props.get('indicator') === undefined ? true : $ui.bool($props.get('indicator')))
+@let(componentProps = [
+  'variant',
+  'size',
+  'name',
+  'label',
+  'description',
+  'icon',
+  'iconTrailing',
+  'indicator',
+  'accent',
+  'checked',
+  'class',
+])
+@let(fieldProps = {
+  name,
+  label,
+  description,
+  ...$ui.scopedProps('field', componentProps),
+  ...$ui.scopedProps('label', componentProps),
+  ...$ui.scopedProps('description', componentProps),
+  ...$ui.scopedProps('error', componentProps),
+})
+@let(slotContent = await $slots.main())
+@let(content = slotContent?.trim() || label)
+@let(styles = $ui.variants({
+  slots: {
+    control:
+      'relative mt-px flex size-[1.125rem] shrink-0 items-center justify-center rounded-full border border-ui-border bg-ui-bg text-ui-fg shadow-xs transition has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-75 has-[:checked]:border-ui-primary has-[:checked]:bg-ui-primary has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ui-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-ui-bg',
+    input: 'peer absolute inset-0 cursor-pointer opacity-0',
+    dot: 'hidden size-2 rounded-full bg-ui-primary-fg peer-checked:block',
+    option:
+      'relative flex items-center gap-2 transition disabled:pointer-events-none disabled:cursor-default disabled:opacity-75',
+    optionIcon: 'shrink-0 text-ui-fg-muted in-data-checked:text-ui-fg',
+    optionText: 'min-w-0 flex-1',
+  },
+  variants: {
+    variant: {
+      default: '',
+      buttons: {
+        option:
+          'justify-center rounded-lg border border-ui-border bg-ui-bg px-4 text-sm font-medium text-ui-fg shadow-xs has-[:checked]:border-ui-primary has-[:checked]:bg-ui-primary has-[:checked]:text-ui-primary-fg',
+      },
+      cards: {
+        option:
+          'flex-1 justify-between rounded-lg border border-ui-border bg-ui-bg p-4 shadow-xs has-[:checked]:border-ui-primary has-[:checked]:bg-ui-bg-muted',
+      },
+      pills: {
+        option:
+          'rounded-full bg-ui-bg-muted px-2 py-1 text-sm font-medium leading-4 text-ui-fg has-[:checked]:bg-ui-primary has-[:checked]:text-ui-primary-fg',
+      },
+      segmented: {
+        option:
+          'flex-1 justify-center rounded-md px-4 text-sm font-medium text-ui-fg-muted has-[:checked]:bg-ui-bg has-[:checked]:text-ui-fg has-[:checked]:shadow-xs',
+      },
+    },
+    size: {
+      base: '',
+      sm: { option: 'h-8 px-3 text-sm' },
+      xs: { option: 'h-6 px-2 text-xs' },
+    },
+    accent: { true: '', false: '' },
+  },
+  compoundVariants: [
+    {
+      accent: false,
+      variant: 'buttons',
+      class: {
+        option:
+          'has-[:checked]:border-ui-fg has-[:checked]:bg-ui-bg-muted has-[:checked]:text-ui-fg',
+      },
+    },
+    {
+      accent: false,
+      variant: 'cards',
+      class: { option: 'has-[:checked]:border-ui-fg has-[:checked]:bg-ui-bg-muted' },
+    },
+    {
+      accent: false,
+      variant: 'pills',
+      class: { option: 'has-[:checked]:bg-ui-fg has-[:checked]:text-ui-bg' },
+    },
+  ],
+  defaultVariants: { variant: 'default', size: 'base', accent: true },
+}))
+@let(parts = styles({ variant, size, accent }))
+@if(variant === 'default')
+  @component('ui::with-inline-field', fieldProps)
+    <span
+      data-ui-radio
+      data-ui-control
+      {{
+        $props
+          .only(['class'])
+          .merge({ class: parts.control({ class: $props.get('class') }) })
+          .mergeIf(checked, { 'data-checked': true })
+          .toAttrs()
+      }}
+    >
+      <input
+        type="radio"
+        {{
+          $props
+            .except(componentProps)
+            .merge({ class: parts.input() })
+            .mergeIf(showName, { name })
+            .toAttrs()
+        }}
+      />
+      <span class="{{ parts.dot() }}"></span>
+    </span>
+  @end
+@else
+  <label
+    data-ui-radio
+    data-ui-control
+    {{
+      $props
+        .only(['class'])
+        .merge({ class: parts.option({ class: $props.get('class') }) })
+        .mergeIf(checked, { 'data-checked': true })
+        .mergeIf(variant === 'buttons', { 'data-ui-radio-buttons': true })
+        .mergeIf(variant === 'cards', { 'data-ui-radio-cards': true })
+        .mergeIf(variant === 'pills', { 'data-ui-radio-pills': true })
+        .mergeIf(variant === 'segmented', { 'data-ui-radio-segmented': true })
+        .toAttrs()
+    }}
+  >
+    <input
+      type="radio"
+      {{
+        $props
+          .except(componentProps)
+          .merge({ class: parts.input() })
+          .mergeIf(showName, { name })
+          .toAttrs()
+      }}
+    />
+    @if(icon)
+      @svg($ui.iconName(icon), { class: parts.optionIcon() })
+    @end
+    @if(content)
+      <span class="{{ parts.optionText() }}">
+        @if(variant === 'cards')
+          <span class="block text-sm font-medium text-ui-fg">{{{ content }}}</span>
+          @if(description)
+            <span class="block text-sm text-ui-fg-muted">{{ description }}</span>
+          @end
+        @else
+          {{{ content }}}
+        @end
+      </span>
+    @end
+    @if(variant === 'cards' && indicator)
+      <span class="{{ parts.control() }}"><span class="{{ parts.dot() }}"></span></span>
+    @end
+    @if(iconTrailing)
+      @svg($ui.iconName(iconTrailing), { class: parts.optionIcon() })
+    @end
+  </label>
+@end

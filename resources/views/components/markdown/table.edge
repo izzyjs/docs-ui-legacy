@@ -1,0 +1,11 @@
+{{--
+  A markdown table can be wider than the article column — the runtime event
+  table has five columns and needs about 900px — so it scrolls inside its own
+  bordered box rather than spilling out under the contents rail.
+--}}
+
+<div class="docs-table-scroll my-6 overflow-x-auto rounded-ui-lg border border-ui-border">
+<table{{{ $markdown.utils.stringifyAttributes(node.properties) }}}>
+@markdownSlot()
+</table>
+</div>

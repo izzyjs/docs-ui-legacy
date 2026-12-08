@@ -1,0 +1,18 @@
+@let(styles = $ui.variants({
+  base: 'flex size-6 items-center justify-center rounded-ui-sm text-xs font-medium text-ui-fg-muted',
+}))
+
+<div
+  data-ui-pagination-ellipsis
+  {{
+    $props
+      .except(['class'])
+      .merge({
+        'aria-disabled': 'true',
+        class: styles({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  &hellip;
+</div>

@@ -1,0 +1,26 @@
+@let(iconName = $props.get('name') ?? $props.get('icon'))
+@let(variant = $props.get('variant') || 'outline')
+@let(isDecorative = !$props.get('aria-label') && !$props.get('aria-labelledby'))
+@let(styles = $ui.variants({
+  base: 'shrink-0',
+  variants: {
+    variant: {
+      outline: 'size-6',
+      solid: 'size-6',
+      mini: 'size-5',
+      micro: 'size-4',
+    },
+  },
+  defaultVariants: {
+    variant: 'outline',
+  },
+}))
+@if(iconName)
+  @let(formattedName = $ui.iconName(iconName))
+  @svg(formattedName, {
+    ...$props.except(['name', 'icon', 'variant', 'class', 'aria-hidden']).all(),
+    'data-ui-icon': true,
+    ...(isDecorative ? { 'aria-hidden': 'true' } : {}),
+    class: styles({ variant, class: $props.get('class') }),
+  })
+@end

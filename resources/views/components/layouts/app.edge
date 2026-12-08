@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    @!site.head({ title })
+  </head>
+  <body
+    class="grid min-h-screen grid-cols-1 [grid-template-areas:'header''main'] [grid-template-rows:auto_1fr] bg-ui-bg text-ui-fg antialiased"
+  >
+    @!site.header({ sidebar: false })
+
+    <ui::main id="content" class="mx-auto w-full max-w-3xl">
+      {{{ await $slots.main() }}}
+    </ui::main>
+
+    @livewireScripts
+  </body>
+</html>

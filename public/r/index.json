@@ -1,0 +1,1204 @@
+{
+  "version": "0.2.0-next.2",
+  "generatedAt": "2026-08-22T02:45:14.747Z",
+  "items": [
+    {
+      "name": "button-or-link",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "button-or-link.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "button-or-link-pure",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "button-or-link-pure.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "button-or-div",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "button-or-div.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "with-tooltip",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "with-tooltip.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "tooltip"
+      ],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "with-field",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "with-field.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "field",
+        "label",
+        "description",
+        "error"
+      ],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "with-inline-field",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "with-inline-field.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "field",
+        "label",
+        "description",
+        "error"
+      ],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "with-reversed-inline-field",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "with-reversed-inline-field.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "field",
+        "label",
+        "description",
+        "error"
+      ],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "with-container",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "with-container.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "container"
+      ],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "button.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "button/group.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button-or-link"
+      ],
+      "documented": true,
+      "title": "Button",
+      "description": "An action button with variants, sizes, icons and a loading state.",
+      "pro": false
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "input.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "input/group.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "input/group/prefix.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "input/group/suffix.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "input/group/affix.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "input/clearable.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "input/copyable.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "input/viewable.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "input/expandable.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "input/file.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "with-field"
+      ],
+      "documented": true,
+      "title": "Input",
+      "description": "A text field with field decoration, prefix and suffix add-ons, and utilities.",
+      "pro": false
+    },
+    {
+      "name": "disclosure",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "disclosure.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "dropdown",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "dropdown.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": true,
+      "title": "Dropdown",
+      "description": "A floating popover anchored to a trigger button.",
+      "pro": false
+    },
+    {
+      "name": "modal",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "modal.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "modal/trigger.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "modal/close.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": true,
+      "title": "Modal",
+      "description": "A dialog overlay for focused workflows, confirmations, and alerts.",
+      "pro": false
+    },
+    {
+      "name": "listbox",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "listbox.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "heading",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "heading.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": true,
+      "title": "Heading",
+      "description": "A typographic title with semantic heading levels and size scales.",
+      "pro": false
+    },
+    {
+      "name": "subheading",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "subheading.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "text",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "text.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": true,
+      "title": "Text",
+      "description": "A typography primitive for body copy, captions, and secondary notes.",
+      "pro": false
+    },
+    {
+      "name": "link",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "link.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "separator.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": true,
+      "title": "Separator",
+      "description": "A divider line separating sections of content.",
+      "pro": false
+    },
+    {
+      "name": "spacer",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "spacer.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "description",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "description.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "label.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "legend",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "legend.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "container",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "container.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "fieldset",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "fieldset.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "legend",
+        "description"
+      ],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "field.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": true,
+      "title": "Field",
+      "description": "A wrapper coordinating labels, controls, descriptions and error messages.",
+      "pro": false
+    },
+    {
+      "name": "header",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "header.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "footer",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "footer.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "with-container"
+      ],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "main",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "main.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "aside",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "aside.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "brand",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "brand.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": true,
+      "title": "Brand",
+      "description": "An application logomark and title link.",
+      "pro": false
+    },
+    {
+      "name": "accent",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "accent.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "profile",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "profile.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "avatar",
+        "icon"
+      ],
+      "documented": true,
+      "title": "Profile",
+      "description": "A user identity summary showing an avatar, name, and optional chevron.",
+      "pro": false
+    },
+    {
+      "name": "error",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "error.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "avatar.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "avatar/group.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "icon",
+        "button-or-link",
+        "with-tooltip"
+      ],
+      "documented": true,
+      "title": "Avatar",
+      "description": "A user portrait with initials, icon, badge and grouping.",
+      "pro": false
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "badge.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "badge/close.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "icon",
+        "button-or-div"
+      ],
+      "documented": true,
+      "title": "Badge",
+      "description": "A compact label for status, counts and tags.",
+      "pro": false
+    },
+    {
+      "name": "callout",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "callout.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "callout/heading.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "callout/text.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "callout/link.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "icon"
+      ],
+      "documented": true,
+      "title": "Callout",
+      "description": "An alert box for tips, warnings, and contextual notices.",
+      "pro": false
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "card.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": true,
+      "title": "Card",
+      "description": "A bordered container for grouping related content.",
+      "pro": false
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "checkbox.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "checkbox/group.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "with-inline-field",
+        "with-field"
+      ],
+      "documented": true,
+      "title": "Checkbox",
+      "description": "A form control for toggling boolean values or selecting multiple items.",
+      "pro": false
+    },
+    {
+      "name": "radio",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "radio.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "radio/group.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "with-inline-field",
+        "with-field"
+      ],
+      "documented": true,
+      "title": "Radio",
+      "description": "A single-selection control for picking one option from a set.",
+      "pro": false
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "switch.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "with-inline-field",
+        "with-reversed-inline-field"
+      ],
+      "documented": true,
+      "title": "Switch",
+      "description": "A toggle control for switching between on and off states.",
+      "pro": false
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "menu.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "menu/item.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "menu/separator.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "menu/heading.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "menu/group.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "menu/submenu.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "menu/radio.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "menu/radio/group.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "menu/checkbox.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "menu/checkbox/group.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button-or-link-pure"
+      ],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "select.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "select/option.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "with-field"
+      ],
+      "documented": true,
+      "title": "Select",
+      "description": "A native dropdown select menu with field decoration support.",
+      "pro": false
+    },
+    {
+      "name": "breadcrumbs",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "breadcrumbs.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "breadcrumbs/item.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "icon"
+      ],
+      "documented": true,
+      "title": "Breadcrumbs",
+      "description": "A navigational trail showing page hierarchy.",
+      "pro": false
+    },
+    {
+      "name": "icon",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "icon.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": true,
+      "title": "Icon",
+      "description": "Vector icons from the Phosphor collection.",
+      "pro": false
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "skeleton.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "skeleton/line.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "skeleton/group.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": true,
+      "title": "Skeleton",
+      "description": "A placeholder preview shown while content is loading.",
+      "pro": false
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "progress.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": true,
+      "title": "Progress",
+      "description": "A visual indicator of task or loading progress.",
+      "pro": false
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "tooltip.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "tooltip/content.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "dropdown"
+      ],
+      "documented": true,
+      "title": "Tooltip",
+      "description": "A brief contextual hint displayed on hover or keyboard focus.",
+      "pro": false
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "textarea.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "with-field"
+      ],
+      "documented": true,
+      "title": "Textarea",
+      "description": "A multi-line text input field for longer form responses.",
+      "pro": false
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "pagination.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "pagination/item.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "pagination/ellipsis.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": true,
+      "title": "Pagination",
+      "description": "Controls for navigating across pages of divided content.",
+      "pro": false
+    },
+    {
+      "name": "navbar",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "navbar.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "navbar/item.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "navbar/badge.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button-or-link"
+      ],
+      "documented": true,
+      "title": "Navbar",
+      "description": "Horizontal navigation items with active link tracking.",
+      "pro": false
+    },
+    {
+      "name": "navlist",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "navlist.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "navlist/item.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "navlist/group.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "navlist/badge.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button-or-link"
+      ],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "navmenu",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "navmenu.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "navmenu/item.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "navmenu/separator.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button-or-link"
+      ],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "sidebar.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "sidebar/item.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "sidebar/group.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "sidebar/header.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "sidebar/brand.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "sidebar/profile.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "sidebar/toggle.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "sidebar/backdrop.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "sidebar/collapse.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "sidebar/nav.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "sidebar/search.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "sidebar/spacer.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "avatar",
+        "navlist",
+        "tooltip"
+      ],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    },
+    {
+      "name": "otp",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "otp.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "otp/input.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "otp/group.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "otp/separator.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "with-field"
+      ],
+      "documented": true,
+      "title": "OTP",
+      "description": "A segmented one-time passcode input for verification codes.",
+      "pro": false
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "table.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "table/columns.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "table/column.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "table/sortable.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "table/rows.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "table/row.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "table/cell.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "pagination",
+        "icon"
+      ],
+      "documented": true,
+      "title": "Table",
+      "description": "A structured data table with sortable columns and cell styling.",
+      "pro": false
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "toast.edge",
+          "type": "registry:ui"
+        },
+        {
+          "path": "toast/group.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [],
+      "documented": true,
+      "title": "Toast",
+      "description": "A transient notification popover for feedback and alerts.",
+      "pro": false
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "toggle.edge",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "with-tooltip"
+      ],
+      "documented": false,
+      "title": null,
+      "description": null,
+      "pro": false
+    }
+  ]
+}

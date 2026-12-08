@@ -1,0 +1,15 @@
+@let(styles = $ui.variants({
+  base: 'flex isolate *:not-first:-ml-2 **:ring-white **:dark:ring-zinc-900 **:data-[slot=avatar]:ring-4 **:data-[slot=avatar]:data-[size=sm]:ring-2 **:data-[slot=avatar]:data-[size=xs]:ring-2',
+}))
+
+<div
+  data-ui-avatar-group
+  {{
+    $props
+      .except(['class'])
+      .merge({ class: styles({ class: $props.get('class') }) })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</div>

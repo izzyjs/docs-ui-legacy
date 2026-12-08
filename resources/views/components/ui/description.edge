@@ -1,0 +1,25 @@
+@let(srOnly = $ui.bool($props.get('srOnly') ?? $props.get('sr-only')))
+@let(styles = $ui.variants({
+  base: 'text-sm text-ui-fg-muted',
+  variants: {
+    srOnly: {
+      true: 'sr-only',
+      false: '',
+    },
+  },
+  defaultVariants: { srOnly: false },
+}))
+
+<p
+  data-ui-description
+  {{
+    $props
+      .except(['srOnly', 'sr-only', 'class'])
+      .merge({
+        class: styles({ srOnly, class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</p>

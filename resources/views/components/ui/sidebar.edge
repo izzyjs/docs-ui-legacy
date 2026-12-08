@@ -1,0 +1,40 @@
+@let(collapsible = $props.get('collapsible') || null)
+@let(stashable = $ui.bool($props.get('stashable')))
+@let(sticky = $ui.bool($props.get('sticky')))
+@let(collapsibleOnMobile = stashable || collapsible === 'mobile' || $ui.bool(collapsible))
+@let(styles = $ui.variants({
+  base: '[grid-area:sidebar] z-10 flex w-64 flex-col gap-4 bg-ui-bg p-4 text-ui-fg',
+  variants: {
+    collapsibleOnMobile: {
+      true: 'max-lg:data-ui-sidebar-cloak:hidden data-ui-sidebar-on-mobile:data-ui-sidebar-collapsed-mobile:-translate-x-full data-ui-sidebar-on-mobile:fixed! data-ui-sidebar-on-mobile:start-0! data-ui-sidebar-on-mobile:top-0! data-ui-sidebar-on-mobile:z-20! data-ui-sidebar-on-mobile:min-h-dvh! data-ui-sidebar-on-mobile:max-h-dvh! data-ui-sidebar-on-mobile:transition-transform',
+      false: '',
+    },
+    sticky: {
+      true: 'max-h-dvh overflow-y-auto overscroll-contain',
+      false: '',
+    },
+  },
+  defaultVariants: { collapsibleOnMobile: false, sticky: false },
+}))
+
+<ui-sidebar
+  data-ui-component
+  data-ui-sidebar
+  data-ui-sidebar
+  data-ui-sidebar-cloak
+  x-data
+  {{
+    $props
+      .except(['collapsible', 'stashable', 'sticky', 'class'])
+      .merge({
+        class: styles({ collapsibleOnMobile, sticky, class: $props.get('class') }),
+      })
+      .mergeIf(collapsible, { collapsible: collapsible === 'mobile' ? 'mobile' : 'true' })
+      .mergeIf(stashable, { stashable: true })
+      .mergeIf(sticky, { sticky: true })
+      .mergeIf(collapsibleOnMobile, { 'x-init': "$el.classList.add('transition-transform')" })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</ui-sidebar>

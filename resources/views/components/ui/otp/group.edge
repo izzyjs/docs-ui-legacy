@@ -1,0 +1,17 @@
+@let(styles = $ui.variants({
+  base: 'flex items-center gap-1.5 w-auto',
+}))
+
+<div
+  data-ui-otp-group
+  {{
+    $props
+      .except(['class'])
+      .merge({
+        class: styles({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</div>

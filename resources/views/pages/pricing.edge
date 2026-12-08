@@ -1,0 +1,63 @@
+@layouts.default({ title: 'Pricing' })
+  <section class="mx-auto max-w-4xl space-y-10 py-16">
+    <header class="space-y-2 text-center">
+      <ui::heading level="1" size="xl" class="text-3xl">Plans</ui::heading>
+      <ui::text size="lg">Public components are free, forever.</ui::text>
+    </header>
+
+    <div class="grid gap-6 md:grid-cols-2">
+      <ui::card class="space-y-4">
+        <ui::heading level="2" size="lg">Free</ui::heading>
+        <ui::text variant="strong" size="xl">Open source</ui::text>
+        <ul class="space-y-2">
+          <li class="flex items-start gap-2">
+            @svg('ph:check', { class: 'mt-0.5 size-4 shrink-0 text-ui-primary' })
+            <ui::text size="sm">Every public component</ui::text>
+          </li>
+          <li class="flex items-start gap-2">
+            @svg('ph:check', { class: 'mt-0.5 size-4 shrink-0 text-ui-primary' })
+            <ui::text size="sm">The full documentation</ui::text>
+          </li>
+          <li class="flex items-start gap-2">
+            @svg('ph:check', { class: 'mt-0.5 size-4 shrink-0 text-ui-primary' })
+            <ui::text size="sm">Install with <code class="font-mono text-xs">node ace ui:add</code></ui::text>
+          </li>
+        </ul>
+        <ui::button href="{{ route('docs.index') }}" variant="outline">Browse components</ui::button>
+      </ui::card>
+
+      <ui::card class="space-y-4">
+        <div class="flex items-center gap-2">
+          <ui::heading level="2" size="lg">Pro</ui::heading>
+          <ui::badge color="orange">Pro</ui::badge>
+        </div>
+        <ui::text variant="strong" size="xl">Subscription</ui::text>
+        <ul class="space-y-2">
+          <li class="flex items-start gap-2">
+            @svg('ph:check', { class: 'mt-0.5 size-4 shrink-0 text-ui-primary' })
+            <ui::text size="sm">A licence key that authenticates the CLI</ui::text>
+          </li>
+          <li class="flex items-start gap-2">
+            @svg('ph:check', { class: 'mt-0.5 size-4 shrink-0 text-ui-primary' })
+            <ui::text size="sm">Access to the Pro registry endpoint</ui::text>
+          </li>
+          <li class="flex items-start gap-2">
+            @svg('ph:check', { class: 'mt-0.5 size-4 shrink-0 text-ui-primary' })
+            <ui::text size="sm">Continuous updates</ui::text>
+          </li>
+        </ul>
+
+        @if(hasActiveLicense)
+          <ui::button href="{{ route('dashboard') }}" variant="primary">View my licence</ui::button>
+        @elseif(isAuthenticated)
+          <form method="POST" action="{{ route('pricing.checkout') }}">
+            {{ csrfField() }}
+            <ui::button type="submit" variant="primary">Get Pro</ui::button>
+          </form>
+        @else
+          <ui::button href="{{ route('login') }}" variant="primary">Get Pro</ui::button>
+        @end
+      </ui::card>
+    </div>
+  </section>
+@end

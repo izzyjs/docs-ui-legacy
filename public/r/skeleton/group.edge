@@ -1,0 +1,17 @@
+@let(animate = $props.get('animate') || null)
+@let(styles = $ui.variants({ base: 'contents group/skeleton' }))
+
+<div
+  data-ui-skeleton-group
+  {{
+    $props
+      .except(['animate', 'class'])
+      .merge({
+        class: styles({ class: $props.get('class') }),
+        'data-animate': animate || undefined,
+      })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</div>

@@ -1,0 +1,17 @@
+@let(styles = $ui.variants({
+  base: '@container flex items-center justify-between gap-3 border-t border-ui-border pt-3',
+}))
+
+<div
+  data-ui-pagination
+  {{
+    $props
+      .except(['class'])
+      .merge({
+        class: styles({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</div>

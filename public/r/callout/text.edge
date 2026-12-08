@@ -1,0 +1,17 @@
+@let(styles = $ui.variants({
+  base: 'text-sm',
+}))
+
+<div
+  data-ui-callout-text
+  {{
+    $props
+      .except(['class'])
+      .merge({
+        class: styles({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</div>

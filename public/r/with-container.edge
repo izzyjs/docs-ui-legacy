@@ -1,0 +1,8 @@
+@let(container = $ui.props.get('container'))
+@if(container && container !== '0')
+  @component('ui::container', { class: $ui.props.get('class') })
+    {{{ await $slots.main() }}}
+  @end
+@else
+  {{{ await $slots.main() }}}
+@end

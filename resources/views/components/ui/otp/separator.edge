@@ -1,0 +1,17 @@
+@let(styles = $ui.variants({
+  base: 'px-2 font-bold text-ui-fg-muted select-none',
+}))
+
+<span
+  data-ui-otp-separator
+  {{
+    $props
+      .except(['class'])
+      .merge({
+        class: styles({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  &mdash;
+</span>

@@ -1,0 +1,59 @@
+@let(direction = $props.get('direction') || null)
+@let(sortable = $ui.bool($props.get('sortable')))
+@let(sorted = $ui.bool($props.get('sorted')))
+@let(align = $props.get('align') || 'start')
+@let(sticky = $ui.bool($props.get('sticky')))
+@let(styles = $ui.variants({
+  slots: {
+    base: 'py-3 px-3 first:ps-0 last:pe-0 text-start text-sm font-medium text-ui-fg border-b border-ui-border **:data-ui-table-sortable:last:me-0',
+    content: 'flex',
+    sortable:
+      'flex items-center gap-1 -my-1 -ms-2 -me-2 px-2 py-1 [text-align:inherit] [text-indent:inherit] [text-shadow:inherit] [text-transform:inherit] [word-spacing:inherit]',
+    icon: 'rounded-sm text-ui-fg-subtle group-hover/sortable:text-ui-fg',
+  },
+  variants: {
+    align: {
+      start: {},
+      center: {
+        base: 'group/center-align',
+        content: 'in-[.group\\/center-align]:justify-center',
+      },
+      end: { base: 'group/end-align', content: 'in-[.group\\/end-align]:justify-end' },
+      right: { base: 'group/end-align', content: 'in-[.group\\/end-align]:justify-end' },
+    },
+    sortable: {
+      true: { base: 'group/sortable' },
+      false: {},
+    },
+    sticky: {
+      true: {
+        base: 'z-10 first:sticky first:left-0 last:sticky last:right-0 first:after:w-8 first:after:absolute first:after:inset-y-0 first:after:right-0 first:after:translate-x-full first:after:pointer-events-none last:after:w-8 last:after:absolute last:after:inset-y-0 last:after:left-0 last:after:-translate-x-full last:after:pointer-events-none in-data-scrolled-right:first:after:inset-shadow-[8px_0px_8px_-8px_rgba(0,0,0,0.05)] in-data-scrolled-left:last:after:inset-shadow-[-8px_0px_8px_-8px_rgba(0,0,0,0.05)]',
+      },
+      false: {},
+    },
+  },
+  defaultVariants: { align: 'start', sortable: false, sticky: false },
+}))
+@let(parts = styles({ align, sortable, sticky }))
+
+<th
+  data-ui-column
+  {{
+    $props
+      .except(['direction', 'sortable', 'sorted', 'align', 'sticky', 'class'])
+      .merge({
+        class: parts.base({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  <div class="{{ parts.content() }}">
+    @if(sortable)
+      @component('ui::table/sortable', { direction, sorted })
+        {{{ await $slots.main() }}}
+      @end
+    @else
+      {{{ await $slots.main() }}}
+    @end
+  </div>
+</th>

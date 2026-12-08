@@ -1,0 +1,38 @@
+@let(legend = $props.get('legend') || null)
+@let(description = $props.get('description') || null)
+@let(styles = $ui.variants({
+  base: [
+    '[&[disabled]_[data-ui-label]]:opacity-50',
+    '[&[disabled]_[data-ui-legend]]:opacity-50',
+    '[&>[data-ui-field]]:mb-3',
+    '[&>[data-ui-field]:has(>[data-ui-description])]:mb-4',
+    '[&>[data-ui-field]:last-child]:mb-0!',
+    '[&>[data-ui-legend]]:mb-4',
+    '[&>[data-ui-legend]:has(+[data-ui-description])]:mb-2',
+    '[&>[data-ui-legend]+[data-ui-description]]:mb-4',
+  ],
+}))
+
+<fieldset
+  data-ui-fieldset
+  {{
+    $props
+      .except(['legend', 'description', 'class'])
+      .merge({
+        class: styles({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  @if(legend)
+    @component('ui::legend')
+      {{ legend }}
+    @end
+  @end
+  @if(description)
+    @component('ui::description')
+      {{ description }}
+    @end
+  @end
+  {{{ await $slots.main() }}}
+</fieldset>

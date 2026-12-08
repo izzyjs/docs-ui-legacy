@@ -1,0 +1,14 @@
+@layouts.default({ title: 'Page not found' })
+  <section class="mx-auto flex min-h-[60vh] max-w-lg flex-col justify-center gap-5 text-center">
+    <ui::text variant="subtle" class="font-mono">404</ui::text>
+    <ui::heading level="1" size="xl" class="text-3xl">Page not found</ui::heading>
+    <ui::text>
+      That page does not exist. It may have been renamed, or the link that brought you here is out
+      of date.
+    </ui::text>
+    <div class="flex justify-center gap-3 pt-2">
+      <ui::button href="{{ route('home') }}" variant="primary">Back home</ui::button>
+      <ui::button href="{{ route('docs.index') }}" variant="outline">Browse components</ui::button>
+    </div>
+  </section>
+@end

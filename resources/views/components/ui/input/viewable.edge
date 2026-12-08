@@ -1,0 +1,20 @@
+@let(styles = $ui.variants({
+  base: 'inline-flex items-center justify-center text-ui-fg-subtle hover:text-ui-fg focus:outline-none transition-colors cursor-pointer',
+}))
+
+<ui-input-viewable
+  data-ui-input-viewable
+  {{
+    $props
+      .except(['class'])
+      .merge({ class: styles({ class: $props.get('class') }) })
+      .toAttrs()
+  }}
+>
+  <span data-viewable-icon-closed>
+    @svg($ui.iconName('ph:eye'), { class: 'size-4', 'aria-hidden': 'true' })
+  </span>
+  <span data-viewable-icon-open class="hidden">
+    @svg($ui.iconName('ph:eye-slash'), { class: 'size-4', 'aria-hidden': 'true' })
+  </span>
+</ui-input-viewable>

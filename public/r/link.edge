@@ -1,0 +1,41 @@
+{{-- packages/ui/registry/link.edge --}}
+@let(tagName = $props.get('as') === 'button' ? 'button' : 'a')
+@let(external = $ui.bool($props.get('external')))
+@let(accent = $props.has('accent') ? $ui.bool($props.get('accent')) : true)
+@let(variant = $props.get('variant') || 'default')
+
+@let(styles = $ui.variants({
+  base: 'inline font-medium underline-offset-[6px] hover:decoration-current transition [[data-color]>&]:text-inherit [[data-color]>&]:decoration-current/20 dark:[[data-color]>&]:decoration-current/50 [[data-color]>&]:hover:decoration-current',
+  variants: {
+    variant: {
+      default: 'underline',
+      ghost: 'no-underline hover:underline',
+      subtle: 'no-underline text-ui-fg-muted hover:text-ui-fg',
+    },
+    accent: {
+      true: '',
+      false: '',
+    },
+  },
+  compoundVariants: [
+    { accent: true, variant: 'default', class: 'text-ui-primary decoration-ui-primary/20' },
+    { accent: false, variant: 'default', class: 'text-ui-fg decoration-ui-fg/20' },
+  ],
+  defaultVariants: { variant: 'default', accent: true },
+}))
+
+<{{ tagName }}
+  data-ui-link
+  {{
+    $props
+      .except(['as', 'external', 'accent', 'variant', 'strong', 'class'])
+      .merge({
+        class: styles({ variant, accent, class: $props.get('class') }),
+      })
+      .mergeIf(tagName === 'button', { type: 'button' })
+      .mergeIf(tagName === 'a' && external, { target: '_blank' })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</{{ tagName }}>

@@ -1,0 +1,25 @@
+@let(container = $ui.bool($props.get('container')))
+@let(styles = $ui.variants({
+  base: '[grid-area:main] p-6 lg:p-8 [[data-ui-container]_&]:px-0',
+  variants: {
+    container: {
+      true: 'mx-auto w-full [:where(&)]:max-w-7xl',
+      false: '',
+    },
+  },
+  defaultVariants: { container: false },
+}))
+
+<div
+  data-ui-main
+  {{
+    $props
+      .except(['container', 'class'])
+      .merge({
+        class: styles({ container, class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</div>

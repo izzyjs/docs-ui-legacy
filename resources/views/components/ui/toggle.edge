@@ -1,0 +1,140 @@
+@let(checked =
+  $ui.bool($props.get('checked')) ||
+  $ui.bool($props.get('pressed')) ||
+  $ui.bool($props.get('active')))
+@let(variant = $props.get('variant') || 'outline')
+@let(size = $props.get('size') || 'base')
+@let(icon = $props.get('icon') || $props.get('iconLeading') || null)
+@let(iconTrailing = $props.get('iconTrailing') || null)
+@let(disabled = $ui.bool($props.get('disabled')))
+@let(tooltip = $props.get('tooltip') || null)
+@let(allProps = $props.all())
+@let(wireModelEntry = Object.entries(allProps).find(([key]) => key.startsWith('wire:model')))
+@let(name = $props.get('name') ?? (wireModelEntry ? wireModelEntry[1] : null))
+@let(slotContent = await $slots.main())
+@let(isSquare = $ui.bool($props.get('square')) || !!(slotContent.trim() === '' && icon))
+@let(styles = $ui.variants({
+  slots: {
+    base: 'group relative inline-flex items-center font-medium gap-2 whitespace-nowrap transition rounded-ui-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ui-bg disabled:opacity-50 disabled:pointer-events-none cursor-pointer border select-none',
+    content: 'flex items-center gap-2',
+    icon: 'size-4',
+  },
+  variants: {
+    variant: {
+      outline: {
+        base: 'border-ui-border bg-ui-bg text-ui-fg hover:bg-ui-bg-muted data-[checked]:bg-ui-bg-muted data-[checked]:border-ui-border-subtle data-[checked]:text-ui-fg',
+      },
+      ghost: {
+        base: 'border-transparent bg-transparent text-ui-fg hover:bg-ui-bg-muted data-[checked]:bg-ui-bg-muted',
+      },
+      subtle: {
+        base: 'border-transparent bg-transparent text-ui-fg-muted hover:text-ui-fg hover:bg-ui-bg-muted data-[checked]:bg-ui-bg-muted data-[checked]:text-ui-fg',
+      },
+    },
+    size: {
+      base: { base: 'h-10 text-sm px-4', icon: 'size-4' },
+      sm: { base: 'h-8 text-sm px-3', icon: 'size-4' },
+      xs: { base: 'h-6 text-xs px-2', icon: 'size-3' },
+    },
+    square: {
+      true: {},
+      false: {},
+    },
+    checked: {
+      true: {},
+      false: {},
+    },
+  },
+  compoundVariants: [
+    { size: 'base', square: true, class: { base: 'w-10 px-0 justify-center' } },
+    { size: 'sm', square: true, class: { base: 'w-8 px-0 justify-center' } },
+    { size: 'xs', square: true, class: { base: 'w-6 px-0 justify-center' } },
+  ],
+  defaultVariants: { variant: 'outline', size: 'base', square: false, checked: false },
+}))
+@let(parts = styles({ variant, size, square: isSquare, checked }))
+@if(tooltip)
+  @component('ui::tooltip', { content: tooltip })
+    <ui-toggle
+      data-ui-toggle
+      role="button"
+      tabindex="0"
+      aria-pressed="{{ checked ? 'true' : 'false' }}"
+      {{
+        $props
+          .except([
+            'variant',
+            'size',
+            'square',
+            'checked',
+            'pressed',
+            'active',
+            'icon',
+            'iconLeading',
+            'iconTrailing',
+            'disabled',
+            'tooltip',
+            'class',
+          ])
+          .merge({ class: parts.base({ class: $props.get('class') }) })
+          .mergeIf(name, { name })
+          .mergeIf(checked, { 'data-checked': true })
+          .mergeIf(disabled, { disabled: true, 'aria-disabled': 'true' })
+          .toAttrs()
+      }}
+    >
+      <span class="{{ parts.content() }}">
+        @if(icon)
+          @svg($ui.iconName(icon), { class: parts.icon() })
+        @end
+        @if(slotContent)
+          <span>{{{ slotContent }}}</span>
+        @end
+        @if(iconTrailing)
+          @svg($ui.iconName(iconTrailing), { class: parts.icon() })
+        @end
+      </span>
+    </ui-toggle>
+  @end
+@else
+  <ui-toggle
+    data-ui-toggle
+    role="button"
+    tabindex="0"
+    aria-pressed="{{ checked ? 'true' : 'false' }}"
+    {{
+      $props
+        .except([
+          'variant',
+          'size',
+          'square',
+          'checked',
+          'pressed',
+          'active',
+          'icon',
+          'iconLeading',
+          'iconTrailing',
+          'disabled',
+          'tooltip',
+          'class',
+        ])
+        .merge({ class: parts.base({ class: $props.get('class') }) })
+        .mergeIf(name, { name })
+        .mergeIf(checked, { 'data-checked': true })
+        .mergeIf(disabled, { disabled: true, 'aria-disabled': 'true' })
+        .toAttrs()
+    }}
+  >
+    <span class="{{ parts.content() }}">
+      @if(icon)
+        @svg($ui.iconName(icon), { class: parts.icon() })
+      @end
+      @if(slotContent)
+        <span>{{{ slotContent }}}</span>
+      @end
+      @if(iconTrailing)
+        @svg($ui.iconName(iconTrailing), { class: parts.icon() })
+      @end
+    </span>
+  </ui-toggle>
+@end

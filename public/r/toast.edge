@@ -1,0 +1,73 @@
+@let(position = $props.get('position') || 'bottom end')
+@let(styles = $ui.variants({
+  slots: {
+    dialog:
+      'max-w-sm in-[ui-toast-group]:max-w-none in-[ui-toast-group]:w-xs sm:in-[ui-toast-group]:w-sm',
+    surface: 'flex rounded-xl border border-ui-border bg-ui-bg p-2 shadow-lg',
+    content: 'flex flex-1 items-start gap-4 overflow-hidden',
+    body: 'flex flex-1 gap-2 py-1.5 ps-2.5',
+    icon: 'mt-0.5 hidden size-4 shrink-0',
+    heading:
+      'pb-2 text-sm font-medium text-ui-fg [&:empty]:hidden [&:not(:empty)+div]:font-normal [&:not(:empty)+div]:text-ui-fg-muted',
+    text: 'text-sm font-medium text-ui-fg',
+    close:
+      'inline-flex size-8 items-center justify-center rounded-ui-sm text-ui-fg-muted transition hover:bg-ui-accent hover:text-ui-accent-fg disabled:cursor-default disabled:opacity-50',
+    closeIcon: 'size-5',
+  },
+  variants: {
+    variant: {
+      success: {
+        icon: '[[data-ui-toast-dialog][data-variant=success]_&]:block text-lime-600 dark:text-lime-400',
+      },
+      warning: {
+        icon: '[[data-ui-toast-dialog][data-variant=warning]_&]:block text-amber-500 dark:text-amber-400',
+      },
+      info: {
+        icon: '[[data-ui-toast-dialog][data-variant=info]_&]:block text-cyan-500 dark:text-cyan-400',
+      },
+      danger: {
+        icon: '[[data-ui-toast-dialog][data-variant=danger]_&]:block text-rose-500 dark:text-rose-400',
+      },
+    },
+  },
+}))
+@let(parts = styles())
+@let(rootProps = $props.except(['position', 'class']))
+
+<ui-toast
+  data-ui-toast
+  popover="manual"
+  position="{{ position }}"
+  wire:ignore
+  {{ rootProps.toAttrs() }}
+>
+  <template>
+    <div
+      data-ui-toast-dialog
+      data-variant=""
+      class="{{ parts.dialog({ class: $props.get('class') }) }}"
+    >
+      <div class="{{ parts.surface() }}">
+        <div class="{{ parts.content() }}">
+          <div class="{{ parts.body() }}">
+            @svg('ph:check-circle', { class: parts.icon({ variant: 'success' }) })
+            @svg('ph:warning', { class: parts.icon({ variant: 'warning' }) })
+            @svg('ph:info', { class: parts.icon({ variant: 'info' }) })
+            @svg('ph:warning-circle', { class: parts.icon({ variant: 'danger' }) })
+
+            <div>
+              <div data-toast-heading class="{{ parts.heading() }}"></div>
+              <div data-toast-text class="{{ parts.text() }}"></div>
+            </div>
+          </div>
+
+          <ui-close class="flex items-center">
+            <button type="button" aria-label="Close" class="{{ parts.close() }}">
+              @svg('ph:x', { class: parts.closeIcon() })
+            </button>
+          </ui-close>
+        </div>
+      </div>
+    </div>
+  </template>
+</ui-toast>

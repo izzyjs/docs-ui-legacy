@@ -1,0 +1,41 @@
+@let(position = $props.get('position') || 'bottom')
+@let(align = $props.get('align') || 'start')
+@let(triggerSlot = $slots.trigger ? await $slots.trigger() : null)
+@let(mainSlot = await $slots.main())
+@let(styles = $ui.variants({
+  slots: {
+    base: '',
+    panel:
+      'min-w-48 rounded-ui-lg border border-ui-border bg-ui-bg p-[.3125rem] shadow-xs focus:outline-none',
+  },
+}))
+@let(parts = styles())
+@if(triggerSlot !== null)
+  <ui-menu {{
+    $props
+      .except(['position', 'align', 'gap', 'offset', 'class'])
+      .merge({
+        position: `${position} ${align}`,
+        class: parts.base({ class: $props.get('class') }),
+      })
+      .mergeIf($props.has('gap'), { gap: $props.get('gap') })
+      .mergeIf($props.has('offset'), { offset: $props.get('offset') })
+      .toAttrs()
+  }}>
+    {{{ triggerSlot }}}
+    <div popover="manual" data-ui-menu class="{{ parts.panel() }}">{{{ mainSlot }}}</div>
+  </ui-menu>
+@else
+  <ui-menu
+    popover="manual"
+    data-ui-menu
+    {{
+      $props
+        .except(['position', 'align', 'gap', 'offset', 'class'])
+        .merge({ class: parts.panel({ class: $props.get('class') }) })
+        .toAttrs()
+    }}
+  >
+    {{{ mainSlot }}}
+  </ui-menu>
+@end

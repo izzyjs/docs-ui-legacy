@@ -1,0 +1,21 @@
+@let(open = $ui.bool($props.get('open')))
+@let(disabled = $ui.bool($props.get('disabled')))
+@let(styles = $ui.variants({
+  slots: {
+    base: '',
+    panel: 'mt-2 [&:not([data-open])]:hidden',
+  },
+}))
+@let(parts = styles())
+
+<ui-disclosure {{
+  $props
+    .except(['open', 'disabled', 'class'])
+    .mergeIf(open, { open: true })
+    .mergeIf(disabled, { disabled: true })
+    .merge({ class: parts.base({ class: $props.get('class') }) })
+    .toAttrs()
+}}>
+  {{{ await $slots.trigger() }}}
+  <div class="{{ parts.panel() }}">{{{ await $slots.main() }}}</div>
+</ui-disclosure>

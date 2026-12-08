@@ -1,0 +1,38 @@
+{{--
+  `iconLeading` is camelCase on purpose: the `<ui::…>` processor only
+  camelCases colon-separated keys, so the kebab form this file used to carry
+  was dropped and the magnifier never rendered.
+--}}
+
+<div data-ui-docs-search class="w-full space-y-2">
+  <ui::input
+    wire:model.live="term"
+    type="search"
+    size="sm"
+    placeholder="Search"
+    iconLeading="ph:magnifying-glass"
+    aria-label="Search the docs"
+  />
+
+  @if(results.length > 0)
+    <ul class="overflow-hidden rounded-ui-lg border border-ui-border bg-ui-bg-subtle p-1">
+      @each(entry in results)
+        <li>
+          <a
+            href="{{ entry.href }}"
+            class="flex items-center justify-between gap-2 rounded-ui-sm px-2.5 py-1.5 text-sm text-ui-fg-muted transition hover:bg-ui-muted hover:text-ui-fg"
+          >
+            {{ entry.title }}
+            <span class="text-xs text-ui-fg-subtle">{{ entry.section }}</span>
+          </a>
+        </li>
+      @end
+    </ul>
+  @elseif(term.trim().length >= 2)
+    <p
+      class="rounded-ui-lg border border-ui-border bg-ui-bg-subtle px-2.5 py-2 text-sm text-ui-fg-subtle"
+    >
+      No results for “{{ term.trim() }}”.
+    </p>
+  @end
+</div>

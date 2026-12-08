@@ -1,0 +1,12 @@
+{{--
+  A guide heading with its anchor. rehype-slug already put the id on the node,
+  so the link only has to point at it; the icon stays hidden until the heading
+  is hovered or the link is focused.
+--}}
+
+<h2{{{ $markdown.utils.stringifyAttributes(node.properties) }}}>
+@markdownSlot()
+@if(node.properties.id)
+<a href="#{{ node.properties.id }}" class="anchor-link" aria-label="Link to this section">#</a>
+@end
+</h2>

@@ -1,0 +1,43 @@
+@let(direction = $props.get('direction') || 'asc')
+@let(sorted = $ui.bool($props.get('sorted')))
+@let(styles = $ui.variants({
+  slots: {
+    base: 'group/sortable inline-flex items-center gap-1 -my-1 -ms-2 -me-2 px-2 py-1 text-inherit font-inherit cursor-pointer select-none focus:outline-none',
+    icon: 'rounded-sm text-ui-fg-subtle group-hover/sortable:text-ui-fg',
+    idleIcon: 'opacity-0 group-hover/sortable:opacity-100 transition-opacity',
+  },
+  variants: {
+    sorted: {
+      true: { icon: 'text-ui-fg' },
+      false: {},
+    },
+  },
+  defaultVariants: { sorted: false },
+}))
+@let(parts = styles({ sorted }))
+
+<button
+  type="button"
+  data-ui-table-sortable
+  {{
+    $props
+      .except(['direction', 'sorted', 'class'])
+      .merge({ class: parts.base({ class: $props.get('class') }) })
+      .mergeIf(sorted, { 'data-sorted': true })
+      .toAttrs()
+  }}
+>
+  <div>{{{ await $slots.main() }}}</div>
+  <div class="{{ parts.icon() }}">
+    @if(sorted)
+      @!component('ui::icon', {
+        name: direction === 'asc' ? 'caret-up' : 'caret-down',
+        variant: 'micro',
+      })
+    @else
+      <div class="{{ parts.idleIcon() }}">
+        @!component('ui::icon', { name: 'caret-down', variant: 'micro' })
+      </div>
+    @end
+  </div>
+</button>

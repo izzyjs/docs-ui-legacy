@@ -1,0 +1,14 @@
+@let(type = $props.get('type') || 'button')
+@let(href = $props.get('href') || null)
+@let(as = $props.get('as') || null)
+@if(as === 'div' && !href)
+  <div {{ $props.except(['type', 'href', 'as']).toAttrs() }}>{{{ await $slots.main() }}}</div>
+@elseif(as === 'a' || href)
+  <a href="{{ href }}" {{ $props.except(['type', 'href', 'as']).toAttrs() }}>
+    {{{ await $slots.main() }}}
+  </a>
+@else
+  <button {{ $props.except(['type', 'href', 'as']).merge({ type }).toAttrs() }}>
+    {{{ await $slots.main() }}}
+  </button>
+@end

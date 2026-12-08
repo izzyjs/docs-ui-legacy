@@ -1,0 +1,82 @@
+@let(href = $props.get('href') || null)
+@let(icon = $props.get('icon') || null)
+@let(iconTrailing = $props.get('iconTrailing') || null)
+@let(iconVariant = $props.get('iconVariant') || 'mini')
+@let(variant = $props.get('variant') || 'default')
+@let(disabled = $ui.bool($props.get('disabled')))
+@let(indent = $ui.bool($props.get('indent')))
+@let(kbd = $props.get('kbd') || null)
+@let(suffix = $props.get('suffix') || null)
+@let(value = $props.get('value') || null)
+@let(slotContent = await $slots.main())
+@if(kbd)
+  @assign(suffix = kbd)
+@end
+@let(styles = $ui.variants({
+  slots: {
+    base: 'group flex items-center px-2 py-2 lg:py-1.5 w-full rounded-md text-start text-sm font-medium',
+    icon: 'me-2 shrink-0 text-ui-fg-muted group-hover:text-current',
+    iconTrailing: 'ms-auto shrink-0 text-ui-fg-muted group-hover:text-current',
+    suffix: 'ms-auto opacity-50 text-xs',
+  },
+  variants: {
+    variant: {
+      default: { base: 'text-ui-fg hover:bg-ui-bg-muted' },
+      danger: { base: 'text-ui-fg hover:text-ui-destructive hover:bg-ui-bg-muted' },
+    },
+    iconVariant: {
+      mini: {},
+      outline: { icon: 'size-5', iconTrailing: 'size-5' },
+    },
+    disabled: {
+      true: { base: 'text-ui-fg-muted cursor-not-allowed hover:bg-transparent' },
+      false: { base: '' },
+    },
+  },
+  defaultVariants: { variant: 'default', iconVariant: 'mini', disabled: false },
+}))
+@let(parts = styles({ variant, iconVariant, disabled }))
+@let(itemProps = $props
+  .except([
+    'href',
+    'icon',
+    'iconTrailing',
+    'iconVariant',
+    'variant',
+    'disabled',
+    'indent',
+    'kbd',
+    'suffix',
+    'value',
+    'class',
+  ])
+  .merge({
+    'data-ui-navmenu-item': true,
+    class: parts.base({ class: $props.get('class') }),
+  })
+  .mergeIf(href && !disabled, { href })
+  .mergeIf(value, { value })
+  .mergeIf(disabled, { disabled: true }))
+@component('ui::button-or-link', itemProps)
+  @if(indent)
+    <div class="w-7"></div>
+  @end
+  @if(icon)
+    @svg($ui.iconName(icon), {
+      variant: iconVariant,
+      class: parts.icon(),
+      'data-ui-navmenu-item-icon': true,
+    })
+  @end
+  {{{ slotContent }}}
+  @if(suffix)
+    <span class="{{ parts.suffix() }}">{{ suffix }}</span>
+  @end
+  @if(iconTrailing)
+    @svg($ui.iconName(iconTrailing), {
+      variant: iconVariant,
+      class: parts.iconTrailing(),
+      'data-ui-navmenu-item-icon-trailing': true,
+    })
+  @end
+@end

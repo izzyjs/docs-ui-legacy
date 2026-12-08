@@ -1,0 +1,16 @@
+@let(styles = $ui.variants({
+  base: 'flex w-fit items-stretch [&>[data-ui-group-target]]:flex-1 [&>:first-child]:rounded-r-none [&>:last-child]:rounded-l-none [&>:not(:first-child):not(:last-child)]:rounded-none [&>:not(:first-child)]:-ms-px',
+}))
+
+<div
+  role="group"
+  data-ui-button-group
+  {{
+    $props
+      .except(['class'])
+      .merge({ class: styles({ class: $props.get('class') }) })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</div>

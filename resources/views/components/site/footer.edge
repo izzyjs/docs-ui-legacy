@@ -1,0 +1,43 @@
+<ui::footer container class="border-t border-ui-border">
+  <div class="flex flex-col gap-10 md:flex-row md:justify-between">
+    <div class="max-w-xs space-y-3">
+      <ui::brand name="Izzy UI" href="{{ route('home') }}">
+        <x-slot:logo>
+          @!site.logo({ size: 'size-6' })
+        </x-slot:logo>
+      </ui::brand>
+      <ui::text size="sm">
+        Edge components for AdonisJS and Livewire. You install them, the code is yours.
+      </ui::text>
+    </div>
+
+    <div class="grid grid-cols-2 gap-x-12 gap-y-8 sm:grid-cols-3">
+      <div class="space-y-3">
+        <ui::text size="sm" variant="strong">Product</ui::text>
+        <ul class="space-y-2 text-sm">
+          <li><ui::link href="{{ route('docs.index') }}">Docs</ui::link></li>
+          <li><ui::link href="{{ route('pricing.index') }}">Pricing</ui::link></li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <ui::text size="sm" variant="strong">Resources</ui::text>
+        <ul class="space-y-2 text-sm">
+          <li>
+            <ui::link href="https://github.com/izzyjs/adonisjs-livewire" external>
+              AdonisJS Livewire
+            </ui::link>
+          </li>
+          <li><ui::link href="https://edgejs.dev" external>Edge</ui::link></li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <ui::text size="sm" variant="strong">Community</ui::text>
+        <ul class="space-y-2 text-sm">
+          <li><ui::link href="https://github.com/izzyjs" external>GitHub</ui::link></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</ui::footer>

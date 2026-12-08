@@ -1,0 +1,58 @@
+@let(allProps = $ui.props.all())
+@let(wireModelEntry = Object.entries(allProps).find(([key]) => key.startsWith('wire:model')))
+@let(name = $props.get('name') ?? (wireModelEntry ? wireModelEntry[1] : null))
+@let(componentProps = [
+  'label',
+  'badge',
+  'description',
+  'descriptionTrailing',
+  'labelBadge',
+  'labelAside',
+  'labelTrailing',
+  'labelSrOnly',
+  'fieldVariant',
+  'fieldClass',
+  'labelClass',
+  'descriptionClass',
+  'descriptionSrOnly',
+  'errorMessage',
+  'error',
+  'errorIcon',
+  'errorClass',
+  'class',
+])
+@let(fieldProps = {
+  name,
+  label: $props.get('label') || null,
+  badge: $props.get('badge') || null,
+  description: $props.get('description') || null,
+  descriptionTrailing: $props.get('descriptionTrailing') || null,
+  labelBadge: $props.get('labelBadge') || null,
+  labelAside: $props.get('labelAside') || null,
+  labelTrailing: $props.get('labelTrailing') || null,
+  labelSrOnly: $props.get('labelSrOnly') || null,
+  errorMessage: $props.get('errorMessage') || $props.get('error') || null,
+  errorIcon: $props.get('errorIcon') || null,
+  ...$ui.scopedProps('field', componentProps),
+  ...$ui.scopedProps('label', componentProps),
+  ...$ui.scopedProps('description', componentProps),
+  ...$ui.scopedProps('error', componentProps),
+})
+@let(styles = $ui.variants({
+  base: 'flex w-full items-stretch [&>[data-ui-group-target]]:flex-1 [&>:first-child]:rounded-r-none [&>:last-child]:rounded-l-none [&>:not(:first-child):not(:last-child)]:rounded-none [&>:not(:first-child)]:-ms-px [&>:first-child_input]:rounded-r-none [&>:last-child_input]:rounded-l-none [&>:not(:first-child):not(:last-child)_input]:rounded-none [&>:first-child_button]:rounded-r-none [&>:last-child_button]:rounded-l-none [&>:not(:first-child):not(:last-child)_button]:rounded-none',
+}))
+@component('ui::with-field', fieldProps)
+  <div
+    data-ui-input-group
+    {{
+      $props
+        .except(componentProps)
+        .merge({
+          class: styles({ class: $props.get('class') }),
+        })
+        .toAttrs()
+    }}
+  >
+    {{{ await $slots.main() }}}
+  </div>
+@end

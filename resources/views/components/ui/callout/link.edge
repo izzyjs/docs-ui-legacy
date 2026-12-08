@@ -1,0 +1,27 @@
+@let(external = $ui.bool($props.get('external')))
+@let(href = $props.get('href') || '#')
+@let(rel = $props.get('rel') || (external ? 'noopener noreferrer' : null))
+@let(styles = $ui.variants({
+  base: 'inline-flex items-center gap-1 font-medium underline underline-offset-4 hover:decoration-2 transition-colors cursor-pointer text-inherit',
+}))
+
+<a
+  data-ui-callout-link
+  href="{{ href }}"
+  {{
+    $props
+      .except(['external', 'href', 'rel', 'class'])
+      .merge({ class: styles({ class: $props.get('class') }) })
+      .mergeIf(external, { target: '_blank' })
+      .mergeIf(rel, { rel })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+  @if(external)
+    @svg($ui.iconName('ph:arrow-up-right'), {
+      class: 'size-3.5 inline-block',
+      'aria-hidden': 'true',
+    })
+  @end
+</a>

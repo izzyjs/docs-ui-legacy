@@ -1,0 +1,34 @@
+@let(href = $props.get('href') || null)
+@let(current = $ui.bool($props.get('current')))
+@let(disabled = $ui.bool($props.get('disabled')))
+@let(tagName = current || disabled ? 'div' : (href ? 'a' : 'button'))
+
+@let(styles = $ui.variants({
+  base: 'flex h-6 min-w-6 items-center justify-center rounded-ui-sm px-2 text-xs font-medium',
+  variants: {
+    state: {
+      default: 'text-ui-fg-muted hover:bg-ui-bg-muted hover:text-ui-fg',
+      current: 'cursor-default text-ui-fg',
+      disabled: 'cursor-default text-ui-fg-subtle',
+    },
+  },
+  defaultVariants: { state: 'default' },
+}))
+
+@let(itemState = current ? 'current' : (disabled ? 'disabled' : 'default'))
+
+<{{ tagName }}
+  data-ui-pagination-item
+  {{
+    $props
+      .except(['href', 'current', 'disabled', 'class'])
+      .mergeIf(tagName === 'a', { href })
+      .mergeIf(tagName === 'button', { type: 'button' })
+      .mergeIf(current, { 'aria-current': 'page' })
+      .mergeIf(disabled, { 'aria-disabled': 'true' })
+      .merge({ class: styles({ state: itemState, class: $props.get('class') }) })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</{{ tagName }}>

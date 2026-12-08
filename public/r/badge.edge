@@ -1,0 +1,324 @@
+@let(variant = $props.get('variant') || 'outline')
+@let(size = $props.get('size') || 'md')
+@let(rounded = $ui.bool($props.get('rounded')))
+@let(color = $props.get('color') || 'zinc')
+@let(inset = $ui.bool($props.get('inset')))
+@let(icon = $props.get('icon') || null)
+@let(iconVariant = $props.get('iconVariant') || 'micro')
+@let(iconTrailing = $props.get('iconTrailing') || null)
+@let(label = $props.get('label') || null)
+@let(slotContent = await $slots.main())
+@if(variant === 'pill')
+  @assign(rounded = true)
+  @assign(variant = 'outline')
+@end
+@let(styles = $ui.variants({
+  base: 'inline-flex items-center font-medium whitespace-nowrap [print-color-adjust:exact]',
+  variants: {
+    size: {
+      lg: 'text-sm py-1.5 **:data-ui-badge-icon:me-2',
+      md: 'text-sm py-1 **:data-ui-badge-icon:me-1.5',
+      sm: 'text-xs py-1 **:data-ui-badge-icon:me-1',
+    },
+    rounded: {
+      true: 'rounded-full px-3',
+      false: 'rounded-md px-2',
+    },
+    inset: {
+      true: '-mt-1 -me-2 -mb-1 -ms-2',
+      false: '',
+    },
+    variant: { solid: '', outline: '' },
+    color: {
+      zinc: '',
+      red: '',
+      orange: '',
+      amber: '',
+      yellow: '',
+      lime: '',
+      green: '',
+      emerald: '',
+      teal: '',
+      cyan: '',
+      sky: '',
+      blue: '',
+      indigo: '',
+      violet: '',
+      purple: '',
+      fuchsia: '',
+      pink: '',
+      rose: '',
+    },
+  },
+  compoundVariants: [
+    {
+      color: 'zinc',
+      variant: 'solid',
+      class:
+        'text-white dark:text-white bg-zinc-600 dark:bg-zinc-600 [&:is(button)]:hover:bg-zinc-700 dark:[button]:hover:bg-zinc-500',
+    },
+    {
+      color: 'red',
+      variant: 'solid',
+      class:
+        'text-white dark:text-white bg-red-500 dark:bg-red-600 [&:is(button)]:hover:bg-red-600 dark:[button]:hover:bg-red-500',
+    },
+    {
+      color: 'orange',
+      variant: 'solid',
+      class:
+        'text-white dark:text-white bg-orange-500 dark:bg-orange-600 [&:is(button)]:hover:bg-orange-600 dark:[button]:hover:bg-orange-500',
+    },
+    {
+      color: 'amber',
+      variant: 'solid',
+      class:
+        'text-white dark:text-zinc-950 bg-amber-500 dark:bg-amber-500 [&:is(button)]:hover:bg-amber-600 dark:[button]:hover:bg-amber-400',
+    },
+    {
+      color: 'yellow',
+      variant: 'solid',
+      class:
+        'text-white dark:text-zinc-950 bg-yellow-500 dark:bg-yellow-400 [&:is(button)]:hover:bg-yellow-600 dark:[button]:hover:bg-yellow-300',
+    },
+    {
+      color: 'lime',
+      variant: 'solid',
+      class:
+        'text-white dark:text-white bg-lime-500 dark:bg-lime-600 [&:is(button)]:hover:bg-lime-600 dark:[button]:hover:bg-lime-500',
+    },
+    {
+      color: 'green',
+      variant: 'solid',
+      class:
+        'text-white dark:text-white bg-green-500 dark:bg-green-600 [&:is(button)]:hover:bg-green-600 dark:[button]:hover:bg-green-500',
+    },
+    {
+      color: 'emerald',
+      variant: 'solid',
+      class:
+        'text-white dark:text-white bg-emerald-500 dark:bg-emerald-600 [&:is(button)]:hover:bg-emerald-600 dark:[button]:hover:bg-emerald-500',
+    },
+    {
+      color: 'teal',
+      variant: 'solid',
+      class:
+        'text-white dark:text-white bg-teal-500 dark:bg-teal-600 [&:is(button)]:hover:bg-teal-600 dark:[button]:hover:bg-teal-500',
+    },
+    {
+      color: 'cyan',
+      variant: 'solid',
+      class:
+        'text-white dark:text-white bg-cyan-500 dark:bg-cyan-600 [&:is(button)]:hover:bg-cyan-600 dark:[button]:hover:bg-cyan-500',
+    },
+    {
+      color: 'sky',
+      variant: 'solid',
+      class:
+        'text-white dark:text-white bg-sky-500 dark:bg-sky-600 [&:is(button)]:hover:bg-sky-600 dark:[button]:hover:bg-sky-500',
+    },
+    {
+      color: 'blue',
+      variant: 'solid',
+      class:
+        'text-white dark:text-white bg-blue-500 dark:bg-blue-600 [&:is(button)]:hover:bg-blue-600 dark:[button]:hover:bg-blue-500',
+    },
+    {
+      color: 'indigo',
+      variant: 'solid',
+      class:
+        'text-white dark:text-white bg-indigo-500 dark:bg-indigo-600 [&:is(button)]:hover:bg-indigo-600 dark:[button]:hover:bg-indigo-500',
+    },
+    {
+      color: 'violet',
+      variant: 'solid',
+      class:
+        'text-white dark:text-white bg-violet-500 dark:bg-violet-600 [&:is(button)]:hover:bg-violet-600 dark:[button]:hover:bg-violet-500',
+    },
+    {
+      color: 'purple',
+      variant: 'solid',
+      class:
+        'text-white dark:text-white bg-purple-500 dark:bg-purple-600 [&:is(button)]:hover:bg-purple-600 dark:[button]:hover:bg-purple-500',
+    },
+    {
+      color: 'fuchsia',
+      variant: 'solid',
+      class:
+        'text-white dark:text-white bg-fuchsia-500 dark:bg-fuchsia-600 [&:is(button)]:hover:bg-fuchsia-600 dark:[button]:hover:bg-fuchsia-500',
+    },
+    {
+      color: 'pink',
+      variant: 'solid',
+      class:
+        'text-white dark:text-white bg-pink-500 dark:bg-pink-600 [&:is(button)]:hover:bg-pink-600 dark:[button]:hover:bg-pink-500',
+    },
+    {
+      color: 'rose',
+      variant: 'solid',
+      class:
+        'text-white dark:text-white bg-rose-500 dark:bg-rose-600 [&:is(button)]:hover:bg-rose-600 dark:[button]:hover:bg-rose-500',
+    },
+    {
+      color: 'zinc',
+      variant: 'outline',
+      class:
+        'text-zinc-700 [&_button]:text-zinc-700! dark:text-zinc-200 dark:[&_button]:text-zinc-200! bg-zinc-400/15 dark:bg-zinc-400/40 [&:is(button)]:hover:bg-zinc-400/25 dark:[button]:hover:bg-zinc-400/50',
+    },
+    {
+      color: 'red',
+      variant: 'outline',
+      class:
+        'text-red-700 [&_button]:text-red-700! dark:text-red-200 dark:[&_button]:text-red-200! bg-red-400/20 dark:bg-red-400/40 [&:is(button)]:hover:bg-red-400/30 dark:[button]:hover:bg-red-400/50',
+    },
+    {
+      color: 'orange',
+      variant: 'outline',
+      class:
+        'text-orange-700 [&_button]:text-orange-700! dark:text-orange-200 dark:[&_button]:text-orange-200! bg-orange-400/20 dark:bg-orange-400/40 [&:is(button)]:hover:bg-orange-400/30 dark:[button]:hover:bg-orange-400/50',
+    },
+    {
+      color: 'amber',
+      variant: 'outline',
+      class:
+        'text-amber-700 [&_button]:text-amber-700! dark:text-amber-200 dark:[&_button]:text-amber-200! bg-amber-400/25 dark:bg-amber-400/40 [&:is(button)]:hover:bg-amber-400/40 dark:[button]:hover:bg-amber-400/50',
+    },
+    {
+      color: 'yellow',
+      variant: 'outline',
+      class:
+        'text-yellow-800 [&_button]:text-yellow-800! dark:text-yellow-200 dark:[&_button]:text-yellow-200! bg-yellow-400/25 dark:bg-yellow-400/40 [&:is(button)]:hover:bg-yellow-400/40 dark:[button]:hover:bg-yellow-400/50',
+    },
+    {
+      color: 'lime',
+      variant: 'outline',
+      class:
+        'text-lime-800 [&_button]:text-lime-800! dark:text-lime-200 dark:[&_button]:text-lime-200! bg-lime-400/25 dark:bg-lime-400/40 [&:is(button)]:hover:bg-lime-400/35 dark:[button]:hover:bg-lime-400/50',
+    },
+    {
+      color: 'green',
+      variant: 'outline',
+      class:
+        'text-green-800 [&_button]:text-green-800! dark:text-green-200 dark:[&_button]:text-green-200! bg-green-400/20 dark:bg-green-400/40 [&:is(button)]:hover:bg-green-400/30 dark:[button]:hover:bg-green-400/50',
+    },
+    {
+      color: 'emerald',
+      variant: 'outline',
+      class:
+        'text-emerald-800 [&_button]:text-emerald-800! dark:text-emerald-200 dark:[&_button]:text-emerald-200! bg-emerald-400/20 dark:bg-emerald-400/40 [&:is(button)]:hover:bg-emerald-400/30 dark:[button]:hover:bg-emerald-400/50',
+    },
+    {
+      color: 'teal',
+      variant: 'outline',
+      class:
+        'text-teal-800 [&_button]:text-teal-800! dark:text-teal-200 dark:[&_button]:text-teal-200! bg-teal-400/20 dark:bg-teal-400/40 [&:is(button)]:hover:bg-teal-400/30 dark:[button]:hover:bg-teal-400/50',
+    },
+    {
+      color: 'cyan',
+      variant: 'outline',
+      class:
+        'text-cyan-800 [&_button]:text-cyan-800! dark:text-cyan-200 dark:[&_button]:text-cyan-200! bg-cyan-400/20 dark:bg-cyan-400/40 [&:is(button)]:hover:bg-cyan-400/30 dark:[button]:hover:bg-cyan-400/50',
+    },
+    {
+      color: 'sky',
+      variant: 'outline',
+      class:
+        'text-sky-800 [&_button]:text-sky-800! dark:text-sky-200 dark:[&_button]:text-sky-200! bg-sky-400/20 dark:bg-sky-400/40 [&:is(button)]:hover:bg-sky-400/30 dark:[button]:hover:bg-sky-400/50',
+    },
+    {
+      color: 'blue',
+      variant: 'outline',
+      class:
+        'text-blue-800 [&_button]:text-blue-800! dark:text-blue-200 dark:[&_button]:text-blue-200! bg-blue-400/20 dark:bg-blue-400/40 [&:is(button)]:hover:bg-blue-400/30 dark:[button]:hover:bg-blue-400/50',
+    },
+    {
+      color: 'indigo',
+      variant: 'outline',
+      class:
+        'text-indigo-700 [&_button]:text-indigo-700! dark:text-indigo-200 dark:[&_button]:text-indigo-200! bg-indigo-400/20 dark:bg-indigo-400/40 [&:is(button)]:hover:bg-indigo-400/30 dark:[button]:hover:bg-indigo-400/50',
+    },
+    {
+      color: 'violet',
+      variant: 'outline',
+      class:
+        'text-violet-700 [&_button]:text-violet-700! dark:text-violet-200 dark:[&_button]:text-violet-200! bg-violet-400/20 dark:bg-violet-400/40 [&:is(button)]:hover:bg-violet-400/30 dark:[button]:hover:bg-violet-400/50',
+    },
+    {
+      color: 'purple',
+      variant: 'outline',
+      class:
+        'text-purple-700 [&_button]:text-purple-700! dark:text-purple-200 dark:[&_button]:text-purple-200! bg-purple-400/20 dark:bg-purple-400/40 [&:is(button)]:hover:bg-purple-400/30 dark:[button]:hover:bg-purple-400/50',
+    },
+    {
+      color: 'fuchsia',
+      variant: 'outline',
+      class:
+        'text-fuchsia-700 [&_button]:text-fuchsia-700! dark:text-fuchsia-200 dark:[&_button]:text-fuchsia-200! bg-fuchsia-400/20 dark:bg-fuchsia-400/40 [&:is(button)]:hover:bg-fuchsia-400/30 dark:[button]:hover:bg-fuchsia-400/50',
+    },
+    {
+      color: 'pink',
+      variant: 'outline',
+      class:
+        'text-pink-700 [&_button]:text-pink-700! dark:text-pink-200 dark:[&_button]:text-pink-200! bg-pink-400/20 dark:bg-pink-400/40 [&:is(button)]:hover:bg-pink-400/30 dark:[button]:hover:bg-pink-400/50',
+    },
+    {
+      color: 'rose',
+      variant: 'outline',
+      class:
+        'text-rose-700 [&_button]:text-rose-700! dark:text-rose-200 dark:[&_button]:text-rose-200! bg-rose-400/20 dark:bg-rose-400/40 [&:is(button)]:hover:bg-rose-400/30 dark:[button]:hover:bg-rose-400/50',
+    },
+  ],
+  defaultVariants: {
+    variant: 'outline',
+    size: 'md',
+    rounded: false,
+    inset: false,
+    color: 'zinc',
+  },
+}))
+@let(iconSize = size === 'sm' ? 'size-3' : iconVariant === 'outline' ? 'size-4' : '')
+@let(badgeClass = styles({ variant, size, rounded, inset, color, class: $props.get('class') }))
+@let(buttonOrDivProps = $props
+  .except([
+    'variant',
+    'size',
+    'rounded',
+    'color',
+    'inset',
+    'icon',
+    'iconVariant',
+    'iconTrailing',
+    'label',
+    'class',
+  ])
+  .merge({ class: badgeClass, 'data-ui-badge': true }))
+@component('ui::button-or-div', buttonOrDivProps)
+  @if(icon && typeof icon === 'string')
+    @!component('ui::icon', {
+      name: icon,
+      variant: iconVariant,
+      class: iconSize,
+      'data-ui-badge-icon': true,
+    })
+  @elseif(icon)
+    {{{ icon }}}
+  @end
+  @if(slotContent?.trim())
+    {{{ slotContent }}}
+  @else
+    {{ label }}
+  @end
+  @if(iconTrailing)
+    <div class="ps-1 flex items-center" data-ui-badge-icon:trailing>
+      @if(typeof iconTrailing === 'string')
+        @!component('ui::icon', {
+          name: iconTrailing,
+          variant: iconVariant,
+          class: iconSize,
+        })
+      @else
+        {{{ iconTrailing }}}
+      @end
+    </div>
+  @end
+@end

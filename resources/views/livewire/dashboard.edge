@@ -1,0 +1,68 @@
+<div class="space-y-8 py-10">
+  <header class="flex items-center gap-4">
+    <ui::avatar
+      src="{{ user.avatarUrl }}"
+      name="{{ user.fullName ?? user.githubUsername ?? user.email }}"
+      initials="{{ user.initials }}"
+      size="xl"
+      circle
+    />
+    <div>
+      <ui::heading level="1" size="lg">
+        {{ user.fullName ?? user.githubUsername ?? user.email }}
+      </ui::heading>
+      <ui::text size="sm">&#64;{{ user.githubUsername ?? user.email }}</ui::text>
+    </div>
+  </header>
+
+  @if(license)
+    <ui::card class="space-y-4">
+      <div class="flex items-center justify-between">
+        <ui::heading level="2" size="lg">Your Pro key</ui::heading>
+        <ui::badge color="{{ license.status === 'active' ? 'green' : 'zinc' }}">
+          {{ license.status }}
+        </ui::badge>
+      </div>
+
+      @if(revealed)
+        <ui::input.group>
+          <ui::input value="{{ displayKey }}" readonly class="font-mono" />
+          <ui::input.group.suffix>
+            <ui::input.copyable aria-label="Copy the licence key" />
+          </ui::input.group.suffix>
+        </ui::input.group>
+      @else
+        <div class="flex items-center gap-3">
+          <code
+            class="rounded-ui-sm border border-ui-border bg-ui-bg-muted px-3 py-2 font-mono text-sm"
+          >{{ displayKey }}</code>
+          <ui::button wire:click="reveal" size="sm" variant="outline">Reveal</ui::button>
+        </div>
+      @end
+
+      <ui::text size="sm">
+        @if(license.expiresAt)
+          Valid until {{ license.expiresAt.toFormat('dd LLL yyyy') }}.
+        @else
+          No expiry date.
+        @end
+      </ui::text>
+
+      <div class="space-y-2">
+        <ui::text size="sm" variant="strong">Authenticate the CLI</ui::text>
+        @!site.code({
+          code: `node ace ui:login --token=${revealed ? license.key : '<your-key>'}`,
+          lang: 'bash',
+        })
+      </div>
+    </ui::card>
+  @else
+    <ui::card class="space-y-3">
+      <ui::heading level="2" size="lg">No active licence</ui::heading>
+      <ui::text size="sm">
+        Subscribe to Pro to unlock the licence key that authenticates the CLI.
+      </ui::text>
+      <ui::button href="{{ route('pricing.index') }}" variant="primary">See plans</ui::button>
+    </ui::card>
+  @end
+</div>

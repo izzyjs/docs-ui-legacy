@@ -1,0 +1,15 @@
+@let(styles = $ui.variants({ base: '' }))
+
+<tbody
+  data-ui-rows
+  {{
+    $props
+      .except(['class'])
+      .merge({
+        class: styles({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</tbody>

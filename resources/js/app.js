@@ -1,0 +1,1 @@
+import '@izzyjs/ui/client'

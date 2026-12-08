@@ -1,0 +1,15 @@
+@let(styles = $ui.variants({
+  base: '-mx-[.3125rem] my-[.3125rem] h-px bg-ui-border',
+}))
+
+<div
+  data-ui-navmenu-separator
+  {{
+    $props
+      .except(['class'])
+      .merge({
+        class: styles({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+></div>

@@ -1,0 +1,43 @@
+@let(type = $props.get('type') || 'button')
+@let(href = $props.get('href') || null)
+@let(as = $props.get('as') || null)
+@let(isPlainDiv = as === 'div' && !href)
+@let(currentProp = $props.get('current') ?? null)
+@let(hasCurrent = currentProp !== null)
+@let(current = isPlainDiv
+  ? null
+  : hasCurrent
+    ? currentProp
+    : href
+      ? $ui.isCurrent(href)
+      : false)
+@let(dataCurrent = typeof current === 'boolean' ? (current ? 'true' : 'false') : current)
+@if(isPlainDiv)
+  <div {{ $props.except(['type', 'href', 'as', 'current']).toAttrs() }}>
+    {{{ await $slots.main() }}}
+  </div>
+@elseif(as === 'a' || href)
+  <a
+    href="{{ href }}"
+    {{
+      $props
+        .except(['type', 'href', 'as', 'current'])
+        .mergeIf(dataCurrent !== null, { 'data-current': dataCurrent })
+        .mergeIf(hasCurrent, { 'wire:current.ignore': true })
+        .toAttrs()
+    }}
+  >
+    {{{ await $slots.main() }}}
+  </a>
+@else
+  <button {{
+    $props
+      .except(['type', 'href', 'as', 'current'])
+      .merge({ type })
+      .mergeIf(dataCurrent !== null, { 'data-current': dataCurrent })
+      .mergeIf(hasCurrent, { 'wire:current.ignore': true })
+      .toAttrs()
+  }}>
+    {{{ await $slots.main() }}}
+  </button>
+@end

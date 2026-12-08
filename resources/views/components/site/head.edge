@@ -1,0 +1,34 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title ? `${title} — Izzy UI` : 'Izzy UI — Edge components for AdonisJS' }}</title>
+<meta
+  name="description"
+  content="{{
+    description ??
+      'A copy-in registry of Edge components for AdonisJS and Livewire. Install in one step; the code lives in your repository.'
+  }}"
+>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+>
+
+{{--
+  Applies the stored theme before first paint. `@izzyjs/ui/client` owns the
+  same `theme` key at runtime, but it loads as a module and would repaint.
+--}}
+<script>
+  ;(function () {
+    try {
+      var saved = localStorage.getItem('theme')
+      var dark = saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)
+      document.documentElement.classList.toggle('dark', dark)
+    } catch (error) {}
+  })()
+</script>
+
+@vite(['resources/css/app.css', 'resources/js/app.js'])
+@livewireStyles

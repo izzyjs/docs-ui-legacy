@@ -1,0 +1,26 @@
+{{-- packages/ui/registry/card.edge --}}
+@let(size = $props.get('size') || 'base')
+@let(styles = $ui.variants({
+  base: 'bg-ui-bg dark:bg-white/10 border border-ui-border dark:border-white/10 shadow-xs',
+  variants: {
+    size: {
+      sm: 'p-4 rounded-ui-sm',
+      base: 'p-6 rounded-ui-lg',
+    },
+  },
+  defaultVariants: { size: 'base' },
+}))
+
+<div
+  data-ui-card
+  {{
+    $props
+      .except(['size', 'class'])
+      .merge({
+        class: styles({ size, class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</div>

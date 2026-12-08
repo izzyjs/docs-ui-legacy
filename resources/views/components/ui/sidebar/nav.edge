@@ -1,0 +1,15 @@
+@let(styles = $ui.variants({
+  base: 'flex flex-col gap-1 flex-1',
+}))
+
+<nav
+  data-ui-sidebar-nav
+  {{
+    $props
+      .except(['class'])
+      .merge({ class: styles({ class: $props.get('class') }) })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</nav>

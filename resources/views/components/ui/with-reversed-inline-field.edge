@@ -1,0 +1,37 @@
+@let(allProps = $ui.props.all())
+@let(componentProps = ['name', 'label', 'description'])
+@let(rootProps = $ui.rootProps(['field', 'label', 'description', 'error'], componentProps))
+@let(wireModelEntry = Object.entries(allProps).find(([key]) => key.startsWith('wire:model')))
+@let(name = $props.get('name') ?? (wireModelEntry ? wireModelEntry[1] : null))
+@let(label = $props.get('label') || null)
+@let(description = $props.get('description') || null)
+@let(fieldProps = {
+  ...rootProps,
+  variant: 'inline',
+  ...$ui.scopedProps('field', componentProps),
+})
+@let(labelProps = $ui.scopedProps('label', componentProps))
+@let(descriptionProps = $ui.scopedProps('description', componentProps))
+@let(errorProps = {
+  name,
+  ...$ui.scopedProps('error', componentProps),
+})
+@if(label || description)
+  @component('ui::field', fieldProps)
+    @if(label)
+      @component('ui::label', labelProps)
+        {{ label }}
+      @end
+    @end
+    @if(description)
+      @component('ui::description', descriptionProps)
+        {{ description }}
+      @end
+    @end
+    {{{ await $slots.main() }}}
+    @component('ui::error', errorProps)
+    @end
+  @end
+@else
+  {{{ await $slots.main() }}}
+@end

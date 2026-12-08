@@ -1,0 +1,229 @@
+@let(size = $props.get('size') || 'md')
+@let(circle = $ui.bool($props.get('circle')))
+@let(src = $props.get('src') || null)
+@let(icon = $props.get('icon') || null)
+@let(iconVariant = $props.get('iconVariant') || 'solid')
+@let(name = $props.get('name') || null)
+@let(initials = $props.get('initials') || null)
+@let(initialsSingle = $ui.bool($props.get('initialsSingle')))
+@let(alt = $props.get('alt') || null)
+@let(color = $props.get('color') || null)
+@let(colorSeed = $props.get('colorSeed') || null)
+@let(badge = $props.get('badge') || null)
+@let(badgeColor = $props.get('badgeColor') || null)
+@let(badgeCircle = $props.has('badgeCircle') ? $ui.bool($props.get('badgeCircle')) : null)
+@let(badgePosition = $props.get('badgePosition') || 'bottom right')
+@let(badgeVariant = $props.get('badgeVariant') || null)
+@let(tooltip = $props.get('tooltip') || null)
+@let(href = $props.get('href') || null)
+@let(as = $props.get('as') || null)
+@if(!initials && name)
+  @assign(initials = $ui.initials(name, { single: initialsSingle }))
+@end
+@if(name && tooltip === true)
+  @assign(tooltip = name)
+@end
+@let(slotContent = await $slots.main())
+@let(badgeSlot = $slots.badge ? await $slots.badge() : null)
+@let(hasTextContent = !!(icon || initials || slotContent?.trim()))
+@if(!hasTextContent && !src)
+  @assign(icon = 'ph:user')
+  @assign(hasTextContent = true)
+@end
+@if(color === 'auto')
+  @let(seed = colorSeed || name || icon || initials || '')
+  @assign(color = $ui.colorFromSeed(seed))
+@end
+@if(!color && hasTextContent)
+  @assign(color = 'zinc')
+@end
+@if(badge && typeof badge === 'object' && badge !== null)
+  @if(!badgeColor && badge.$props)
+    @assign(badgeColor = badge.$props.get('color') || null)
+  @end
+  @if(badgeCircle === null && badge.$props)
+    @assign(badgeCircle = badge.$props.get('circle') || null)
+  @end
+  @if(badgePosition === 'bottom right' && badge.$props)
+    @assign(badgePosition = badge.$props.get('position') || 'bottom right')
+  @end
+  @if(!badgeVariant && badge.$props)
+    @assign(badgeVariant = badge.$props.get('variant') || null)
+  @end
+@end
+@if(badgeCircle === null)
+  @assign(badgeCircle = false)
+@end
+@if(!badgeColor)
+  @assign(badgeColor = 'white')
+@end
+@let(styles = $ui.variants({
+  slots: {
+    base: 'relative flex-none isolate flex items-center justify-center rounded-[var(--avatar-radius)] font-medium after:absolute after:inset-0 after:inset-ring-[1px] after:inset-ring-black/7 dark:after:inset-ring-white/10',
+    image: 'rounded-[var(--avatar-radius)] size-full object-cover',
+    icon: 'opacity-75',
+    initials: 'select-none',
+    badge:
+      'absolute z-10 flex items-center justify-center overflow-hidden ring-2 ring-white text-[.625rem] text-zinc-800 tabular-nums font-medium dark:ring-zinc-900 dark:text-white',
+  },
+  variants: {
+    size: {
+      xs: {
+        base: 'size-6 text-xs [--avatar-radius:var(--radius-sm)]',
+        icon: 'size-4',
+        badge: 'h-2 min-w-2',
+      },
+      sm: {
+        base: 'size-8 text-sm [--avatar-radius:var(--radius-md)]',
+        icon: 'size-5',
+        badge: 'h-2 min-w-2',
+      },
+      md: {
+        base: 'size-10 text-sm [--avatar-radius:var(--radius-lg)]',
+        icon: 'size-6',
+        badge: 'h-3 min-w-3',
+      },
+      lg: {
+        base: 'size-12 text-base [--avatar-radius:var(--radius-lg)]',
+        icon: 'size-8',
+        badge: 'h-3 min-w-3',
+      },
+      xl: {
+        base: 'size-16 text-base [--avatar-radius:var(--radius-xl)]',
+        icon: 'size-8',
+        badge: 'h-3 min-w-3',
+      },
+    },
+    circle: {
+      true: { base: '[--avatar-radius:calc(infinity*1px)]', badge: 'rounded-full' },
+      false: { base: '', badge: 'rounded-[3px]' },
+    },
+    color: {
+      zinc: { base: 'bg-zinc-200 text-zinc-800 dark:bg-zinc-600 dark:text-white' },
+      red: { base: 'bg-red-200 text-red-800' },
+      orange: { base: 'bg-orange-200 text-orange-800' },
+      amber: { base: 'bg-amber-200 text-amber-800' },
+      yellow: { base: 'bg-yellow-200 text-yellow-800' },
+      lime: { base: 'bg-lime-200 text-lime-800' },
+      green: { base: 'bg-green-200 text-green-800' },
+      emerald: { base: 'bg-emerald-200 text-emerald-800' },
+      teal: { base: 'bg-teal-200 text-teal-800' },
+      cyan: { base: 'bg-cyan-200 text-cyan-800' },
+      sky: { base: 'bg-sky-200 text-sky-800' },
+      blue: { base: 'bg-blue-200 text-blue-800' },
+      indigo: { base: 'bg-indigo-200 text-indigo-800' },
+      violet: { base: 'bg-violet-200 text-violet-800' },
+      purple: { base: 'bg-purple-200 text-purple-800' },
+      fuchsia: { base: 'bg-fuchsia-200 text-fuchsia-800' },
+      pink: { base: 'bg-pink-200 text-pink-800' },
+      rose: { base: 'bg-rose-200 text-rose-800' },
+    },
+    badgeCircle: {
+      true: { badge: 'rounded-full' },
+      false: { badge: 'rounded-[3px]' },
+    },
+    badgeVariant: {
+      outline: { badge: '' },
+      solid: { badge: '' },
+    },
+    badgePosition: {
+      'top left': { badge: 'top-0 left-0' },
+      'top right': { badge: 'top-0 right-0' },
+      'bottom left': { badge: 'bottom-0 left-0' },
+      'bottom right': { badge: 'bottom-0 right-0' },
+    },
+    badgeColor: {
+      white: { badge: 'bg-white dark:bg-zinc-900' },
+      red: { badge: 'bg-red-500 dark:bg-red-400' },
+      orange: { badge: 'bg-orange-500 dark:bg-orange-400' },
+      amber: { badge: 'bg-amber-500 dark:bg-amber-400' },
+      yellow: { badge: 'bg-yellow-500 dark:bg-yellow-400' },
+      lime: { badge: 'bg-lime-500 dark:bg-lime-400' },
+      green: { badge: 'bg-green-500 dark:bg-green-400' },
+      emerald: { badge: 'bg-emerald-500 dark:bg-emerald-400' },
+      teal: { badge: 'bg-teal-500 dark:bg-teal-400' },
+      cyan: { badge: 'bg-cyan-500 dark:bg-cyan-400' },
+      sky: { badge: 'bg-sky-500 dark:bg-sky-400' },
+      blue: { badge: 'bg-blue-500 dark:bg-blue-400' },
+      indigo: { badge: 'bg-indigo-500 dark:bg-indigo-400' },
+      violet: { badge: 'bg-violet-500 dark:bg-violet-400' },
+      purple: { badge: 'bg-purple-500 dark:bg-purple-400' },
+      fuchsia: { badge: 'bg-fuchsia-500 dark:bg-fuchsia-400' },
+      pink: { badge: 'bg-pink-500 dark:bg-pink-400' },
+      rose: { badge: 'bg-rose-500 dark:bg-rose-400' },
+      zinc: { badge: 'bg-zinc-400 dark:bg-zinc-300' },
+      gray: { badge: 'bg-zinc-400 dark:bg-zinc-300' },
+    },
+  },
+  compoundVariants: [
+    { circle: false, size: 'xs', class: { base: 'after:rounded-sm', image: 'rounded-sm' } },
+    { circle: false, size: 'sm', class: { base: 'after:rounded-md', image: 'rounded-md' } },
+    { circle: false, size: 'md', class: { base: 'after:rounded-lg', image: 'rounded-lg' } },
+    { circle: false, size: 'lg', class: { base: 'after:rounded-lg', image: 'rounded-lg' } },
+    { circle: false, size: 'xl', class: { base: 'after:rounded-xl', image: 'rounded-xl' } },
+    { circle: true, class: { base: 'after:rounded-full', image: 'rounded-full' } },
+    {
+      badgeVariant: 'outline',
+      badgeCircle: true,
+      class: {
+        badge:
+          'after:absolute after:inset-[3px] after:bg-white after:rounded-full dark:after:bg-zinc-900',
+      },
+    },
+    {
+      badgeVariant: 'outline',
+      badgeCircle: false,
+      class: {
+        badge:
+          'after:absolute after:inset-[3px] after:bg-white after:rounded-[1px] dark:after:bg-zinc-900',
+      },
+    },
+  ],
+  defaultVariants: {
+    size: 'md',
+    circle: false,
+    badgeCircle: false,
+    badgePosition: 'bottom right',
+  },
+}))
+@let(parts = styles({
+  size,
+  circle,
+  color,
+  badgeCircle,
+  badgeVariant,
+  badgePosition,
+  badgeColor,
+}))
+@let(tagName = href ? 'a' : as || 'div')
+@component('ui::with-tooltip', { tooltip })
+  @component('ui::button-or-link', {
+    'data-ui-avatar': true,
+    'data-slot': 'avatar',
+    'data-size': size,
+    'data-circle': circle ? 'true' : undefined,
+    as: tagName,
+    href: href,
+    class: parts.base({ class: $props.get('class') }),
+  })
+    @if(src)
+      <img src="{{ src }}" alt="{{ alt || name || '' }}" class="{{ parts.image() }}" />
+    @elseif(icon)
+      @!component('ui::icon', { name: icon, variant: iconVariant, class: parts.icon() })
+    @elseif(initials || slotContent?.trim())
+      <span class="{{ parts.initials() }}">{{ initials ?? slotContent }}</span>
+    @end
+    @if(badge || badgeSlot)
+      @let(badgeClass = badgeSlot ? 'size-fit' : 'px-0.5')
+      <div class="{{ parts.badge({ class: badgeClass }) }}" aria-hidden="true">
+        @if(badgeSlot)
+          {{{ badgeSlot }}}
+        @elseif(typeof badge === 'string')
+          {{ badge }}
+        @elseif(typeof badge === 'object')
+          {{{ await badge.render() }}}
+        @end
+      </div>
+    @end
+  @end
+@end

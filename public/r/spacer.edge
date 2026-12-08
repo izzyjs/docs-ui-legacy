@@ -1,0 +1,15 @@
+@let(styles = $ui.variants({
+  base: 'flex-1',
+}))
+
+<div
+  data-ui-spacer
+  {{
+    $props
+      .except(['class'])
+      .merge({
+        class: styles({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+></div>

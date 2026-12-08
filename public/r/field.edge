@@ -1,0 +1,35 @@
+@let(variant = $props.get('variant') || 'block')
+@let(styles = $ui.variants({
+  base: 'min-w-0 [&:not(:has([data-ui-field])):has([data-ui-control][disabled])>[data-ui-label]]:opacity-50 [&:has(>[data-ui-radio-group][disabled])>[data-ui-label]]:opacity-50 [&:has(>[data-ui-checkbox-group][disabled])>[data-ui-label]]:opacity-50',
+  variants: {
+    variant: {
+      block: 'block',
+      bare: '[:where(&)]:block',
+      inline:
+        'grid gap-x-3 gap-y-1.5 has-[[data-ui-label]~[data-ui-control]]:grid-cols-[1fr_auto] has-[[data-ui-control]~[data-ui-label]]:grid-cols-[auto_1fr] [&>[data-ui-control]~[data-ui-description]]:row-start-2 [&>[data-ui-control]~[data-ui-description]]:col-start-2 [&>[data-ui-control]~[data-ui-error]]:col-span-2 [&>[data-ui-control]~[data-ui-error]]:mt-1 [&>[data-ui-label]~[data-ui-control]]:row-start-1 [&>[data-ui-label]~[data-ui-control]]:col-start-2',
+    },
+  },
+  compoundVariants: [
+    {
+      variant: 'block',
+      class:
+        '*:data-ui-label:mb-3 [&>[data-ui-label]:has(+[data-ui-description])]:mb-2 [&>[data-ui-label]+[data-ui-description]]:mt-0 [&>[data-ui-label]+[data-ui-description]]:mb-3 [&>[data-ui-description]:first-child:has(+*)]:mb-3 [&>*:not([data-ui-label])+[data-ui-description]]:mt-3',
+    },
+  ],
+  defaultVariants: { variant: 'block' },
+}))
+
+<div
+  data-ui-field
+  data-variant="{{ variant }}"
+  {{
+    $props
+      .except(['variant', 'class'])
+      .merge({
+        class: styles({ variant, class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</div>

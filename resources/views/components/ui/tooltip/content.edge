@@ -1,0 +1,26 @@
+@let(kbd = $props.get('kbd') || null)
+@let(styles = $ui.variants({
+  slots: {
+    base: 'relative py-2 px-2.5 rounded-md text-xs text-white font-medium bg-zinc-800 dark:bg-zinc-700 dark:border dark:border-white/10 p-0 overflow-visible',
+    kbd: 'ps-1 text-zinc-300',
+  },
+}))
+@let(parts = styles())
+
+<div
+  popover="manual"
+  data-ui-tooltip-content
+  {{
+    $props
+      .except(['kbd', 'class'])
+      .merge({
+        class: parts.base({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+  @if(kbd)
+    <span class="{{ parts.kbd() }}">{{ kbd }}</span>
+  @end
+</div>

@@ -1,0 +1,87 @@
+@let(icon = $props.get('icon') || null)
+@let(iconTrailing = $props.get('iconTrailing') || null)
+@let(iconVariant = $props.get('iconVariant') || 'outline')
+@let(iconDot = $ui.bool($props.get('iconDot')))
+@let(accent = $props.get('accent') === undefined ? true : $ui.bool($props.get('accent')))
+@let(badge = $props.get('badge') || null)
+@let(badgeColor = $props.get('badgeColor') || null)
+@let(badgeVariant = $props.get('badgeVariant') || null)
+@let(slotContent = await $slots.main())
+@let(squareProp = $props.get('square'))
+@let(square =
+  squareProp === undefined || squareProp === null
+    ? !slotContent?.trim()
+    : $ui.bool(squareProp))
+@let(styles = $ui.variants({
+  slots: {
+    base: 'px-3 h-8 flex items-center rounded-lg relative text-zinc-500 dark:text-white/80 hover:text-zinc-800 dark:hover:text-white data-[current=true]:after:absolute data-[current=true]:after:-bottom-3 data-[current=true]:after:inset-x-0 data-[current=true]:after:h-[2px]',
+    icon: 'shrink-0',
+    content:
+      'flex-1 text-sm font-medium leading-none whitespace-nowrap [[data-nav-footer]_&]:hidden [[data-nav-sidebar]_[data-nav-footer]_&]:block',
+    iconTrailing: 'ms-1 shrink-0',
+    iconDot:
+      'absolute top-[-2px] end-[-2px] size-[6px] rounded-full bg-zinc-500 dark:bg-zinc-400',
+  },
+  variants: {
+    square: { true: { base: 'px-2!' }, false: {} },
+    accent: {
+      true: {
+        base: '[--hover-fill:color-mix(in_oklab,_var(--color-accent-content),_transparent_90%)] data-[current=true]:text-(--color-accent-content) hover:data-[current=true]:text-(--color-accent-content) hover:bg-zinc-800/5 dark:hover:bg-white/10 hover:data-[current=true]:bg-(--hover-fill) data-[current=true]:after:bg-(--color-accent-content)',
+      },
+      false: {
+        base: 'data-[current=true]:text-zinc-800 dark:data-[current=true]:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-white/10 data-[current=true]:after:bg-zinc-800 dark:data-[current=true]:after:bg-white',
+      },
+    },
+  },
+  defaultVariants: { accent: true, square: false },
+}))
+@let(parts = styles({ accent, square }))
+@let(itemProps = $props
+  .except([
+    'icon',
+    'iconTrailing',
+    'iconVariant',
+    'iconDot',
+    'accent',
+    'badge',
+    'badgeColor',
+    'badgeVariant',
+    'square',
+    'class',
+  ])
+  .merge({ 'data-ui-navbar-item': true, class: parts.base({ class: $props.get('class') }) }))
+@component('ui::button-or-link', itemProps)
+  @if(icon)
+    <div class="relative">
+      @svg($ui.iconName(icon), { variant: iconVariant, class: parts.icon() })
+      @if(iconDot)
+        <span data-ui-navbar-item-icon-dot class="{{ parts.iconDot() }}"></span>
+      @end
+    </div>
+  @end
+  @if(slotContent?.trim())
+    <div data-ui-navbar-item-content class="{{ parts.content({ class: icon ? 'ms-3' : '' }) }}">
+      {{{ slotContent }}}
+    </div>
+  @end
+  @if(iconTrailing)
+    <div class="relative {{ iconDot && !icon ? 'ms-1' : '' }}">
+      @svg($ui.iconName(iconTrailing), {
+        variant: iconVariant,
+        class: parts.iconTrailing(),
+      })
+      @if(iconDot && !icon)
+        <span data-ui-navbar-item-icon-dot class="{{ parts.iconDot() }}"></span>
+      @end
+    </div>
+  @end
+  @if(badge !== null && badge !== '')
+    @component('ui::navbar/badge', {
+      color: badgeColor,
+      variant: badgeVariant,
+      class: 'ms-2',
+    })
+      {{{ badge }}}
+    @end
+  @end
+@end

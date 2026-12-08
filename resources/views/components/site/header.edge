@@ -1,0 +1,97 @@
+{{--
+  `ui::navbar.item` resolves its own current state from the request, so the
+  active link needs no flag passed down. The drawer control is
+  `ui::sidebar.toggle`: it dispatches `ui-sidebar-toggle` and the registry's
+  <ui-sidebar> listens, so no aria-expanded is written here.
+--}}
+
+<ui::header
+  sticky
+  container
+  class="z-30 border-b border-ui-border bg-ui-bg/80 backdrop-blur-md"
+>
+  <div class="flex w-full items-center gap-4">
+    @if(sidebar)
+      <ui::sidebar.toggle ariaLabel="Open navigation" class="-ms-2 lg:hidden" />
+    @end
+
+    <ui::brand name="Izzy UI" href="{{ route('home') }}">
+      <x-slot:logo>
+        @!site.logo({ size: 'size-7' })
+      </x-slot:logo>
+    </ui::brand>
+
+    <ui::badge size="sm" color="zinc" class="hidden font-mono sm:inline-flex">v0.1</ui::badge>
+
+    <ui::navbar class="ms-2 hidden md:flex">
+      <ui::navbar.item href="{{ route('docs.index') }}">Components</ui::navbar.item>
+      <ui::navbar.item href="{{ route('docs.show', { section: 'guides', slug: 'installation' }) }}">Docs</ui::navbar.item>
+      <ui::navbar.item href="{{ route('pricing.index') }}">Pricing</ui::navbar.item>
+    </ui::navbar>
+
+    <ui::spacer />
+
+    <ui::button
+      href="https://github.com/izzyjs"
+      target="_blank"
+      rel="noreferrer"
+      variant="ghost"
+      size="sm"
+      icon="ph:github-logo"
+      aria-label="Izzy UI on GitHub"
+      class="hidden sm:inline-flex"
+    />
+
+    <ui::button
+      variant="ghost"
+      size="sm"
+      square
+      aria-label="Toggle theme"
+      onclick="toggleTheme()"
+      class="text-ui-fg-muted hover:text-ui-fg"
+    >
+      @svg('ph:sun', { class: 'size-4 dark:hidden' })
+      @svg('ph:moon', { class: 'hidden size-4 dark:block' })
+    </ui::button>
+
+    @if(auth?.isAuthenticated)
+      <ui::menu position="bottom" align="end">
+        <x-slot:trigger>
+          <button type="button" class="ms-1 rounded-ui-sm">
+            <ui::profile
+              name="{{ auth.user?.githubUsername ?? auth.user?.email }}"
+              avatar="{{ auth.user?.avatarUrl }}"
+              initials="{{ auth.user?.initials }}"
+              circle
+              chevron
+            />
+          </button>
+        </x-slot:trigger>
+
+        <ui::menu.item href="{{ route('dashboard') }}" icon="ph:squares-four">
+          Dashboard
+        </ui::menu.item>
+        <ui::menu.separator />
+        <ui::menu.item icon="ph:sign-out" onclick="document.getElementById('logout-form').submit()">
+          Sign out
+        </ui::menu.item>
+      </ui::menu>
+
+      <form id="logout-form" method="POST" action="{{ route('logout') }}" class="hidden">
+        {{ csrfField() }}
+      </form>
+    @else
+      <ui::button
+        href="{{ route('login') }}"
+        size="sm"
+        variant="ghost"
+        class="hidden sm:inline-flex"
+      >
+        Sign in
+      </ui::button>
+      <ui::button href="{{ route('pricing.index') }}" size="sm" variant="primary">
+        Get Pro
+      </ui::button>
+    @end
+  </div>
+</ui::header>

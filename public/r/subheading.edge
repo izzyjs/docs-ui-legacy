@@ -1,0 +1,28 @@
+@let(requestedSize = $props.get('size') || 'base')
+@let(size = ['sm', 'base', 'lg', 'xl'].includes(requestedSize) ? requestedSize : 'base')
+@let(styles = $ui.variants({
+  base: 'text-ui-fg-muted',
+  variants: {
+    size: {
+      sm: 'text-xs',
+      base: 'text-sm',
+      lg: 'text-base',
+      xl: 'text-lg',
+    },
+  },
+  defaultVariants: { size: 'base' },
+}))
+
+<div
+  data-ui-subheading
+  {{
+    $props
+      .except(['size', 'class'])
+      .merge({
+        class: styles({ size, class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</div>

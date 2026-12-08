@@ -1,0 +1,17 @@
+@let(styles = $ui.variants({
+  base: 'text-base font-medium text-ui-fg',
+}))
+
+<legend
+  data-ui-legend
+  {{
+    $props
+      .except(['class'])
+      .merge({
+        class: styles({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</legend>

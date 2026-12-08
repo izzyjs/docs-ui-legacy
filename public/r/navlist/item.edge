@@ -1,0 +1,127 @@
+@let(icon = $props.get('icon') || null)
+@let(iconTrailing = $props.get('iconTrailing') || null)
+@let(iconVariant = $props.get('iconVariant') || 'outline')
+@let(iconDot = $ui.bool($props.get('iconDot')))
+@let(accent = $props.get('accent') === undefined ? true : $ui.bool($props.get('accent')))
+@let(badge = $props.get('badge') || null)
+@let(badgeColor = $props.get('badgeColor') || null)
+@let(badgeVariant = $props.get('badgeVariant') || null)
+@let(variant = $props.get('variant') || 'default')
+@let(inheritedOutline = variant === 'default')
+@let(slotContent = await $slots.main())
+@let(square = !slotContent?.trim())
+@let(styles = $ui.variants({
+  slots: {
+    base: 'h-10 lg:h-8 relative flex items-center gap-3 rounded-lg py-0 text-start w-full px-3 my-px text-zinc-500 dark:text-white/80',
+    icon: 'shrink-0',
+    content:
+      'flex-1 text-sm font-medium leading-none whitespace-nowrap [[data-nav-footer]_&]:hidden [[data-nav-sidebar]_[data-nav-footer]_&]:block',
+    iconTrailing: 'size-4! shrink-0',
+    iconDot:
+      'absolute top-[-2px] end-[-2px] size-[6px] rounded-full bg-zinc-500 dark:bg-zinc-400',
+  },
+  variants: {
+    variant: {
+      default: '',
+      outline: { base: 'border border-transparent' },
+    },
+    square: {
+      true: { base: 'px-2.5!', icon: 'size-5!' },
+      false: { icon: 'size-4!' },
+    },
+    accent: {
+      true: '',
+      false: '',
+    },
+    inheritedOutline: { true: '', false: '' },
+  },
+  compoundVariants: [
+    {
+      accent: true,
+      variant: 'default',
+      class: {
+        base: 'data-[current=true]:text-(--color-accent-content) hover:data-[current=true]:text-(--color-accent-content) data-[current=true]:bg-zinc-800/[4%] dark:data-[current=true]:bg-white/[7%] hover:text-zinc-800 dark:hover:text-white hover:bg-zinc-800/[4%] dark:hover:bg-white/[7%]',
+      },
+    },
+    {
+      accent: false,
+      variant: 'default',
+      class: {
+        base: 'data-[current=true]:text-zinc-800 dark:data-[current=true]:text-zinc-100 data-[current=true]:bg-zinc-800/[4%] dark:data-[current=true]:bg-white/10 hover:text-zinc-800 dark:hover:text-white hover:bg-zinc-800/[4%] dark:hover:bg-white/10',
+      },
+    },
+    {
+      accent: true,
+      variant: 'outline',
+      class: {
+        base: 'data-[current=true]:text-(--color-accent-content) hover:data-[current=true]:text-(--color-accent-content) data-[current=true]:bg-white dark:data-[current=true]:bg-white/[7%] data-[current=true]:border data-[current=true]:border-zinc-200 dark:data-[current=true]:border-transparent hover:text-zinc-800 dark:hover:text-white dark:hover:bg-white/[7%] hover:bg-zinc-800/5',
+      },
+    },
+    {
+      accent: false,
+      variant: 'outline',
+      class: {
+        base: 'data-[current=true]:text-zinc-800 dark:data-[current=true]:text-zinc-100 data-[current=true]:bg-white dark:data-[current=true]:bg-white/10 data-[current=true]:border data-[current=true]:border-zinc-200 dark:data-[current=true]:border-white/10 data-[current=true]:shadow-xs hover:text-zinc-800 dark:hover:text-white',
+      },
+    },
+    {
+      accent: true,
+      inheritedOutline: true,
+      class: {
+        base: '[[data-ui-navlist-variant=outline]_&]:border [[data-ui-navlist-variant=outline]_&]:border-transparent [[data-ui-navlist-variant=outline]_&]:data-[current=true]:text-(--color-accent-content) [[data-ui-navlist-variant=outline]_&]:hover:data-[current=true]:text-(--color-accent-content) [[data-ui-navlist-variant=outline]_&]:data-[current=true]:bg-white [[data-ui-navlist-variant=outline]_&]:dark:data-[current=true]:bg-white/[7%] [[data-ui-navlist-variant=outline]_&]:data-[current=true]:border-zinc-200 [[data-ui-navlist-variant=outline]_&]:dark:data-[current=true]:border-transparent [[data-ui-navlist-variant=outline]_&]:hover:bg-zinc-800/5 [[data-ui-navlist-variant=outline]_&]:dark:hover:bg-white/[7%]',
+      },
+    },
+    {
+      accent: false,
+      inheritedOutline: true,
+      class: {
+        base: '[[data-ui-navlist-variant=outline]_&]:border [[data-ui-navlist-variant=outline]_&]:border-transparent [[data-ui-navlist-variant=outline]_&]:data-[current=true]:text-zinc-800 [[data-ui-navlist-variant=outline]_&]:dark:data-[current=true]:text-zinc-100 [[data-ui-navlist-variant=outline]_&]:data-[current=true]:bg-white [[data-ui-navlist-variant=outline]_&]:dark:data-[current=true]:bg-white/10 [[data-ui-navlist-variant=outline]_&]:data-[current=true]:border-zinc-200 [[data-ui-navlist-variant=outline]_&]:dark:data-[current=true]:border-white/10 [[data-ui-navlist-variant=outline]_&]:data-[current=true]:shadow-xs',
+      },
+    },
+  ],
+  defaultVariants: { accent: true, square: false, variant: 'default' },
+}))
+@let(parts = styles({ accent, square, variant, inheritedOutline }))
+@let(itemProps = $props
+  .except([
+    'icon',
+    'iconTrailing',
+    'iconVariant',
+    'iconDot',
+    'accent',
+    'badge',
+    'badgeColor',
+    'badgeVariant',
+    'variant',
+    'class',
+  ])
+  .merge({ 'data-ui-navlist-item': true, class: parts.base({ class: $props.get('class') }) }))
+@component('ui::button-or-link', itemProps)
+  @if(icon)
+    <div class="relative">
+      @svg($ui.iconName(icon), { variant: iconVariant, class: parts.icon() })
+      @if(iconDot)
+        <span data-ui-navlist-item-icon-dot class="{{ parts.iconDot() }}"></span>
+      @end
+    </div>
+  @end
+  @if(slotContent?.trim())
+    <div data-ui-navlist-item-content class="{{ parts.content() }}">{{{ slotContent }}}</div>
+  @end
+  @if(iconTrailing)
+    <div class="relative">
+      @svg($ui.iconName(iconTrailing), {
+        variant: iconVariant,
+        class: parts.iconTrailing(),
+      })
+      @if(iconDot && !icon)
+        <span data-ui-navlist-item-icon-dot class="{{ parts.iconDot() }}"></span>
+      @end
+    </div>
+  @end
+  @if(badge !== null && badge !== '')
+    @component('ui::navlist/badge', { color: badgeColor, variant: badgeVariant })
+      {{{ badge }}}
+    @end
+  @end
+@end

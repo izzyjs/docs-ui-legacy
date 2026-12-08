@@ -1,0 +1,78 @@
+@let(href = $props.get('href'))
+@let(icon = $props.get('icon'))
+@let(iconVariant = $props.get('iconVariant') || 'mini')
+@let(separator = $props.get('separator') || null)
+@let(styles = $ui.variants({
+  slots: {
+    base: 'flex items-center text-sm font-medium group/breadcrumb',
+    link: 'text-ui-fg hover:underline decoration-ui-fg/20 underline-offset-4',
+    text: 'text-ui-fg-muted',
+    icon: 'shrink-0',
+    separator: 'mx-1 text-ui-fg-muted group-last/breadcrumb:hidden',
+  },
+  variants: {
+    iconVariant: {
+      mini: {},
+      outline: { icon: 'size-5' },
+    },
+  },
+  defaultVariants: {
+    iconVariant: 'mini',
+  },
+}))
+@let(parts = styles({ iconVariant }))
+
+<div data-ui-breadcrumbs-item class="{{ parts.base() }}">
+  @if(href)
+    <a
+      href="{{ href }}"
+      {{
+        $props
+          .except(['href', 'icon', 'iconVariant', 'separator', 'class'])
+          .merge({
+            class: parts.link({ class: $props.get('class') }),
+          })
+          .toAttrs()
+      }}
+    >
+      @if(icon)
+        @!component('ui::icon', {
+          name: icon,
+          variant: iconVariant,
+          class: parts.icon(),
+        })
+      @else
+        {{{ await $slots.main() }}}
+      @end
+    </a>
+  @else
+    <div {{
+      $props
+        .except(['href', 'icon', 'iconVariant', 'separator', 'class'])
+        .merge({
+          class: parts.text({ class: $props.get('class') }),
+        })
+        .toAttrs()
+    }}>
+      @if(icon)
+        @!component('ui::icon', {
+          name: icon,
+          variant: iconVariant,
+          class: parts.icon(),
+        })
+      @else
+        {{{ await $slots.main() }}}
+      @end
+    </div>
+  @end
+  @if(separator === 'slash')
+    <span class="{{ parts.separator() }}" data-ui-breadcrumb-separator>/</span>
+  @else
+    @!component('ui::icon', {
+      name: separator || 'ph:caret-right',
+      variant: 'mini',
+      class: parts.separator(),
+      'data-ui-breadcrumb-separator': true,
+    })
+  @end
+</div>

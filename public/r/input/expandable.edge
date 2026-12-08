@@ -1,0 +1,15 @@
+@let(styles = $ui.variants({
+  base: 'inline-flex items-center justify-center text-ui-fg-subtle hover:text-ui-fg focus:outline-none transition-colors cursor-pointer',
+}))
+
+<ui-input-expandable
+  data-ui-input-expandable
+  {{
+    $props
+      .except(['class'])
+      .merge({ class: styles({ class: $props.get('class') }) })
+      .toAttrs()
+  }}
+>
+  @svg($ui.iconName('ph:arrows-out-simple'), { class: 'size-4', 'aria-hidden': 'true' })
+</ui-input-expandable>

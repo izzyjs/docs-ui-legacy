@@ -1,0 +1,86 @@
+{{-- attrs --}}
+@let(interactive = $ui.bool($props.get('interactive')))
+@let(position = $props.get('position') || 'top')
+@let(align = $props.get('align') || 'center')
+@let(content = $props.get('content'))
+@let(kbd = $props.get('kbd') || null)
+@let(toggleable = $ui.bool($props.get('toggleable')))
+@let(mainSlot = await $slots.main())
+@let(contentSlot = $slots.content ? await $slots.content() : null)
+@let(hasContent = (content !== null && content !== undefined) || contentSlot !== null)
+{{-- logic --}}
+@let(posAttr = position + (align !== 'center' ? ' ' + align : ''))
+@let(wireModel = $props.get('wire:model') || null)
+@let(styles = $ui.variants({
+  base: '',
+}))
+@if(toggleable)
+  <ui-dropdown
+    data-ui-tooltip
+    position="{{ posAttr }}"
+    {{
+      $props
+        .except([
+          'position',
+          'align',
+          'content',
+          'kbd',
+          'interactive',
+          'toggleable',
+          'class',
+          'wire:model',
+        ])
+        .merge({ class: styles({ class: $props.get('class') }) })
+        .mergeIf(wireModel, { 'wire:model.self': wireModel })
+        .toAttrs()
+    }}
+  >
+    {{{ mainSlot }}}
+    @if(hasContent)
+      @component('ui::tooltip/content', { kbd })
+        @slot('main')
+          @if(contentSlot !== null)
+            {{{ contentSlot }}}
+          @else
+            {{ content }}
+          @end
+        @end
+      @end
+    @end
+  </ui-dropdown>
+@else
+  <ui-tooltip
+    data-ui-tooltip
+    position="{{ posAttr }}"
+    {{
+      $props
+        .except([
+          'position',
+          'align',
+          'content',
+          'kbd',
+          'interactive',
+          'toggleable',
+          'class',
+          'wire:model',
+        ])
+        .merge({ class: styles({ class: $props.get('class') }) })
+        .mergeIf(interactive, { interactive: true })
+        .mergeIf(wireModel, { 'wire:model.self': wireModel })
+        .toAttrs()
+    }}
+  >
+    {{{ mainSlot }}}
+    @if(hasContent)
+      @component('ui::tooltip/content', { kbd })
+        @slot('main')
+          @if(contentSlot !== null)
+            {{{ contentSlot }}}
+          @else
+            {{ content }}
+          @end
+        @end
+      @end
+    @end
+  </ui-tooltip>
+@end

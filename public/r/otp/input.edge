@@ -1,0 +1,20 @@
+@let(mode = $props.get('mode') || 'numeric')
+@let(isPrivate = $ui.bool($props.get('private')))
+@let(styles = $ui.variants({
+  base: 'w-8! grow-0 has-focus-within:z-10 rounded-ui-lg border bg-ui-bg border-ui-border px-0! py-3 text-center text-sm font-semibold text-ui-fg transition focus:outline-none focus:ring-2 focus:ring-ui-ring focus:ring-offset-2 focus:ring-offset-ui-bg disabled:opacity-75',
+}))
+
+<input
+  maxlength="1"
+  data-ui-otp-input
+  {{
+    $props
+      .except(['mode', 'private', 'class'])
+      .merge({
+        type: isPrivate ? 'password' : 'text',
+        class: styles({ class: $props.get('class') }),
+      })
+      .mergeIf(mode === 'numeric', { inputmode: 'numeric' })
+      .toAttrs()
+  }}
+/>

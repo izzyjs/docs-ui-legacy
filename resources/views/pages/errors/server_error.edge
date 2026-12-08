@@ -1,0 +1,12 @@
+@layouts.default({ title: 'Server error' })
+  <section class="mx-auto flex min-h-[60vh] max-w-lg flex-col justify-center gap-5 text-center">
+    <ui::text variant="subtle" class="font-mono">{{ error.code }}</ui::text>
+    <ui::heading level="1" size="xl" class="text-3xl">Something broke on our side</ui::heading>
+    <ui::text>
+      The error has been logged. Try again in a moment.
+    </ui::text>
+    <div class="flex justify-center pt-2">
+      <ui::button href="{{ route('home') }}" variant="primary">Back home</ui::button>
+    </div>
+  </section>
+@end

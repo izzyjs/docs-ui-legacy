@@ -1,0 +1,28 @@
+@let(sticky = $ui.bool($props.get('sticky')))
+@let(styles = $ui.variants({
+  base: '[grid-area:aside]',
+  variants: {
+    sticky: {
+      true: 'max-h-[100vh] overflow-y-auto',
+      false: '',
+    },
+  },
+  defaultVariants: { sticky: false },
+}))
+
+<div
+  data-ui-aside
+  {{
+    $props
+      .except(['sticky', 'class'])
+      .merge({ class: styles({ sticky, class: $props.get('class') }) })
+      .mergeIf(sticky, {
+        'x-data': true,
+        'x-bind:style':
+          "{ position: 'sticky', top: $el.offsetTop + 'px', 'max-height': 'calc(100dvh - ' + $el.offsetTop + 'px)' }",
+      })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</div>

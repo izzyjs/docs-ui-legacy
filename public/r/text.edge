@@ -1,0 +1,62 @@
+@let(inline = $ui.bool($props.get('inline')))
+@let(tagName = inline ? 'span' : 'p')
+@let(variant = $props.get('variant') || 'default')
+@let(requestedColor = $props.get('color') || null)
+@let(color = ['red', 'orange', 'amber', 'yellow', 'lime', 'green', 'emerald', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose'].includes(requestedColor) ? requestedColor : null)
+@let(requestedSize = $props.get('size') || 'base')
+@let(size = ['sm', 'base', 'lg', 'xl'].includes(requestedSize) ? requestedSize : 'base')
+
+@let(styles = $ui.variants({
+  base: 'font-normal',
+  variants: {
+    size: {
+      sm: 'text-xs',
+      base: 'text-sm',
+      lg: 'text-base',
+      xl: 'text-lg',
+    },
+    variant: {
+      default: 'text-ui-fg-muted',
+      strong: 'text-ui-fg',
+      subtle: 'text-ui-fg-subtle',
+    },
+    color: {
+      red: 'text-red-600 dark:text-red-400',
+      orange: 'text-orange-600 dark:text-orange-400',
+      amber: 'text-amber-600 dark:text-amber-500',
+      yellow: 'text-yellow-600 dark:text-yellow-500',
+      lime: 'text-lime-600 dark:text-lime-500',
+      green: 'text-green-600 dark:text-green-500',
+      emerald: 'text-emerald-600 dark:text-emerald-400',
+      teal: 'text-teal-600 dark:text-teal-400',
+      cyan: 'text-cyan-600 dark:text-cyan-400',
+      sky: 'text-sky-600 dark:text-sky-400',
+      blue: 'text-blue-600 dark:text-blue-400',
+      indigo: 'text-indigo-600 dark:text-indigo-400',
+      violet: 'text-violet-600 dark:text-violet-400',
+      purple: 'text-purple-600 dark:text-purple-400',
+      fuchsia: 'text-fuchsia-600 dark:text-fuchsia-400',
+      pink: 'text-pink-600 dark:text-pink-400',
+      rose: 'text-rose-600 dark:text-rose-400',
+    },
+  },
+  defaultVariants: { size: 'base', variant: 'default' },
+}))
+
+<{{ tagName }}
+  data-ui-text
+  {{
+    $props
+      .except(['inline', 'variant', 'color', 'size', 'class'])
+      .merge({
+        class: color
+          ? styles({ size, color, class: $props.get('class') })
+          : styles({ size, variant, class: $props.get('class') }),
+      })
+      .mergeIf(color && inline, { color })
+      .mergeIf(color && !inline, { 'data-color': color })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</{{ tagName }}>

@@ -1,0 +1,79 @@
+@let(vertical = $ui.bool($props.get('vertical')))
+@let(orientation = $props.get('orientation') ?? (vertical ? 'vertical' : 'horizontal'))
+@let(variant = $props.get('variant') || 'default')
+@let(text = $props.get('text') || null)
+@let(styles = $ui.variants({
+  slots: {
+    base: 'border-0 [print-color-adjust:exact]',
+    container: 'flex items-center w-full',
+    line: 'border-0 grow [print-color-adjust:exact]',
+    text: 'shrink mx-6 font-medium text-sm text-zinc-500 dark:text-zinc-300 whitespace-nowrap',
+  },
+  variants: {
+    variant: {
+      default: {
+        base: 'bg-zinc-800/15 dark:bg-white/20',
+        line: 'bg-zinc-800/15 dark:bg-white/20',
+      },
+      subtle: {
+        base: 'bg-zinc-800/5 dark:bg-white/10',
+        line: 'bg-zinc-800/5 dark:bg-white/10',
+      },
+    },
+    orientation: {
+      horizontal: { base: 'h-px w-full', line: 'h-px', container: 'w-full' },
+      vertical: {
+        base: 'self-stretch self-center w-px',
+        line: 'w-px flex-1',
+        container: 'flex-col h-full',
+      },
+    },
+    shrink: {
+      true: { base: 'shrink-0' },
+      false: {},
+    },
+  },
+  defaultVariants: { variant: 'default', orientation: 'horizontal', shrink: false },
+}))
+@let(componentProps = ['vertical', 'orientation', 'variant', 'faint', 'text', 'class'])
+@let(separatorProps = $props.except(componentProps))
+@let(parts = styles({ variant, orientation }))
+@if(text)
+  <div
+    data-orientation="{{ orientation }}"
+    class="{{ parts.container() }}"
+    role="none"
+    data-ui-separator
+  >
+    <div {{
+      separatorProps
+        .merge({
+          class: parts.line({ class: $props.get('class') }),
+        })
+        .toAttrs()
+    }}></div>
+
+    <span class="{{ parts.text() }}">{{ text }}</span>
+
+    <div {{
+      separatorProps
+        .merge({
+          class: parts.line({ class: $props.get('class') }),
+        })
+        .toAttrs()
+    }}></div>
+  </div>
+@else
+  <div
+    data-orientation="{{ orientation }}"
+    role="none"
+    data-ui-separator
+    {{
+      separatorProps
+        .merge({
+          class: parts.base({ shrink: true, class: $props.get('class') }),
+        })
+        .toAttrs()
+    }}
+  ></div>
+@end

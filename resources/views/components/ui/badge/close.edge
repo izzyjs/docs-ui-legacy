@@ -1,0 +1,25 @@
+@let(iconVariant = $props.get('iconVariant') || 'micro')
+@let(icon = $props.get('icon') || 'x')
+@let(iconSize = iconVariant === 'outline' ? 'size-4' : '')
+@let(styles = $ui.variants({
+  base: 'p-1 -my-1 -me-1 opacity-50 hover:opacity-100',
+}))
+
+<button
+  type="button"
+  data-ui-badge-close
+  {{
+    $props
+      .except(['iconVariant', 'icon', 'class'])
+      .merge({
+        class: styles({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  @if(typeof icon === 'string' && icon)
+    @!component('ui::icon', { name: icon, variant: iconVariant, class: iconSize })
+  @else
+    {{{ icon }}}
+  @end
+</button>

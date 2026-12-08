@@ -1,0 +1,30 @@
+@let(placeholder = $props.get('placeholder') || 'Search...')
+@let(kbd = $props.get('kbd') || null)
+@let(styles = $ui.variants({
+  slots: {
+    button:
+      'flex w-full items-center gap-x-2 rounded-ui-lg border border-ui-border bg-ui-bg-muted px-3 py-1.5 text-xs text-ui-fg-muted hover:text-ui-fg hover:border-ui-border-subtle transition-colors cursor-pointer select-none',
+    icon: 'size-4 text-ui-fg-muted',
+    label: 'flex-1 text-start truncate',
+    kbd: 'pointer-events-none ms-auto text-xs text-ui-fg-subtle',
+  },
+}))
+@let(parts = styles())
+
+<button
+  type="button"
+  aria-label="{{ placeholder }}"
+  data-ui-sidebar-search
+  {{
+    $props
+      .except(['placeholder', 'kbd', 'class'])
+      .merge({ class: parts.button({ class: $props.get('class') }) })
+      .toAttrs()
+  }}
+>
+  @svg('ph:magnifying-glass', { class: parts.icon() })
+  <span class="{{ parts.label() }}">{{ placeholder }}</span>
+  @if(kbd)
+    <kbd class="{{ parts.kbd() }}">{{ kbd }}</kbd>
+  @end
+</button>

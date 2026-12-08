@@ -1,0 +1,88 @@
+@let(resize = $props.get('resize') ?? 'vertical')
+@let(rows = $props.get('rows') ?? 4)
+@let(allProps = $ui.props.all())
+@let(wireModelEntry = Object.entries(allProps).find(([key]) => key.startsWith('wire:model')))
+@let(name = $props.get('name') ?? (wireModelEntry ? wireModelEntry[1] : null))
+@let(invalid =
+  $ui.bool($props.get('invalid')) ||
+  !!$props.get('error') ||
+  (name && typeof $ui.hasError === 'function' && $ui.hasError(name)))
+@let(componentProps = [
+  'name',
+  'resize',
+  'invalid',
+  'rows',
+  'label',
+  'badge',
+  'description',
+  'descriptionTrailing',
+  'labelBadge',
+  'labelAside',
+  'labelTrailing',
+  'labelSrOnly',
+  'fieldVariant',
+  'fieldClass',
+  'labelClass',
+  'descriptionClass',
+  'descriptionSrOnly',
+  'error',
+  'errorMessage',
+  'errorIcon',
+  'errorClass',
+  'class',
+])
+@let(fieldProps = {
+  name,
+  label: $props.get('label') || null,
+  badge: $props.get('badge') || null,
+  description: $props.get('description') || null,
+  descriptionTrailing: $props.get('descriptionTrailing') || null,
+  labelBadge: $props.get('labelBadge') || null,
+  labelAside: $props.get('labelAside') || null,
+  labelTrailing: $props.get('labelTrailing') || null,
+  labelSrOnly: $props.get('labelSrOnly') || null,
+  errorMessage: $props.get('errorMessage') || $props.get('error') || null,
+  errorIcon: $props.get('errorIcon') || null,
+  ...$ui.scopedProps('field', componentProps),
+  ...$ui.scopedProps('label', componentProps),
+  ...$ui.scopedProps('description', componentProps),
+  ...$ui.scopedProps('error', componentProps),
+})
+@let(styles = $ui.variants({
+  base: 'block p-3 w-full shadow-xs disabled:shadow-none border rounded-ui-lg bg-ui-bg disabled:bg-ui-bg-muted text-base sm:text-sm text-ui-fg disabled:text-ui-fg-muted placeholder:text-ui-fg-subtle disabled:placeholder:text-ui-fg-subtle focus:outline-none focus:ring-2 focus:ring-ui-ring focus:ring-offset-2 focus:ring-offset-ui-bg',
+  variants: {
+    resize: {
+      none: 'resize-none',
+      both: 'resize',
+      horizontal: 'resize-x',
+      vertical: 'resize-y',
+      false: 'resize-none',
+    },
+    invalid: {
+      true: 'border-ui-destructive shadow-none',
+      false: 'border-ui-border',
+    },
+    rows: {
+      auto: 'field-sizing-content',
+    },
+  },
+  defaultVariants: {
+    resize: 'vertical',
+    invalid: false,
+  },
+}))
+@component('ui::with-field', fieldProps)
+  <textarea
+    data-ui-control
+    data-ui-textarea
+    rows="{{ rows }}"
+    {{
+      $props
+        .except(componentProps)
+        .merge({ class: styles({ resize, invalid, rows, class: $props.get('class') }) })
+        .mergeIf(name, { name })
+        .mergeIf(invalid, { 'aria-invalid': 'true', 'data-invalid': true })
+        .toAttrs()
+    }}
+  >{{{ await $slots.main() }}}</textarea>
+@end

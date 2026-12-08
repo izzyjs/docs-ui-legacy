@@ -1,0 +1,248 @@
+@let(dismissible = $ui.bool($props.get('dismissible')))
+@let(escapable = $ui.bool($props.get('escapable')))
+@let(flyout = $ui.bool($props.get('flyout')))
+@let(position = $props.get('position') || 'right')
+@let(variant = $props.get('variant') || 'default')
+@let(scroll = $props.get('scroll') || null)
+@let(name = $props.get('name') || null)
+@let(trigger = $props.get('trigger') || null)
+@let(wireModel = $props.get('wire:model') || null)
+@let(wireClose =
+  $props.get('wire:close') || $props.get('@close') || $props.get('close') || null)
+@let(wireCancel = $props.get('wire:cancel') || $props.get('@cancel') || null)
+@let(onClose = $props.get('x-on:close') || $props.get('x-onClose') || null)
+@let(onCancel = $props.get('x-on:cancel') || $props.get('x-onCancel') || null)
+@if(variant === 'flyout')
+  @assign(flyout = true)
+  @assign(variant = 'default')
+@end
+@let(closable = $props.has('closable') ? $ui.bool($props.get('closable')) : variant !== 'bare')
+@let(overflow = scroll === 'body' && !flyout)
+@let(styles = $ui.variants({
+  slots: {
+    base: '',
+    dialog: 'relative m-auto',
+    content: 'relative',
+    closeWrapper: 'absolute top-0 right-0 mt-4 mr-4',
+    closeBtn:
+      'inline-flex size-8 items-center justify-center rounded-ui-radius-sm text-ui-fg-muted transition hover:bg-ui-bg-muted hover:text-ui-fg',
+  },
+  variants: {
+    variant: {
+      default: '',
+      floating: '',
+      bare: '',
+    },
+    flyout: {
+      true: '',
+      false: '',
+    },
+    position: {
+      bottom: '',
+      left: '',
+      right: '',
+    },
+    overflow: {
+      true: '',
+      false: '',
+    },
+  },
+  compoundVariants: [
+    {
+      variant: 'default',
+      flyout: false,
+      overflow: false,
+      class: {
+        dialog:
+          'min-w-xs max-w-xl rounded-ui-radius-lg border border-ui-border bg-ui-bg p-6 shadow-ui-shadow-lg',
+      },
+    },
+    {
+      variant: 'floating',
+      flyout: false,
+      overflow: false,
+      class: {
+        dialog:
+          'min-w-xs max-w-xl rounded-ui-radius-lg border border-ui-border bg-ui-bg p-6 shadow-ui-shadow-lg',
+      },
+    },
+    {
+      variant: 'bare',
+      flyout: false,
+      overflow: false,
+      class: { dialog: 'bg-transparent' },
+    },
+    {
+      variant: 'default',
+      flyout: false,
+      overflow: true,
+      class: {
+        content:
+          'min-w-xs max-w-xl rounded-ui-radius-lg border border-ui-border bg-ui-bg p-6 shadow-ui-shadow-lg',
+      },
+    },
+    {
+      variant: 'floating',
+      flyout: false,
+      overflow: true,
+      class: {
+        content:
+          'min-w-xs max-w-xl rounded-ui-radius-lg border border-ui-border bg-ui-bg p-6 shadow-ui-shadow-lg',
+      },
+    },
+    {
+      variant: 'bare',
+      flyout: false,
+      overflow: true,
+      class: { content: 'bg-transparent' },
+    },
+    {
+      variant: 'default',
+      flyout: true,
+      position: 'bottom',
+      class: {
+        dialog:
+          'fixed m-0 mt-auto min-w-full overflow-y-auto border-t border-ui-border bg-ui-bg p-8',
+      },
+    },
+    {
+      variant: 'default',
+      flyout: true,
+      position: 'left',
+      class: {
+        dialog:
+          'fixed m-0 mr-auto min-h-dvh max-h-dvh min-w-[25rem] overflow-y-auto border-e border-ui-border bg-ui-bg p-8',
+      },
+    },
+    {
+      variant: 'default',
+      flyout: true,
+      position: 'right',
+      class: {
+        dialog:
+          'fixed m-0 ml-auto min-h-dvh max-h-dvh min-w-[25rem] overflow-y-auto border-s border-ui-border bg-ui-bg p-8',
+      },
+    },
+    {
+      variant: 'floating',
+      flyout: true,
+      position: 'bottom',
+      class: {
+        dialog:
+          'fixed m-2 mt-auto min-w-[calc(100%-1rem)] overflow-y-auto rounded-ui-radius-lg border border-ui-border bg-ui-bg p-8 shadow-ui-shadow-lg',
+      },
+    },
+    {
+      variant: 'floating',
+      flyout: true,
+      position: 'left',
+      class: {
+        dialog:
+          'fixed m-2 mr-auto min-h-[calc(100dvh-1rem)] max-h-[calc(100dvh-1rem)] min-w-[25rem] overflow-y-auto rounded-ui-radius-lg border border-ui-border bg-ui-bg p-8 shadow-ui-shadow-lg',
+      },
+    },
+    {
+      variant: 'floating',
+      flyout: true,
+      position: 'right',
+      class: {
+        dialog:
+          'fixed m-2 ml-auto min-h-[calc(100dvh-1rem)] max-h-[calc(100dvh-1rem)] min-w-[25rem] overflow-y-auto rounded-ui-radius-lg border border-ui-border bg-ui-bg p-8 shadow-ui-shadow-lg',
+      },
+    },
+    {
+      variant: 'bare',
+      flyout: true,
+      class: { dialog: 'bg-transparent' },
+    },
+  ],
+  defaultVariants: {
+    variant: 'default',
+    flyout: false,
+    position: 'right',
+    overflow: false,
+  },
+}))
+@let(parts = styles({ variant, flyout, position, overflow }))
+@let(rootProps = $props
+  .except([
+    'dismissible',
+    'escapable',
+    'closable',
+    'flyout',
+    'position',
+    'variant',
+    'scroll',
+    'name',
+    'trigger',
+    'open',
+    'class',
+    'style',
+    'autofocus',
+    'wire:model',
+    'wire:close',
+    'wire:cancel',
+    'x-on:close',
+    'x-on:cancel',
+    'x-onClose',
+    'x-onCancel',
+    '@close',
+    '@cancel',
+    'close',
+  ])
+  .merge({ 'data-ui-modal': true })
+  .mergeIf($ui.bool($props.get('open')), { open: true })
+  .mergeIf($props.has('dismissible') && !dismissible, { 'disable-click-outside': true })
+  .mergeIf($props.has('escapable') && !escapable, { 'disable-escape': true })
+  .mergeIf(wireModel, { 'wire:model.self': wireModel }))
+@let(dialogProps = $props
+  .only(['autofocus', 'style'])
+  .merge({
+    'wire:ignore.self': true,
+    class: parts.dialog({ class: !overflow ? $props.get('class') : null }),
+  })
+  .mergeIf(name, { 'data-modal': name })
+  .mergeIf(flyout, { 'data-ui-flyout': true })
+  .mergeIf(overflow, { 'data-ui-modal-overflow': true })
+  .mergeIf(wireClose, { 'wire:close': wireClose })
+  .mergeIf(wireCancel, { 'wire:cancel': wireCancel })
+  .mergeIf(onClose, { 'x-on:close': onClose })
+  .mergeIf(onCancel, { 'x-on:cancel': onCancel }))
+
+<ui-modal {{ rootProps.toAttrs() }}>
+  @if($slots.trigger)
+    {{{ await $slots.trigger() }}}
+  @elseif(trigger)
+    {{{ trigger }}}
+  @end
+
+  <dialog {{ dialogProps.toAttrs() }}>
+    @if(overflow)
+      <div class="flex min-h-full items-center justify-center p-4 sm:p-6">
+        <div class="{{ parts.content({ class: $props.get('class') }) }}" data-ui-modal-content>
+          {{{ await $slots.main() }}}
+          @if(closable)
+            <div class="{{ parts.closeWrapper() }}">
+              <ui-close data-ui-modal-close>
+                <button type="button" aria-label="Close modal" class="{{ parts.closeBtn() }}">
+                  @svg('ph:x', { class: 'size-4' })
+                </button>
+              </ui-close>
+            </div>
+          @end
+        </div>
+      </div>
+    @else
+      {{{ await $slots.main() }}}
+      @if(closable)
+        <div class="{{ parts.closeWrapper() }}">
+          <ui-close data-ui-modal-close>
+            <button type="button" aria-label="Close modal" class="{{ parts.closeBtn() }}">
+              @svg('ph:x', { class: 'size-4' })
+            </button>
+          </ui-close>
+        </div>
+      @end
+    @end
+  </dialog>
+</ui-modal>

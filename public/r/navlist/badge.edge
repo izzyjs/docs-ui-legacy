@@ -1,0 +1,225 @@
+@let(variant = $props.get('variant') || 'outline')
+@let(color = $props.get('color') || 'zinc')
+@let(styles = $ui.variants({
+  base: 'text-xs font-medium rounded-sm px-1 py-0.5 min-w-5 text-center',
+  variants: {
+    variant: { solid: '', outline: '' },
+    color: {
+      zinc: '',
+      red: '',
+      orange: '',
+      amber: '',
+      yellow: '',
+      lime: '',
+      green: '',
+      emerald: '',
+      teal: '',
+      cyan: '',
+      sky: '',
+      blue: '',
+      indigo: '',
+      violet: '',
+      purple: '',
+      fuchsia: '',
+      pink: '',
+      rose: '',
+    },
+  },
+  compoundVariants: [
+    {
+      color: 'zinc',
+      variant: 'solid',
+      class: 'text-white dark:text-white bg-zinc-600 dark:bg-zinc-600',
+    },
+    {
+      color: 'red',
+      variant: 'solid',
+      class: 'text-white dark:text-white bg-red-500 dark:bg-red-600',
+    },
+    {
+      color: 'orange',
+      variant: 'solid',
+      class: 'text-white dark:text-white bg-orange-500 dark:bg-orange-600',
+    },
+    {
+      color: 'amber',
+      variant: 'solid',
+      class: 'text-white dark:text-zinc-950 bg-amber-500 dark:bg-amber-500',
+    },
+    {
+      color: 'yellow',
+      variant: 'solid',
+      class: 'text-white dark:text-zinc-950 bg-yellow-500 dark:bg-yellow-400',
+    },
+    {
+      color: 'lime',
+      variant: 'solid',
+      class: 'text-white dark:text-white bg-lime-500 dark:bg-lime-600',
+    },
+    {
+      color: 'green',
+      variant: 'solid',
+      class: 'text-white dark:text-white bg-green-500 dark:bg-green-600',
+    },
+    {
+      color: 'emerald',
+      variant: 'solid',
+      class: 'text-white dark:text-white bg-emerald-500 dark:bg-emerald-600',
+    },
+    {
+      color: 'teal',
+      variant: 'solid',
+      class: 'text-white dark:text-white bg-teal-500 dark:bg-teal-600',
+    },
+    {
+      color: 'cyan',
+      variant: 'solid',
+      class: 'text-white dark:text-white bg-cyan-500 dark:bg-cyan-600',
+    },
+    {
+      color: 'sky',
+      variant: 'solid',
+      class: 'text-white dark:text-white bg-sky-500 dark:bg-sky-600',
+    },
+    {
+      color: 'blue',
+      variant: 'solid',
+      class: 'text-white dark:text-white bg-blue-500 dark:bg-blue-600',
+    },
+    {
+      color: 'indigo',
+      variant: 'solid',
+      class: 'text-white dark:text-white bg-indigo-500 dark:bg-indigo-600',
+    },
+    {
+      color: 'violet',
+      variant: 'solid',
+      class: 'text-white dark:text-white bg-violet-500 dark:bg-violet-600',
+    },
+    {
+      color: 'purple',
+      variant: 'solid',
+      class: 'text-white dark:text-white bg-purple-500 dark:bg-purple-600',
+    },
+    {
+      color: 'fuchsia',
+      variant: 'solid',
+      class: 'text-white dark:text-white bg-fuchsia-500 dark:bg-fuchsia-600',
+    },
+    {
+      color: 'pink',
+      variant: 'solid',
+      class: 'text-white dark:text-white bg-pink-500 dark:bg-pink-600',
+    },
+    {
+      color: 'rose',
+      variant: 'solid',
+      class: 'text-white dark:text-white bg-rose-500 dark:bg-rose-600',
+    },
+    {
+      color: 'zinc',
+      variant: 'outline',
+      class: 'text-zinc-700 dark:text-zinc-200 bg-zinc-400/15 dark:bg-zinc-400/40',
+    },
+    {
+      color: 'red',
+      variant: 'outline',
+      class: 'text-red-700 dark:text-red-200 bg-red-400/20 dark:bg-red-400/40',
+    },
+    {
+      color: 'orange',
+      variant: 'outline',
+      class: 'text-orange-700 dark:text-orange-200 bg-orange-400/20 dark:bg-orange-400/40',
+    },
+    {
+      color: 'amber',
+      variant: 'outline',
+      class: 'text-amber-700 dark:text-amber-200 bg-amber-400/25 dark:bg-amber-400/40',
+    },
+    {
+      color: 'yellow',
+      variant: 'outline',
+      class: 'text-yellow-800 dark:text-yellow-200 bg-yellow-400/25 dark:bg-yellow-400/40',
+    },
+    {
+      color: 'lime',
+      variant: 'outline',
+      class: 'text-lime-800 dark:text-lime-200 bg-lime-400/25 dark:bg-lime-400/40',
+    },
+    {
+      color: 'green',
+      variant: 'outline',
+      class: 'text-green-800 dark:text-green-200 bg-green-400/20 dark:bg-green-400/40',
+    },
+    {
+      color: 'emerald',
+      variant: 'outline',
+      class:
+        'text-emerald-800 dark:text-emerald-200 bg-emerald-400/20 dark:bg-emerald-400/40',
+    },
+    {
+      color: 'teal',
+      variant: 'outline',
+      class: 'text-teal-800 dark:text-teal-200 bg-teal-400/20 dark:bg-teal-400/40',
+    },
+    {
+      color: 'cyan',
+      variant: 'outline',
+      class: 'text-cyan-800 dark:text-cyan-200 bg-cyan-400/20 dark:bg-cyan-400/40',
+    },
+    {
+      color: 'sky',
+      variant: 'outline',
+      class: 'text-sky-800 dark:text-sky-200 bg-sky-400/20 dark:bg-sky-400/40',
+    },
+    {
+      color: 'blue',
+      variant: 'outline',
+      class: 'text-blue-800 dark:text-blue-200 bg-blue-400/20 dark:bg-blue-400/40',
+    },
+    {
+      color: 'indigo',
+      variant: 'outline',
+      class: 'text-indigo-700 dark:text-indigo-200 bg-indigo-400/20 dark:bg-indigo-400/40',
+    },
+    {
+      color: 'violet',
+      variant: 'outline',
+      class: 'text-violet-700 dark:text-violet-200 bg-violet-400/20 dark:bg-violet-400/40',
+    },
+    {
+      color: 'purple',
+      variant: 'outline',
+      class: 'text-purple-700 dark:text-purple-200 bg-purple-400/20 dark:bg-purple-400/40',
+    },
+    {
+      color: 'fuchsia',
+      variant: 'outline',
+      class:
+        'text-fuchsia-700 dark:text-fuchsia-200 bg-fuchsia-400/20 dark:bg-fuchsia-400/40',
+    },
+    {
+      color: 'pink',
+      variant: 'outline',
+      class: 'text-pink-700 dark:text-pink-200 bg-pink-400/20 dark:bg-pink-400/40',
+    },
+    {
+      color: 'rose',
+      variant: 'outline',
+      class: 'text-rose-700 dark:text-rose-200 bg-rose-400/20 dark:bg-rose-400/40',
+    },
+  ],
+  defaultVariants: { variant: 'outline', color: 'zinc' },
+}))
+
+<span
+  data-ui-navlist-badge
+  {{
+    $props
+      .except(['variant', 'color', 'class'])
+      .merge({ class: styles({ variant, color, class: $props.get('class') }) })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</span>

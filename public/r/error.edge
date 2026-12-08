@@ -1,0 +1,57 @@
+@let(name = $props.get('name') || null)
+@let(bag = $props.get('bag') || 'default')
+@let(directMessage = $props.get('message') || null)
+@let(icon = $props.get('icon') ?? 'ph:warning-circle')
+@let(deep = $props.get('deep') === undefined ? true : $ui.bool($props.get('deep')))
+@let(nested = $props.get('nested') === undefined ? true : $ui.bool($props.get('nested')))
+@let(fieldMessage =
+  name &&
+  typeof $ui.getFirstError === 'function' &&
+  (typeof $ui.hasError !== 'function' || $ui.hasError(name, bag))
+    ? $ui.getFirstError(name, bag)
+    : null)
+@let(message = directMessage || fieldMessage)
+@if(!nested)
+  @assign(deep = false)
+@end
+@if(name && !message && deep && typeof $ui.getFirstError === 'function')
+  @assign(message = $ui.getFirstError(`${name}.*`, bag))
+@end
+@let(styles = $ui.variants({
+  slots: {
+    base: 'mt-3 text-sm font-medium text-ui-destructive',
+    icon: 'inline size-4',
+  },
+  variants: {
+    hasMessage: {
+      true: '',
+      false: 'hidden',
+    },
+  },
+  defaultVariants: {
+    hasMessage: false,
+  },
+}))
+@let(parts = styles({ hasMessage: Boolean(message) }))
+
+<div
+  role="alert"
+  aria-live="polite"
+  aria-atomic="true"
+  data-ui-error
+  {{
+    $props
+      .except(['name', 'message', 'icon', 'bag', 'deep', 'nested', 'class'])
+      .merge({
+        class: parts.base({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  @if(icon && icon !== 'false')
+    @svg($ui.iconName(icon), { class: parts.icon() })
+  @end
+  @if(message)
+    {{ message }}
+  @end
+</div>

@@ -1,0 +1,15 @@
+@let(styles = $ui.variants({
+  base: 'inline-flex items-center justify-center text-ui-fg-subtle hover:text-ui-fg focus:outline-none transition-colors cursor-pointer',
+}))
+
+<ui-input-clearable
+  data-ui-input-clearable
+  {{
+    $props
+      .except(['class'])
+      .merge({ class: styles({ class: $props.get('class') }) })
+      .toAttrs()
+  }}
+>
+  @svg($ui.iconName('ph:x'), { class: 'size-4', 'aria-hidden': 'true' })
+</ui-input-clearable>

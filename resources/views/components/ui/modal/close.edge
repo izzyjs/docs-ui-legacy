@@ -1,0 +1,15 @@
+@let(styles = $ui.variants({
+  base: 'contents',
+}))
+
+<ui-close
+  data-ui-modal-close
+  {{
+    $props
+      .except(['class'])
+      .merge({ class: styles({ class: $props.get('class') }) })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</ui-close>

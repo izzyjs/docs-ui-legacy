@@ -1,0 +1,17 @@
+@let(styles = $ui.variants({
+  base: 'mx-auto w-full max-w-7xl px-6 lg:px-8',
+}))
+
+<div
+  data-ui-container
+  {{
+    $props
+      .except(['class'])
+      .merge({
+        class: styles({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</div>

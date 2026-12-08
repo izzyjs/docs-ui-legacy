@@ -1,0 +1,163 @@
+@let(tagName = $props.has('href') ? 'a' : 'button')
+@let(variant = $props.get('variant') || 'outline')
+@let(size = $props.get('size') || 'base')
+@let(align = $props.get('align') || 'center')
+@let(icon = $props.get('icon') || $props.get('iconLeading') || null)
+@let(iconTrailing = $props.get('iconTrailing') || null)
+@let(kbd = $props.get('kbd') || null)
+@let(type = $props.get('type') || 'button')
+@let(wireClick = $ui.props.get('wire:click') || null)
+@let(isJsMethod = typeof wireClick === 'string' && wireClick.startsWith('$js.'))
+@let(defaultLoading = (type === 'submit' && !$props.has('disabled')) || (!!wireClick && !isJsMethod))
+@let(loading = $props.has('loading') ? $ui.bool($props.get('loading')) : defaultLoading)
+@let(usesWireLoading = loading && type !== 'submit' && !isJsMethod)
+@let(color = $props.get('color') || null)
+
+@let(slotContent = await $slots.main())
+@let(isSquare = $ui.bool($props.get('square')) || !!(slotContent.trim() === '' && icon))
+
+@let(styles = $ui.variants({
+  slots: {
+    base: 'group relative inline-flex items-center font-medium gap-2 whitespace-nowrap transition disabled:opacity-75 disabled:cursor-default disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ui-bg',
+    content: 'flex items-center gap-2',
+    icon: 'w-4 h-4',
+    loading: 'absolute inset-0 flex items-center justify-center',
+    spinner: 'animate-spin w-4 h-4',
+    kbd: 'text-xs text-ui-fg-muted',
+  },
+  variants: {
+    variant: {
+      primary: { base: 'bg-ui-primary text-ui-primary-fg hover:bg-ui-primary/90 border border-black/10' },
+      filled: { base: 'bg-ui-accent text-ui-accent-fg border border-ui-border hover:bg-ui-accent/80' },
+      outline: { base: 'bg-ui-bg text-ui-fg border border-ui-border hover:bg-ui-bg-muted' },
+      danger: { base: 'bg-ui-destructive text-ui-destructive-fg hover:bg-ui-destructive/90' },
+      ghost: { base: 'bg-transparent text-ui-fg hover:bg-ui-accent' },
+      subtle: { base: 'bg-transparent text-ui-fg-muted hover:text-ui-fg hover:bg-ui-accent' },
+    },
+    color: {
+      slate: {},
+      gray: {},
+      zinc: {},
+      neutral: {},
+      stone: {},
+      mauve: {},
+      olive: {},
+      mist: {},
+      taupe: {},
+      red: {},
+      orange: {},
+      amber: {},
+      yellow: {},
+      lime: {},
+      green: {},
+      emerald: {},
+      teal: {},
+      cyan: {},
+      sky: {},
+      blue: {},
+      indigo: {},
+      violet: {},
+      purple: {},
+      fuchsia: {},
+      pink: {},
+      rose: {},
+    },
+    size: {
+      base: { base: 'h-10 text-sm rounded-lg', icon: 'w-4 h-4' },
+      sm: { base: 'h-8 text-sm rounded-md', icon: 'w-4 h-4' },
+      xs: { base: 'h-6 text-xs rounded-md', icon: 'w-3 h-3' },
+    },
+    align: {
+      start: { base: 'justify-start' },
+      center: { base: 'justify-center' },
+      end: { base: 'justify-end' },
+    },
+    square: { true: {}, false: {} },
+    loading: {
+      true: {
+        content: 'transition-opacity group-data-[ui-loading]:opacity-0 group-data-[loading]:opacity-0',
+        loading: 'opacity-0 transition-opacity group-data-[ui-loading]:opacity-100 group-data-[loading]:opacity-100',
+      },
+      false: { content: 'opacity-100' },
+    },
+    submit: { true: {}, false: {} },
+  },
+  compoundVariants: [
+    { color: 'slate', variant: 'primary', class: { base: 'bg-slate-800 text-white hover:bg-slate-800/90 dark:bg-white dark:text-slate-800 dark:hover:bg-white/90' } },
+    { color: 'gray', variant: 'primary', class: { base: 'bg-gray-800 text-white hover:bg-gray-800/90 dark:bg-white dark:text-gray-800 dark:hover:bg-white/90' } },
+    { color: 'zinc', variant: 'primary', class: { base: 'bg-zinc-800 text-white hover:bg-zinc-800/90 dark:bg-white dark:text-zinc-800 dark:hover:bg-white/90' } },
+    { color: 'neutral', variant: 'primary', class: { base: 'bg-neutral-800 text-white hover:bg-neutral-800/90 dark:bg-white dark:text-neutral-800 dark:hover:bg-white/90' } },
+    { color: 'stone', variant: 'primary', class: { base: 'bg-stone-800 text-white hover:bg-stone-800/90 dark:bg-white dark:text-stone-800 dark:hover:bg-white/90' } },
+    { color: 'mauve', variant: 'primary', class: { base: 'bg-mauve-800 text-white hover:bg-mauve-800/90 dark:bg-white dark:text-mauve-800 dark:hover:bg-white/90' } },
+    { color: 'olive', variant: 'primary', class: { base: 'bg-olive-800 text-white hover:bg-olive-800/90 dark:bg-white dark:text-olive-800 dark:hover:bg-white/90' } },
+    { color: 'mist', variant: 'primary', class: { base: 'bg-mist-800 text-white hover:bg-mist-800/90 dark:bg-white dark:text-mist-800 dark:hover:bg-white/90' } },
+    { color: 'taupe', variant: 'primary', class: { base: 'bg-taupe-800 text-white hover:bg-taupe-800/90 dark:bg-white dark:text-taupe-800 dark:hover:bg-white/90' } },
+    { color: 'red', variant: 'primary', class: { base: 'bg-red-500 text-white hover:bg-red-600 dark:bg-red-500 dark:hover:bg-red-500/90' } },
+    { color: 'orange', variant: 'primary', class: { base: 'bg-orange-500 text-white hover:bg-orange-600 dark:bg-orange-400 dark:text-orange-950 dark:hover:bg-orange-400/90' } },
+    { color: 'amber', variant: 'primary', class: { base: 'bg-amber-400 text-amber-950 hover:bg-amber-600 dark:bg-amber-400 dark:hover:bg-amber-400/90' } },
+    { color: 'yellow', variant: 'primary', class: { base: 'bg-yellow-400 text-yellow-950 hover:bg-yellow-600 dark:bg-yellow-400 dark:hover:bg-yellow-400/90' } },
+    { color: 'lime', variant: 'primary', class: { base: 'bg-lime-400 text-lime-900 hover:bg-lime-600 dark:bg-lime-400 dark:text-lime-950 dark:hover:bg-lime-400/90' } },
+    { color: 'green', variant: 'primary', class: { base: 'bg-green-600 text-white hover:bg-green-600/90 dark:bg-green-600 dark:hover:bg-green-600/90' } },
+    { color: 'emerald', variant: 'primary', class: { base: 'bg-emerald-600 text-white hover:bg-emerald-600/90 dark:bg-emerald-600 dark:hover:bg-emerald-600/90' } },
+    { color: 'teal', variant: 'primary', class: { base: 'bg-teal-600 text-white hover:bg-teal-600/90 dark:bg-teal-600 dark:hover:bg-teal-600/90' } },
+    { color: 'cyan', variant: 'primary', class: { base: 'bg-cyan-600 text-white hover:bg-cyan-600/90 dark:bg-cyan-600 dark:hover:bg-cyan-600/90' } },
+    { color: 'sky', variant: 'primary', class: { base: 'bg-sky-600 text-white hover:bg-sky-600/90 dark:bg-sky-600 dark:hover:bg-sky-600/90' } },
+    { color: 'blue', variant: 'primary', class: { base: 'bg-blue-500 text-white hover:bg-blue-600 dark:bg-blue-500 dark:hover:bg-blue-500/90' } },
+    { color: 'indigo', variant: 'primary', class: { base: 'bg-indigo-500 text-white hover:bg-indigo-600 dark:bg-indigo-500 dark:hover:bg-indigo-500/90' } },
+    { color: 'violet', variant: 'primary', class: { base: 'bg-violet-500 text-white hover:bg-violet-600 dark:bg-violet-500 dark:hover:bg-violet-500/90' } },
+    { color: 'purple', variant: 'primary', class: { base: 'bg-purple-500 text-white hover:bg-purple-600 dark:bg-purple-500 dark:hover:bg-purple-500/90' } },
+    { color: 'fuchsia', variant: 'primary', class: { base: 'bg-fuchsia-600 text-white hover:bg-fuchsia-600/90 dark:bg-fuchsia-600 dark:hover:bg-fuchsia-600/90' } },
+    { color: 'pink', variant: 'primary', class: { base: 'bg-pink-600 text-white hover:bg-pink-600/90 dark:bg-pink-600 dark:hover:bg-pink-600/90' } },
+    { color: 'rose', variant: 'primary', class: { base: 'bg-rose-500 text-white hover:bg-rose-500/90 dark:bg-rose-500 dark:hover:bg-rose-500/90' } },
+    { loading: true, submit: true, class: { content: 'group-disabled:opacity-0', loading: 'group-disabled:opacity-100' } },
+    { size: 'base', square: true, class: { base: 'w-10 p-0' } },
+    { size: 'base', square: false, class: { base: 'px-4' } },
+    { size: 'sm', square: true, class: { base: 'w-8 p-0' } },
+    { size: 'sm', square: false, class: { base: 'px-3' } },
+    { size: 'xs', square: true, class: { base: 'w-6 p-0' } },
+    { size: 'xs', square: false, class: { base: 'px-2' } },
+  ],
+  defaultVariants: { variant: 'outline', size: 'base', align: 'center', loading: false },
+}))
+
+@let(parts = styles({ variant, color, size, align, square: isSquare, loading, submit: type === 'submit' }))
+
+<{{ tagName }}
+  {{
+    $props
+      .except(['variant', 'size', 'align', 'square', 'color', 'icon', 'iconLeading', 'iconTrailing', 'kbd', 'loading', 'class'])
+      .merge({
+        class: parts.base({ class: $props.get('class') }),
+        'data-ui-component': true,
+        'data-ui-group-target': true,
+      })
+      .mergeIf(tagName === 'button', { type: type })
+      .mergeIf(usesWireLoading, { 'wire:loading.attr': 'data-ui-loading' })
+      .mergeIf(usesWireLoading && !!wireClick && !$props.has('wire:target'), { 'wire:target': wireClick })
+      .toAttrs()
+  }}
+>
+  @if(loading)
+    <div class="{{ parts.loading() }}">
+      @svg('ph:spinner', { class: parts.spinner() })
+    </div>
+  @end
+
+  <div class="{{ parts.content() }}">
+    @if(icon)
+      @svg($ui.iconName(icon), { class: parts.icon() })
+    @end
+
+    @if(slotContent)
+      <span>{{{ slotContent }}}</span>
+    @end
+
+    @if(kbd)
+      <span class="{{ parts.kbd() }}">{{ kbd }}</span>
+    @end
+
+    @if(iconTrailing)
+      @svg($ui.iconName(iconTrailing), { class: parts.icon() })
+    @end
+  </div>
+</{{ tagName }}>

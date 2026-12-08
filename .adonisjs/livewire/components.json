@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "components": {
+    "dashboard": {
+      "name": "dashboard",
+      "source": "app/livewire/dashboard.ts",
+      "props": {
+        "revealed": {
+          "text": "boolean",
+          "kind": "known"
+        }
+      },
+      "methods": {
+        "reveal": []
+      },
+      "events": {}
+    },
+    "docs.search": {
+      "name": "docs.search",
+      "source": "app/livewire/docs/search.ts",
+      "props": {
+        "term": {
+          "text": "string",
+          "kind": "known"
+        }
+      },
+      "methods": {},
+      "events": {}
+    }
+  },
+  "routes": {
+    "dashboard": "dashboard"
+  }
+}

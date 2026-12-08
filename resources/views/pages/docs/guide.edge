@@ -1,0 +1,88 @@
+{{--
+  The markdown is rendered here rather than in the controller: edge-markdown
+  shares `$markdown` per render, so the template is where it is reachable.
+
+  The plugin's global config disables the table of contents, because component
+  pages build theirs from example titles. Guides need it from headings, and
+  per-call options merge over the plugin defaults.
+--}}
+@let(doc = await $markdown.render({
+  file: guidePath,
+  toc: { enabled: true, minDepth: 2, maxDepth: 2 },
+  cacheKey: `guide:${guide.slug}`,
+}))
+@let(toc = markdownToc(doc.content))
+@layouts.docs({
+  title: doc.frontmatter.title,
+  description: doc.frontmatter.description,
+  rail,
+  toc,
+})
+  <article class="max-w-3xl">
+    <ui::breadcrumbs class="mb-5">
+      <ui::breadcrumbs.item href="{{ route('docs.index') }}">Documentation</ui::breadcrumbs.item>
+      <ui::breadcrumbs.item>Guides</ui::breadcrumbs.item>
+      <ui::breadcrumbs.item>{{ doc.frontmatter.title }}</ui::breadcrumbs.item>
+    </ui::breadcrumbs>
+
+    <header class="space-y-4">
+      <ui::heading level="1" size="xl" class="text-3xl sm:text-4xl">
+        {{ doc.frontmatter.title }}
+      </ui::heading>
+      <ui::text size="lg" class="max-w-2xl">{{ doc.frontmatter.description }}</ui::text>
+    </header>
+    @if(toc.length > 0)
+      <nav class="mt-8 rounded-ui-lg border border-ui-border bg-ui-bg-subtle p-4 xl:hidden">
+        <p class="text-sm font-medium text-ui-fg">On this page</p>
+        <ul class="mt-2 space-y-1">
+          @each(item in toc)
+            <li>
+              <a href="#{{ item.id }}" class="text-sm text-ui-fg-muted hover:text-ui-fg">
+                {{ item.title }}
+              </a>
+            </li>
+          @end
+        </ul>
+      </nav>
+    @end
+
+    <div class="docs-prose mt-10">{{{ doc.content }}}</div>
+
+    <nav class="mt-16 grid gap-3 border-t border-ui-border pt-8 sm:grid-cols-2">
+      @if(previous)
+        <a
+          href="/docs/guides/{{ previous.slug }}"
+          class="group flex flex-col gap-1 rounded-ui-lg border border-ui-border p-4 transition hover:border-ui-fg-subtle hover:bg-ui-bg-subtle"
+        >
+          <span class="flex items-center gap-1.5 text-xs text-ui-fg-subtle">
+            @svg('ph:arrow-left', { class: 'size-3.5' })
+            
+            Previous
+
+          </span>
+          <span class="text-sm font-medium text-ui-fg group-hover:text-ui-primary">
+            {{ previous.title }}
+          </span>
+        </a>
+      @else
+        <div class="hidden sm:block"></div>
+      @end
+      @if(next)
+        <a
+          href="/docs/guides/{{ next.slug }}"
+          class="group flex flex-col gap-1 rounded-ui-lg border border-ui-border p-4 text-end transition hover:border-ui-fg-subtle hover:bg-ui-bg-subtle"
+        >
+          <span class="flex items-center justify-end gap-1.5 text-xs text-ui-fg-subtle">
+            
+            Next
+
+            @svg('ph:arrow-right', { class: 'size-3.5' })
+          </span>
+          <span class="text-sm font-medium text-ui-fg group-hover:text-ui-primary">
+            {{ next.title }}
+          </span>
+        </a>
+      @end
+    </nav>
+  </article>
+@end

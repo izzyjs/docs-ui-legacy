@@ -1,0 +1,25 @@
+@let(key = $props.get('key') || null)
+@let(sticky = $ui.bool($props.get('sticky')))
+@let(styles = $ui.variants({
+  base: '',
+  variants: {
+    sticky: {
+      true: 'last:sticky last:bottom-0 last:z-20',
+      false: '',
+    },
+  },
+  defaultVariants: { sticky: false },
+}))
+
+<tr
+  data-ui-row
+  {{
+    $props
+      .except(['key', 'sticky', 'class'])
+      .mergeIf(key, { 'wire:key': 'table-' + key })
+      .merge({ class: styles({ sticky, class: $props.get('class') }) })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</tr>

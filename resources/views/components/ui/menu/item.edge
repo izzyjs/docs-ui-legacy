@@ -1,0 +1,64 @@
+@let(icon = $props.get('icon') || null)
+@let(iconTrailing = $props.get('iconTrailing') || null)
+@let(iconVariant = $props.get('iconVariant') || 'mini')
+@let(kbd = $props.get('kbd') || null)
+@let(suffix = $props.get('suffix') || null)
+@let(variant = $props.get('variant') || 'default')
+@if(kbd)
+  @assign(suffix = kbd)
+@end
+@let(styles = $ui.variants({
+  slots: {
+    base: 'flex w-full items-center rounded-ui-sm px-2 py-1.5 text-start text-sm font-medium focus:outline-none disabled:opacity-50',
+    icon: 'me-2 shrink-0',
+    iconSpacer: 'hidden w-7 [[data-ui-menu]:has(>[data-ui-menu-item-has-icon])_&]:block',
+    suffix: 'ms-auto text-xs text-ui-fg-muted',
+    iconTrailing:
+      'ms-auto shrink-0 text-ui-fg-muted [[data-ui-menu-item-icon]:hover_&]:text-current',
+  },
+  variants: {
+    variant: {
+      default: {
+        base: 'text-ui-fg hover:bg-ui-bg-muted data-[active]:bg-ui-bg-muted',
+        icon: 'text-ui-fg-muted data-[active]:text-current',
+      },
+      danger: {
+        base: 'text-ui-destructive hover:bg-ui-destructive/10 data-[active]:bg-ui-destructive/10',
+        icon: 'text-ui-fg-muted data-[active]:text-current',
+      },
+    },
+    iconVariant: {
+      mini: {},
+      outline: { icon: 'size-5', iconTrailing: 'size-5' },
+    },
+  },
+  defaultVariants: { variant: 'default', iconVariant: 'mini' },
+}))
+@let(parts = styles({ variant, iconVariant }))
+@let(itemProps = $props
+  .except(['icon', 'iconTrailing', 'iconVariant', 'kbd', 'suffix', 'variant', 'class'])
+  .merge({ 'data-ui-menu-item': true, role: 'menuitem', tabindex: '-1' })
+  .mergeIf(icon, { 'data-ui-menu-item-has-icon': true })
+  .merge({ class: parts.base({ class: $props.get('class') }) }))
+@component('ui::button-or-link-pure', itemProps)
+  @if(icon)
+    @svg($ui.iconName(icon), {
+      variant: iconVariant,
+      class: parts.icon(),
+      'data-ui-menu-item-icon': true,
+    })
+  @else
+    <div class="{{ parts.iconSpacer() }}"></div>
+  @end
+  {{{ await $slots.main() }}}
+  @if(suffix)
+    <span class="{{ parts.suffix() }}">{{ suffix }}</span>
+  @end
+  @if(iconTrailing)
+    @svg($ui.iconName(iconTrailing), {
+      variant: iconVariant,
+      class: parts.iconTrailing(),
+      'data-ui-menu-item-icon': true,
+    })
+  @end
+@end

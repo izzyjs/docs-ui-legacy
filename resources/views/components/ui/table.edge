@@ -1,0 +1,40 @@
+@let(paginate = $props.get('paginate') || null)
+@let(header = $slots.header ? await $slots.header() : null)
+@let(footer = $slots.footer ? await $slots.footer() : null)
+@let(styles = $ui.variants({
+  slots: {
+    container: 'flex flex-col',
+    scroll: 'overflow-auto',
+    base: 'min-w-full table-fixed border-separate border-spacing-0 isolate whitespace-nowrap [&_dialog]:whitespace-normal [&_[popover]]:whitespace-normal text-ui-fg',
+    pagination: 'shrink-0',
+  },
+}))
+@let(parts = styles())
+
+<div class="{{ parts.container() }}">
+  @if(header)
+    {{{ header }}}
+  @end
+
+  <div class="{{ parts.scroll() }}">
+    <table
+      data-ui-table
+      {{
+        $props
+          .except(['paginate', 'class'])
+          .merge({
+            class: parts.base({ class: $props.get('class') }),
+          })
+          .toAttrs()
+      }}
+    >
+      {{{ await $slots.main() }}}
+    </table>
+  </div>
+  @if(footer)
+    {{{ footer }}}
+  @end
+  @if(paginate)
+    <ui::pagination class="{{ parts.pagination() }}" />
+  @end
+</div>

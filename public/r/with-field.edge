@@ -1,0 +1,43 @@
+@let(allProps = $ui.props.all())
+@let(componentProps = ['name', 'label', 'badge', 'description', 'descriptionTrailing'])
+@let(rootProps = $ui.rootProps(['field', 'label', 'description', 'error'], componentProps))
+@let(wireModelEntry = Object.entries(allProps).find(([key]) => key.startsWith('wire:model')))
+@let(name = $props.get('name') ?? (wireModelEntry ? wireModelEntry[1] : null))
+@let(label = $props.get('label') || null)
+@let(badge = $props.get('badge') || null)
+@let(description = $props.get('description') || null)
+@let(descriptionTrailing = $props.get('descriptionTrailing') || null)
+@let(fieldProps = { ...rootProps, ...$ui.scopedProps('field', componentProps) })
+@let(labelProps = {
+  badge: $props.get('labelBadge') ?? badge,
+  ...$ui.scopedProps('label', componentProps),
+})
+@let(descriptionProps = $ui.scopedProps('description', componentProps))
+@let(errorProps = {
+  name,
+  ...$ui.scopedProps('error', componentProps),
+})
+@if(label || description || descriptionTrailing)
+  @component('ui::field', fieldProps)
+    @if(label)
+      @component('ui::label', labelProps)
+        {{ label }}
+      @end
+    @end
+    @if(description)
+      @component('ui::description', descriptionProps)
+        {{ description }}
+      @end
+    @end
+    {{{ await $slots.main() }}}
+    @component('ui::error', errorProps)
+    @end
+    @if(descriptionTrailing)
+      @component('ui::description', descriptionProps)
+        {{ descriptionTrailing }}
+      @end
+    @end
+  @end
+@else
+  {{{ await $slots.main() }}}
+@end

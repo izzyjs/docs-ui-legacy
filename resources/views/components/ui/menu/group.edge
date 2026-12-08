@@ -1,0 +1,22 @@
+@let(heading = $props.get('heading'))
+@let(styles = $ui.variants({
+  base: 'flex flex-col gap-0.5',
+}))
+
+<div
+  role="group"
+  data-ui-menu-group
+  {{
+    $props
+      .except(['heading', 'class'])
+      .merge({
+        class: styles({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  @if(heading)
+    <ui::menu.heading>{{ heading }}</ui::menu.heading>
+  @end
+  {{{ await $slots.main() }}}
+</div>

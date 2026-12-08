@@ -1,0 +1,10 @@
+@let(value = $props.get('value') ?? null)
+
+<option {{
+  $props
+    .except(['value'])
+    .mergeIf(value !== null, { value, 'wire:key': value })
+    .toAttrs()
+}}>
+  {{{ await $slots.main() }}}
+</option>

@@ -1,0 +1,55 @@
+@let(heading = $props.get('heading') || '')
+@let(icon = $props.get('icon') || null)
+@let(iconTrailing = $props.get('iconTrailing') || null)
+@let(iconVariant = $props.get('iconVariant') || 'mini')
+@let(keepOpen = $ui.bool($props.get('keepOpen')))
+@let(styles = $ui.variants({
+  slots: {
+    trigger:
+      'flex w-full items-center rounded-ui-sm px-2 py-1.5 text-start text-sm font-medium text-ui-fg hover:bg-ui-bg-muted focus:outline-none',
+    icon: 'me-2 shrink-0 text-ui-fg-muted',
+    trailing: 'ms-auto shrink-0 text-ui-fg-muted',
+    panel: 'min-w-48 rounded-ui-lg border border-ui-border bg-ui-bg p-[.3125rem] shadow-xs',
+  },
+  variants: {
+    iconVariant: { mini: {}, outline: { icon: 'size-5', trailing: 'size-5' } },
+  },
+  defaultVariants: { iconVariant: 'mini' },
+}))
+@let(parts = styles({ iconVariant }))
+
+<ui-submenu data-ui-menu-submenu>
+  <button
+    type="button"
+    data-ui-menu-item
+    data-ui-menu-submenu-trigger
+    class="{{ parts.trigger() }}"
+  >
+    @if(icon)
+      @svg($ui.iconName(icon), { class: parts.icon(), 'data-ui-menu-item-icon': true })
+    @end
+    {{ heading }}
+    @if(iconTrailing)
+      @svg($ui.iconName(iconTrailing), {
+        class: parts.trailing(),
+        'data-ui-menu-item-icon': true,
+      })
+    @else
+      @svg('ph:caret-right', { class: parts.trailing(), 'data-ui-menu-item-icon': true })
+    @end
+  </button>
+  <ui-menu
+    popover="manual"
+    data-ui-menu
+    data-ui-menu-submenu-panel
+    {{
+      $props
+        .except(['heading', 'icon', 'iconTrailing', 'iconVariant', 'keepOpen', 'class'])
+        .merge({ class: parts.panel({ class: $props.get('class') }) })
+        .mergeIf(keepOpen, { 'data-keep-open': true })
+        .toAttrs()
+    }}
+  >
+    {{{ await $slots.main() }}}
+  </ui-menu>
+</ui-submenu>

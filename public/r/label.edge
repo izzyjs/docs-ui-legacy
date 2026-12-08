@@ -1,0 +1,43 @@
+@let(badge = $props.get('badge') || null)
+@let(aside = $props.get('aside') || null)
+@let(trailing = $props.get('trailing') || null)
+@let(srOnly = $ui.bool($props.get('srOnly') ?? $props.get('sr-only')))
+@let(styles = $ui.variants({
+  slots: {
+    base: 'inline-flex items-center text-sm font-medium text-ui-fg has-[[data-ui-label-trailing]]:flex',
+    badge: 'ms-1.5 -my-1 rounded-[4px] bg-ui-bg-muted px-1.5 py-1 text-xs text-ui-fg-muted',
+    aside: 'ms-1.5 -my-1 rounded-[4px] bg-ui-bg-muted px-1.5 py-1 text-xs text-ui-fg-muted',
+    trailing: 'ml-auto',
+  },
+  variants: {
+    srOnly: {
+      true: { base: 'sr-only' },
+      false: { base: '' },
+    },
+  },
+  defaultVariants: { srOnly: false },
+}))
+@let(parts = styles({ srOnly }))
+
+<label
+  data-ui-label
+  {{
+    $props
+      .except(['badge', 'aside', 'trailing', 'srOnly', 'sr-only', 'class'])
+      .merge({
+        class: parts.base({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+  @if(badge)
+    <span class="{{ parts.badge() }}" aria-hidden="true">{{ badge }}</span>
+  @end
+  @if(aside)
+    <span class="{{ parts.aside() }}" aria-hidden="true">{{ aside }}</span>
+  @end
+  @if(trailing)
+    <div class="{{ parts.trailing() }}" data-ui-label-trailing>{{{ trailing }}}</div>
+  @end
+</label>

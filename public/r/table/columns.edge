@@ -1,0 +1,26 @@
+@let(sticky = $ui.bool($props.get('sticky')))
+@let(tr = $slots.tr ? await $slots.tr() : null)
+@let(styles = $ui.variants({
+  base: '',
+  variants: {
+    sticky: {
+      true: 'sticky top-0 z-20',
+      false: '',
+    },
+  },
+  defaultVariants: { sticky: false },
+}))
+
+<thead
+  data-ui-columns
+  {{
+    $props
+      .except(['sticky', 'class'])
+      .merge({
+        class: styles({ sticky, class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  <tr>{{{ tr || (await $slots.main()) }}}</tr>
+</thead>

@@ -1,0 +1,261 @@
+@let(toc = [
+  ...examples.map((example) => ({ id: example.id, title: example.title })),
+  { id: 'props', title: 'Props' },
+  ...(entry.parts.length > 0 ? [{ id: 'parts', title: 'Parts' }] : []),
+  { id: 'source', title: 'Source' },
+])
+@layouts.docs({ title: entry.title, description: entry.description, rail, toc })
+  <article class="max-w-3xl">
+    <ui::breadcrumbs class="mb-5">
+      <ui::breadcrumbs.item href="{{ route('docs.index') }}">Documentation</ui::breadcrumbs.item>
+      <ui::breadcrumbs.item>{{ sectionLabel }}</ui::breadcrumbs.item>
+      <ui::breadcrumbs.item>{{ entry.title }}</ui::breadcrumbs.item>
+    </ui::breadcrumbs>
+
+    <header class="space-y-4">
+      <ui::heading level="1" size="xl" class="text-3xl sm:text-4xl">{{ entry.title }}</ui::heading>
+      <ui::text size="lg" class="max-w-2xl">{{ entry.description }}</ui::text>
+
+      <div class="max-w-md pt-1">
+        <ui::input.group>
+          <ui::input.group.prefix class="font-mono text-ui-fg-subtle">$</ui::input.group.prefix>
+          <ui::input value="{{ installCommand }}" readonly class="font-mono" />
+          <ui::input.group.suffix>
+            <ui::input.copyable aria-label="Copy the install command" />
+          </ui::input.group.suffix>
+        </ui::input.group>
+      </div>
+      @if(entry.dependencies.length > 0)
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <ui::text size="sm" variant="subtle">Also installs:</ui::text>
+          @each(dependency in entry.dependencies)
+            <code
+              class="rounded-ui-sm border border-ui-border bg-ui-bg-muted px-1.5 py-0.5 font-mono text-xs text-ui-fg-muted"
+            >
+              {{ dependency }}
+            </code>
+          @end
+        </div>
+      @end
+    </header>
+
+    <div class="mt-14 space-y-14">
+      @each(example in examples)
+        <section id="{{ example.id }}" class="scroll-mt-24">
+          <h2
+            class="anchor-heading group flex items-center gap-2 text-lg font-semibold tracking-tight"
+          >
+            {{ example.title }}
+            <a
+              href="#{{ example.id }}"
+              class="anchor-link text-ui-fg-subtle hover:text-ui-primary"
+              aria-label="Link to {{ example.title }}"
+            >
+              @svg('ph:link-simple', { class: 'size-4' })
+            </a>
+          </h2>
+          @if(example.description)
+            <div class="docs-prose mt-2">
+              <p>{{ example.description }}</p>
+            </div>
+          @end
+
+          <div class="mt-4 overflow-hidden rounded-ui-lg border border-ui-border">
+            <div class="flex min-h-32 items-center justify-center bg-ui-bg p-8">
+              <div class="w-full max-w-lg">{{{ example.preview }}}</div>
+            </div>
+            @!site.code({ code: example.code, lang: 'edge', flush: true })
+          </div>
+        </section>
+      @end
+
+      <section id="props" class="scroll-mt-24">
+        <h2 class="text-lg font-semibold tracking-tight">Props</h2>
+        <ui::text class="mt-2">
+          Alongside these,
+          <code class="font-mono text-[0.8125rem]">class</code>
+          and the applicable native attributes are forwarded to the rendered element.
+        </ui::text>
+        {{--
+          Columns size to their content rather than splitting the width three
+          ways: the values are short, and fixed widths spread three words
+          across the whole column with a dead margin on the right. A long union
+          type scrolls instead of being clipped.
+        --}}
+        <div class="docs-table-scroll mt-4 overflow-x-auto rounded-ui-lg border border-ui-border">
+          <ui::table class="table-auto whitespace-normal">
+            <ui::table.columns>
+              <ui::table.column class="w-px whitespace-nowrap py-2 pe-10 first:ps-4">
+                Prop
+              </ui::table.column>
+              <ui::table.column class="w-px whitespace-nowrap py-2 pe-10">Type</ui::table.column>
+              <ui::table.column class="w-full py-2 last:pe-4">Default</ui::table.column>
+            </ui::table.columns>
+            <ui::table.rows>
+              @each(prop in entry.props)
+                <ui::table.row>
+                  <ui::table.cell
+                    class="w-px whitespace-nowrap py-2 pe-10 font-mono text-xs font-medium text-ui-fg first:ps-4"
+                  >
+                    {{ prop.name }}
+                  </ui::table.cell>
+                  <ui::table.cell
+                    class="w-px whitespace-nowrap py-2 pe-10 font-mono text-xs text-ui-fg-muted"
+                  >
+                    {{ prop.type }}
+                  </ui::table.cell>
+                  {{-- Most props have no default; the dash should not read as a value. --}}
+                  @if(prop.default)
+                    <ui::table.cell class="w-full py-2 font-mono text-xs text-ui-fg last:pe-4">
+                      {{ prop.default }}
+                    </ui::table.cell>
+                  @else
+                    <ui::table.cell
+                      class="w-full py-2 font-mono text-xs text-ui-fg-subtle last:pe-4"
+                    >
+                      —
+                    </ui::table.cell>
+                  @end
+                </ui::table.row>
+              @end
+            </ui::table.rows>
+          </ui::table>
+        </div>
+        @if(entry.fieldProps.length > 0)
+          <ui::disclosure class="mt-4">
+            <x-slot:trigger>
+              <button
+                type="button"
+                class="flex w-full items-center gap-2 rounded-ui-lg border border-ui-border bg-ui-bg-subtle px-3.5 py-2.5 text-start transition hover:bg-ui-bg-muted"
+              >
+                @svg('ph:caret-right', {
+                  class:
+                    'size-3.5 shrink-0 text-ui-fg-subtle transition-transform in-data-open:rotate-90',
+                })
+                <span class="text-sm text-ui-fg-muted">
+                  Field props ({{ entry.fieldProps.length }})
+                </span>
+              </button>
+            </x-slot:trigger>
+
+            <ui::text size="sm" class="mt-3">
+              These wrap the control in a label, description and error without needing
+              <code class="font-mono text-xs">ui::field</code>.
+            </ui::text>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              @each(prop in entry.fieldProps)
+                <li>
+                  <code
+                    class="inline-flex rounded-ui-sm border border-ui-border bg-ui-bg-muted px-2 py-1 font-mono text-xs text-ui-fg"
+                  >
+                    {{ prop.name }}
+                  </code>
+                </li>
+              @end
+            </ul>
+          </ui::disclosure>
+        @end
+      </section>
+      @if(entry.parts.length > 0)
+        <section id="parts" class="scroll-mt-24">
+          <h2 class="text-lg font-semibold tracking-tight">Parts</h2>
+          <ui::text class="mt-2">
+            Public components owned by
+            <code class="font-mono text-[0.8125rem]">ui::{{ entry.name }}</code>
+            and installed with it.
+          </ui::text>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            @each(part in entry.parts)
+              <li>
+                <code
+                  class="inline-flex rounded-ui-sm border border-ui-border bg-ui-bg-muted px-2 py-1 font-mono text-xs text-ui-fg"
+                >
+                  {{ part }}
+                </code>
+              </li>
+            @end
+          </ul>
+        </section>
+      @end
+
+      <section id="source" class="scroll-mt-24">
+        <h2 class="text-lg font-semibold tracking-tight">Source</h2>
+        <ui::text class="mt-2">
+          This is exactly what
+          <code class="font-mono text-[0.8125rem]">ui:add</code>
+          copies into
+          <code class="font-mono text-[0.8125rem]">resources/views/components/ui</code>.
+        </ui::text>
+
+        <div class="mt-4 space-y-3">
+          @each(source in sources)
+            <ui::disclosure>
+              <x-slot:trigger>
+                <button
+                  type="button"
+                  class="flex w-full items-center gap-2 rounded-ui-lg border border-ui-border bg-ui-bg-subtle px-3.5 py-2.5 text-start transition hover:bg-ui-bg-muted"
+                >
+                  @svg('ph:caret-right', {
+                    class:
+                      'size-3.5 shrink-0 text-ui-fg-subtle transition-transform in-data-open:rotate-90',
+                  })
+                  <span class="truncate font-mono text-xs text-ui-fg-muted">{{ source.path }}</span>
+                  <span class="ms-auto shrink-0 text-xs text-ui-fg-subtle">
+                    {{ source.contents.split('\n').length }}
+                    lines
+                  </span>
+                </button>
+              </x-slot:trigger>
+              @!site.code({ code: source.contents, lang: 'edge', title: source.path })
+            </ui::disclosure>
+          @end
+        </div>
+      </section>
+    </div>
+
+    <nav class="mt-16 grid gap-3 border-t border-ui-border pt-8 sm:grid-cols-2">
+      @if(previous)
+        <a
+          href="/docs/{{ entry.section }}/{{ previous.name }}"
+          class="group flex flex-col gap-1 rounded-ui-lg border border-ui-border p-4 transition hover:border-ui-fg-subtle hover:bg-ui-bg-subtle"
+        >
+          <span class="flex items-center gap-1.5 text-xs text-ui-fg-subtle">
+            @svg('ph:arrow-left', { class: 'size-3.5' })
+            
+            
+            
+            Previous
+
+
+
+          </span>
+          <span class="text-sm font-medium text-ui-fg group-hover:text-ui-primary">
+            {{ previous.title }}
+          </span>
+        </a>
+      @else
+        <div class="hidden sm:block"></div>
+      @end
+      @if(next)
+        <a
+          href="/docs/{{ entry.section }}/{{ next.name }}"
+          class="group flex flex-col gap-1 rounded-ui-lg border border-ui-border p-4 text-end transition hover:border-ui-fg-subtle hover:bg-ui-bg-subtle"
+        >
+          <span class="flex items-center justify-end gap-1.5 text-xs text-ui-fg-subtle">
+            
+            
+            
+            Next
+
+
+
+            @svg('ph:arrow-right', { class: 'size-3.5' })
+          </span>
+          <span class="text-sm font-medium text-ui-fg group-hover:text-ui-primary">
+            {{ next.title }}
+          </span>
+        </a>
+      @end
+    </nav>
+  </article>
+@end

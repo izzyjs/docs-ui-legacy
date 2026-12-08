@@ -1,0 +1,17 @@
+@let(styles = $ui.variants({
+  base: 'flex',
+}))
+
+<div
+  data-ui-breadcrumbs
+  {{
+    $props
+      .except(['class'])
+      .merge({
+        class: styles({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</div>

@@ -1,0 +1,17 @@
+@let(styles = $ui.variants({
+  base: 'flex items-center gap-2 text-sm font-medium',
+}))
+
+<div
+  data-ui-callout-heading
+  {{
+    $props
+      .except(['class'])
+      .merge({
+        class: styles({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</div>

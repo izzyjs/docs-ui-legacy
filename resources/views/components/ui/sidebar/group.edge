@@ -1,0 +1,77 @@
+@let(heading = $props.get('heading') || null)
+@let(icon = $props.get('icon') || null)
+@let(iconVariant = $props.get('iconVariant') || 'outline')
+@let(expandable = $ui.bool($props.get('expandable')))
+@let(expanded = $props.get('expanded') === undefined ? true : $ui.bool($props.get('expanded')))
+@let(content = await $slots.main())
+@let(styles = $ui.variants({
+  slots: {
+    base: 'flex flex-col in-data-ui-sidebar-collapsed-desktop:hidden',
+    heading: 'px-3 py-2 text-sm font-medium leading-none text-ui-muted-fg',
+    toggle:
+      'my-px flex h-8 w-full items-center rounded-lg border border-transparent text-ui-muted-fg hover:bg-ui-muted hover:text-ui-fg in-data-ui-sidebar-on-mobile:h-10',
+    icon: 'mx-3 size-4 shrink-0',
+    content: 'flex flex-col',
+    expandableContent: 'relative ms-5 flex flex-col border-s border-ui-border ps-7',
+    chevron: 'size-3',
+  },
+}))
+@let(parts = styles())
+@if(expandable && heading)
+  <details
+    data-ui-component
+    data-ui-sidebar-group
+    {{
+      $props
+        .except(['heading', 'icon', 'iconVariant', 'expandable', 'expanded', 'class'])
+        .mergeIf(expanded, { open: true })
+        .merge({
+          class: parts.base({ class: $props.get('class') }),
+        })
+        .toAttrs()
+    }}
+  >
+    <summary class="{{ parts.toggle() }}">
+      @if(icon)
+        @svg($ui.iconName(icon), { class: parts.icon(), variant: iconVariant })
+      @else
+        @svg('ph:caret-right', { class: parts.icon() })
+      @end
+
+      <span class="flex-1 text-start text-sm font-medium leading-none">{{ heading }}</span>
+      @svg('ph:caret-down', { class: parts.chevron() })
+    </summary>
+    <div class="{{ parts.expandableContent() }}">{{{ content }}}</div>
+  </details>
+@elseif(heading)
+  <div
+    data-ui-component
+    data-ui-sidebar-group
+    {{
+      $props
+        .except(['heading', 'icon', 'iconVariant', 'expandable', 'expanded', 'class'])
+        .merge({
+          class: parts.base({ class: $props.get('class') }),
+        })
+        .toAttrs()
+    }}
+  >
+    <div class="{{ parts.heading() }}">{{ heading }}</div>
+    <div class="{{ parts.content() }}">{{{ content }}}</div>
+  </div>
+@else
+  <div
+    data-ui-component
+    data-ui-sidebar-group
+    {{
+      $props
+        .except(['heading', 'icon', 'iconVariant', 'expandable', 'expanded', 'class'])
+        .merge({
+          class: parts.base({ class: $props.get('class') }),
+        })
+        .toAttrs()
+    }}
+  >
+    {{{ content }}}
+  </div>
+@end

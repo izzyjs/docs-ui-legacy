@@ -1,0 +1,37 @@
+{{--
+  Chrome for a fenced code block in a guide. Copying is ui::input.copyable,
+  which reads the nearest div ancestor's textarea — so the filename bar is a
+  <header>, not a <div>.
+--}}
+
+<div class="group/code relative my-6 overflow-hidden rounded-ui-lg border border-ui-border bg-ui-bg-subtle">
+  @if(node.properties.title)
+    <header
+      class="flex items-center justify-between gap-3 border-b border-ui-border bg-ui-bg-muted py-1.5 pe-2 ps-3.5"
+    >
+      <span class="truncate font-mono text-xs text-ui-fg-muted">{{ node.properties.title }}</span>
+      <ui::input.copyable class="size-7 rounded-ui-sm hover:bg-ui-bg" aria-label="Copy code" />
+    </header>
+  @end
+
+  <textarea class="hidden" hidden aria-hidden="true" tabindex="-1" readonly>{{ nodeToText(node) }}</textarea>
+
+  <div class="relative">
+    {{--
+      @markdownSlot() must sit on its own line: Edge only tokenizes tags at
+      line start (inline it renders literally). Being a noNewLine tag, Edge
+      consumes the newlines around it, so the <pre> content stays tight —
+      no synthetic whitespace inside the code block.
+    --}}
+    <pre{{{ $markdown.utils.stringifyAttributes(node.properties) }}}>
+      @markdownSlot()
+    </pre>
+
+    @unless(node.properties.title)
+      <ui::input.copyable
+        class="absolute end-2 top-2 size-7 rounded-ui-sm border border-transparent bg-ui-bg/80 opacity-0 transition hover:border-ui-border group-hover/code:opacity-100"
+        aria-label="Copy code"
+      />
+    @end
+  </div>
+</div>

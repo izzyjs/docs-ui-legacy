@@ -1,0 +1,16 @@
+@let(tooltip = $props.get('tooltip') || null)
+@let(tooltipPosition = $props.get('tooltipPosition') || 'top')
+@let(tooltipKbd = $props.get('tooltipKbd') || null)
+@if(tooltip)
+  @component('ui::tooltip', {
+    content: tooltip,
+    position: tooltipPosition,
+    kbd: tooltipKbd,
+  })
+    @slot('main')
+      {{{ await $slots.main() }}}
+    @end
+  @end
+@else
+  {{{ await $slots.main() }}}
+@end

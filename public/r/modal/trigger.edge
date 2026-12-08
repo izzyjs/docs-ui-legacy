@@ -1,0 +1,19 @@
+@let(name = $props.get('name') || null)
+@let(shortcut = $props.get('shortcut') || null)
+@let(styles = $ui.variants({
+  base: 'contents',
+}))
+
+<ui-modal-trigger
+  data-ui-modal-trigger
+  {{
+    $props
+      .except(['name', 'shortcut', 'class'])
+      .merge({ class: styles({ class: $props.get('class') }) })
+      .mergeIf(name, { 'data-modal-name': name })
+      .mergeIf(shortcut, { 'data-shortcut': shortcut })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</ui-modal-trigger>

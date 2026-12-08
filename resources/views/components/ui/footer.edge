@@ -1,0 +1,37 @@
+@let(container = $ui.bool($props.get('container')))
+@let(styles = $ui.variants({
+  slots: {
+    base: '[grid-area:footer]',
+    container: 'p-6 lg:p-8',
+  },
+  variants: {
+    container: {
+      true: { base: '' },
+      false: { base: 'p-6 lg:p-8' },
+    },
+  },
+  defaultVariants: { container: false },
+}))
+@let(parts = styles({ container }))
+@let(containerProps = $props
+  .except(['class', 'container'])
+  .merge({
+    class: parts.container(),
+  })
+  .mergeIf(container, { container: true }))
+
+<div
+  data-ui-footer
+  {{
+    $props
+      .except(['class', 'container'])
+      .merge({
+        class: parts.base({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  @component('ui::with-container', containerProps)
+    {{{ await $slots.main() }}}
+  @end
+</div>

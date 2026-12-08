@@ -1,0 +1,197 @@
+@let(variant = $props.get('variant') || 'outline')
+@let(size = $props.get('size') || 'base')
+@let(type = $props.get('type') || 'text')
+@let(as = $props.get('as') || null)
+@let(iconVariant = $props.get('iconVariant') || 'mini')
+@let(iconLeading = $props.get('iconLeading') || $props.get('icon') || null)
+@let(iconTrailing = $props.get('iconTrailing') || null)
+@let(kbd = $props.get('kbd') || null)
+@let(invalid = $ui.bool($props.get('invalid')) || !!$props.get('error'))
+@let(slotContent = await $slots.main())
+@let(allProps = $ui.props.all())
+@let(wireModelEntry = Object.entries(allProps).find(([key]) => key.startsWith('wire:model')))
+@let(name = $props.get('name') ?? (wireModelEntry ? wireModelEntry[1] : null))
+@let(styles = $ui.variants({
+  slots: {
+    container: 'w-full relative block group/input',
+    input:
+      'w-full border block appearance-none disabled:shadow-none transition focus:outline-none focus:ring-2 focus:ring-ui-ring focus:ring-offset-2 focus:ring-offset-ui-bg',
+    button: 'w-full relative flex',
+    iconLeading:
+      'pointer-events-none absolute top-0 bottom-0 flex items-center justify-center ps-3 start-0 text-ui-fg-subtle',
+    trailing:
+      'absolute top-0 bottom-0 flex items-center gap-x-1.5 pe-2 end-0 text-ui-fg-subtle',
+    placeholder: 'block self-center flex-1 text-start font-medium text-ui-fg-subtle',
+    content: 'self-center flex-1 text-start font-medium text-ui-fg',
+    kbd: 'pointer-events-none last:pe-2',
+  },
+  variants: {
+    variant: {
+      outline: {
+        input:
+          'bg-ui-bg text-ui-fg placeholder:text-ui-fg-subtle border-ui-border shadow-xs disabled:text-ui-fg-muted disabled:placeholder:text-ui-fg-subtle',
+        button: 'bg-ui-bg text-ui-fg border-ui-border shadow-xs',
+      },
+      filled: {
+        input:
+          'border-0 bg-ui-bg-muted text-ui-fg placeholder:text-ui-fg-muted disabled:text-ui-fg-muted disabled:placeholder:text-ui-fg-subtle',
+        button: 'border-0 bg-ui-bg-muted text-ui-fg',
+      },
+    },
+    size: {
+      base: { input: 'text-base sm:text-sm rounded-ui-lg py-2 h-10 leading-[1.375rem]' },
+      sm: { input: 'text-sm rounded-ui-sm py-1.5 h-8 leading-[1.125rem]' },
+      xs: { input: 'text-xs rounded-ui-sm py-1.5 h-6 leading-[1.125rem]' },
+    },
+    hasLeading: { true: { input: 'ps-10' }, false: { input: 'ps-3' } },
+    hasTrailing: { true: { input: 'pe-10' }, false: { input: 'pe-3' } },
+    invalid: {
+      true: { input: 'border-ui-destructive shadow-none' },
+      false: {},
+    },
+  },
+  defaultVariants: {
+    variant: 'outline',
+    size: 'base',
+    hasLeading: false,
+    hasTrailing: false,
+    invalid: false,
+  },
+}))
+@let(parts = styles({
+  variant,
+  size,
+  hasLeading: !!iconLeading,
+  hasTrailing: !!iconTrailing || !!kbd,
+  invalid,
+}))
+@let(componentProps = [
+  'variant',
+  'size',
+  'as',
+  'icon',
+  'iconLeading',
+  'iconTrailing',
+  'iconVariant',
+  'kbd',
+  'invalid',
+  'error',
+  'label',
+  'badge',
+  'description',
+  'descriptionTrailing',
+  'labelBadge',
+  'labelAside',
+  'labelTrailing',
+  'labelSrOnly',
+  'fieldVariant',
+  'fieldClass',
+  'labelClass',
+  'descriptionClass',
+  'descriptionSrOnly',
+  'errorMessage',
+  'errorIcon',
+  'errorClass',
+  'class',
+])
+@let(fieldProps = {
+  name,
+  label: $props.get('label') || null,
+  badge: $props.get('badge') || null,
+  description: $props.get('description') || null,
+  descriptionTrailing: $props.get('descriptionTrailing') || null,
+  labelBadge: $props.get('labelBadge') || null,
+  labelAside: $props.get('labelAside') || null,
+  labelTrailing: $props.get('labelTrailing') || null,
+  labelSrOnly: $props.get('labelSrOnly') || null,
+  errorMessage: $props.get('errorMessage') || $props.get('error') || null,
+  errorIcon: $props.get('errorIcon') || null,
+  ...$ui.scopedProps('field', componentProps),
+  ...$ui.scopedProps('label', componentProps),
+  ...$ui.scopedProps('description', componentProps),
+  ...$ui.scopedProps('error', componentProps),
+})
+@if(as === 'button')
+  <button
+    {{
+      $props
+        .except(componentProps)
+        .merge({
+          type: $props.get('type') || 'button',
+          class: parts.button({ class: $props.get('class') }),
+        })
+        .mergeIf(invalid, { 'aria-invalid': 'true', 'data-invalid': true })
+        .toAttrs()
+    }}
+    data-ui-control
+    data-ui-input
+    data-ui-group-target
+  >
+    @if(iconLeading)
+      <span class="{{ parts.iconLeading() }}">
+        @svg($ui.iconName(iconLeading), {
+          class: iconVariant === 'outline' ? 'size-5' : 'size-4',
+        })
+      </span>
+    @end
+    @if($props.get('placeholder'))
+      <span class="{{ parts.placeholder() }}">{{ $props.get('placeholder') }}</span>
+    @else
+      <span class="{{ parts.content() }}">{{{ slotContent }}}</span>
+    @end
+    @if(iconTrailing || kbd)
+      <span class="{{ parts.trailing() }}">
+        @if(kbd)
+          <span class="{{ parts.kbd() }}">{{ kbd }}</span>
+        @end
+        @if(iconTrailing)
+          @svg($ui.iconName(iconTrailing), {
+            class: iconVariant === 'outline' ? 'size-5' : 'size-4',
+          })
+        @end
+      </span>
+    @end
+  </button>
+@else
+  @component('ui::with-field', fieldProps)
+    <div class="{{ parts.container() }}" data-ui-input data-ui-group-target>
+      @if(iconLeading)
+        <span class="{{ parts.iconLeading() }}">
+          @svg($ui.iconName(iconLeading), {
+            class: iconVariant === 'outline' ? 'size-5' : 'size-4',
+          })
+        </span>
+      @end
+
+      <input
+        {{
+          $props
+            .except(componentProps)
+            .merge({
+              type,
+              class:
+                type === 'file'
+                  ? $props.get('class')
+                  : parts.input({ class: $props.get('class') }),
+            })
+            .mergeIf(name, { name })
+            .mergeIf(invalid, { 'aria-invalid': 'true', 'data-invalid': true })
+            .toAttrs()
+        }}
+        data-ui-control
+      />
+      @if(type !== 'file' && (iconTrailing || kbd))
+        <span class="{{ parts.trailing() }}">
+          @if(kbd)
+            <span class="{{ parts.kbd() }}">{{ kbd }}</span>
+          @end
+          @if(iconTrailing)
+            @svg($ui.iconName(iconTrailing), {
+              class: iconVariant === 'outline' ? 'size-5' : 'size-4',
+            })
+          @end
+        </span>
+      @end
+    </div>
+  @end
+@end

@@ -1,0 +1,27 @@
+@let(label = $props.get('ariaLabel') || 'Toggle sidebar')
+@let(styles = $ui.variants({
+  slots: {
+    base: 'shrink-0 rounded-lg p-2 text-ui-muted-fg transition hover:bg-ui-muted hover:text-ui-fg',
+    icon: 'size-5',
+  },
+}))
+@let(parts = styles())
+
+<button
+  type="button"
+  aria-label="{{ label }}"
+  x-data
+  x-on:click="$dispatch('ui-sidebar-toggle')"
+  data-ui-component
+  data-ui-sidebar-toggle
+  {{
+    $props
+      .except(['ariaLabel', 'class'])
+      .merge({
+        class: parts.base({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  @svg('ph:sidebar-duotone', { class: parts.icon() })
+</button>

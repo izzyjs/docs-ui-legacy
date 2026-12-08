@@ -1,0 +1,17 @@
+@let(styles = $ui.variants({
+  base: 'flex items-center px-3 text-sm text-ui-fg bg-ui-bg-muted border border-ui-border rounded-ui-lg select-none whitespace-nowrap',
+}))
+
+<span
+  data-ui-input-prefix
+  {{
+    $props
+      .except(['class'])
+      .merge({
+        class: styles({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</span>

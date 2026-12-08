@@ -1,0 +1,33 @@
+{{-- packages/ui/registry/heading.edge --}}
+@let(level = $props.get('level') || null)
+@let(requestedSize = $props.get('size') || 'base')
+@let(size = ['xl', 'lg'].includes(requestedSize) ? requestedSize : 'base')
+@let(accent = $ui.bool($props.get('accent')))
+@let(tagName = level && [1, 2, 3, 4].includes(Number(level)) ? `h${level}` : 'div')
+
+@let(styles = $ui.variants({
+  base: 'font-medium',
+  variants: {
+    size: {
+      base: 'text-sm [&:has(+[data-ui-subheading])]:mb-2 [[data-ui-subheading]+&]:mt-2',
+      lg: 'text-base [&:has(+[data-ui-subheading])]:mb-2 [[data-ui-subheading]+&]:mt-2',
+      xl: 'text-2xl [&:has(+[data-ui-subheading])]:mb-2 [[data-ui-subheading]+&]:mt-2',
+    },
+    accent: {
+      true: 'text-ui-accent-fg',
+      false: 'text-ui-fg',
+    },
+  },
+  defaultVariants: { size: 'base', accent: false },
+}))
+
+<{{ tagName }}
+  data-ui-heading
+  {{
+    $props.except(['level', 'size', 'accent', 'class']).merge({
+      class: styles({ size, accent, class: $props.get('class') }),
+    }).toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</{{ tagName }}>

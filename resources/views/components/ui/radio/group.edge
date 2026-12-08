@@ -1,0 +1,62 @@
+@let(variant = $props.get('variant') || 'default')
+@let(size = $props.get('size') || 'base')
+@let(allProps = $ui.props.all())
+@let(wireModelEntry = Object.entries(allProps).find(([key]) => key.startsWith('wire:model')))
+@let(name = $props.get('name') ?? (wireModelEntry ? wireModelEntry[1] : null))
+@let(showName = $props.get('name') !== undefined)
+@let(componentProps = [
+  'variant',
+  'size',
+  'name',
+  'label',
+  'badge',
+  'description',
+  'descriptionTrailing',
+  'class',
+])
+@let(fieldProps = {
+  name,
+  label: $props.get('label') || null,
+  badge: $props.get('badge') || null,
+  description: $props.get('description') || null,
+  descriptionTrailing: $props.get('descriptionTrailing') || null,
+  ...$ui.scopedProps('field', componentProps),
+  ...$ui.scopedProps('label', componentProps),
+  ...$ui.scopedProps('description', componentProps),
+  ...$ui.scopedProps('error', componentProps),
+})
+@let(styles = $ui.variants({
+  base: '*:data-ui-field:mb-3 [&>[data-ui-field]:has(>[data-ui-description])]:mb-4 [&>[data-ui-field]:last-child]:mb-0!',
+  variants: {
+    variant: {
+      default: '',
+      buttons: 'flex flex-wrap gap-2',
+      cards: 'flex gap-3',
+      pills: 'flex flex-wrap gap-3',
+      segmented: 'flex rounded-lg bg-ui-bg-muted p-1',
+    },
+    size: {
+      base: '',
+      sm: 'h-8 px-[3px] py-[3px]',
+    },
+  },
+  defaultVariants: { variant: 'default', size: 'base' },
+}))
+@component('ui::with-field', fieldProps)
+  <div
+    data-ui-radio-group
+    {{
+      $props
+        .except(componentProps)
+        .merge({ class: styles({ variant, size, class: $props.get('class') }) })
+        .mergeIf(showName, { name })
+        .mergeIf(variant === 'buttons', { 'data-ui-radio-group-buttons': true })
+        .mergeIf(variant === 'cards', { 'data-ui-radio-group-cards': true })
+        .mergeIf(variant === 'pills', { 'data-ui-radio-group-pills': true })
+        .mergeIf(variant === 'segmented', { 'data-ui-radio-group-segmented': true })
+        .toAttrs()
+    }}
+  >
+    {{{ await $slots.main() }}}
+  </div>
+@end

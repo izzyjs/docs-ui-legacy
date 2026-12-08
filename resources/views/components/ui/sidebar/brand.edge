@@ -1,0 +1,43 @@
+@let(name = $props.get('name') || null)
+@let(href = $props.get('href') || '/')
+@let(logo = $props.get('logo') || null)
+@let(logoDark = $props.get('logoDark') || null)
+@let(alt = $props.get('alt') || '')
+@let(content = await $slots.main())
+@let(styles = $ui.variants({
+  slots: {
+    base: 'flex h-10 min-w-0 items-center px-2 in-data-ui-sidebar-collapsed-desktop:w-10 in-data-ui-sidebar-collapsed-desktop:justify-center in-data-ui-sidebar-collapsed-desktop:px-0',
+    logo: 'flex h-6 min-w-6 shrink-0 items-center justify-center overflow-hidden rounded-sm',
+    image: 'h-6 min-w-6',
+    name: 'min-w-0 truncate text-sm font-medium text-ui-fg in-data-ui-sidebar-collapsed-desktop:hidden',
+  },
+}))
+@let(parts = styles())
+
+<a
+  href="{{ href }}"
+  data-ui-component
+  data-ui-sidebar-brand
+  {{
+    $props
+      .except(['name', 'href', 'logo', 'logoDark', 'alt', 'class'])
+      .merge({
+        class: parts.base({ class: name ? 'gap-2' : '', class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  <span class="{{ parts.logo() }}">
+    @if(logoDark)
+      <img src="{{ logo }}" alt="{{ alt }}" class="{{ parts.image() }} dark:hidden" />
+      <img src="{{ logoDark }}" alt="{{ alt }}" class="{{ parts.image() }} hidden dark:block" />
+    @elseif(logo)
+      <img src="{{ logo }}" alt="{{ alt }}" class="{{ parts.image() }}" />
+    @else
+      {{{ content }}}
+    @end
+  </span>
+  @if(name)
+    <span class="{{ parts.name() }}">{{ name }}</span>
+  @end
+</a>

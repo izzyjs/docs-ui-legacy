@@ -1,0 +1,79 @@
+@let(length = Number($props.get('length') || 0))
+@let(mode = $props.get('mode') || 'numeric')
+@let(isPrivate = $ui.bool($props.get('private')))
+@let(slotContent = await $slots.main())
+@let(allProps = $ui.props.all())
+@let(wireModelEntry = Object.entries(allProps).find(([key]) => key.startsWith('wire:model')))
+@let(name = $props.get('name') ?? (wireModelEntry ? wireModelEntry[1] : null))
+@let(componentProps = [
+  'length',
+  'mode',
+  'private',
+  'name',
+  'label',
+  'badge',
+  'description',
+  'descriptionTrailing',
+  'labelBadge',
+  'labelAside',
+  'labelTrailing',
+  'labelSrOnly',
+  'error',
+  'errorMessage',
+  'errorIcon',
+  'fieldVariant',
+  'fieldClass',
+  'labelClass',
+  'descriptionClass',
+  'descriptionSrOnly',
+  'errorClass',
+  'class',
+])
+@let(fieldProps = {
+  name,
+  label: $props.get('label') || null,
+  badge: $props.get('badge') || null,
+  description: $props.get('description') || null,
+  descriptionTrailing: $props.get('descriptionTrailing') || null,
+  labelBadge: $props.get('labelBadge') || null,
+  labelAside: $props.get('labelAside') || null,
+  labelTrailing: $props.get('labelTrailing') || null,
+  labelSrOnly: $props.get('labelSrOnly') || null,
+  errorMessage: $props.get('errorMessage') || $props.get('error') || null,
+  errorIcon: $props.get('errorIcon') || null,
+  ...$ui.scopedProps('field', componentProps),
+  ...$ui.scopedProps('label', componentProps),
+  ...$ui.scopedProps('description', componentProps),
+  ...$ui.scopedProps('error', componentProps),
+})
+@let(styles = $ui.variants({
+  slots: {
+    container: 'flex items-center gap-2 isolate w-fit [&_[data-ui-otp-group]]:w-auto',
+  },
+}))
+@let(parts = styles())
+@component('ui::with-field', fieldProps)
+  <ui-otp
+    data-ui-otp
+    {{
+      $props
+        .except(componentProps)
+        .merge({
+          class: parts.container({ class: $props.get('class') }),
+          role: 'group',
+          'data-ui-otp-aria-label': 'Character {current} of {total}',
+          'data-ui-control': true,
+        })
+        .toAttrs()
+    }}
+  >
+    @if(!slotContent?.trim() && length > 0)
+      @each(i in Array.from({ length }))
+        @component('ui::otp/input', { mode, private: isPrivate })
+        @end
+      @end
+    @else
+      {{{ slotContent }}}
+    @end
+  </ui-otp>
+@end

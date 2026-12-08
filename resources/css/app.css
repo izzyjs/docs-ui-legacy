@@ -1,0 +1,322 @@
+@import 'tailwindcss';
+@import './ui.css';
+
+@theme {
+  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--ui-bg);
+    color: var(--ui-fg);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--ui-primary) 22%, transparent);
+    color: var(--ui-fg);
+  }
+
+  /* The registry's focus rings are ring-based; give anything else a matching one. */
+  :focus-visible {
+    outline: 2px solid var(--ui-ring);
+    outline-offset: 2px;
+    border-radius: var(--ui-radius-sm);
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+    font-feature-settings: 'zero';
+  }
+}
+
+@layer components {
+  /* ----------------------------------------------------------------------
+   | Scroll areas — sidebar and TOC rails
+   * -------------------------------------------------------------------- */
+
+  .rail-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+    scrollbar-gutter: stable;
+  }
+
+  .rail-scroll:hover,
+  .rail-scroll:focus-within {
+    scrollbar-color: var(--ui-border) transparent;
+  }
+
+  .rail-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .rail-scroll::-webkit-scrollbar-thumb {
+    background-color: transparent;
+    border-radius: 999px;
+  }
+
+  .rail-scroll:hover::-webkit-scrollbar-thumb,
+  .rail-scroll:focus-within::-webkit-scrollbar-thumb {
+    background-color: var(--ui-border);
+  }
+
+  /* ----------------------------------------------------------------------
+   | Shiki code blocks
+   |
+   | Rendered with `defaultColor: false`, so every token carries both
+   | `--shiki-light` and `--shiki-dark` and the theme swap is pure CSS.
+   * -------------------------------------------------------------------- */
+
+  .shiki,
+  .shiki span {
+    color: var(--shiki-light);
+  }
+
+  .dark .shiki,
+  .dark .shiki span {
+    color: var(--shiki-dark);
+  }
+
+  /*
+    The theme's own canvas is dropped: the block already sits on a bordered
+    surface, and painting Shiki's background inside it stacked a second,
+    lighter rectangle within the first.
+  */
+  .shiki,
+  .dark .shiki {
+    background-color: transparent;
+  }
+
+  .shiki {
+    overflow-x: auto;
+    padding: 1rem 1.125rem;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    tab-size: 2;
+    scrollbar-width: none;
+  }
+
+  /*
+    No scrollbar on a code block. An overflowing snippet is only a little wider
+    than the column, so the thumb ends up nearly as long as the track and reads
+    as a second rectangle banded across the bottom of the first. The block still
+    scrolls; the gutter it would reserve is what had to go.
+  */
+  .shiki::-webkit-scrollbar {
+    display: none;
+  }
+
+  .shiki code {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .shiki .line {
+    display: inline-block;
+    width: 100%;
+  }
+
+  /* ----------------------------------------------------------------------
+   | Documentation prose
+   |
+   | Scoped rather than a plugin: the registry already owns headings, text
+   | and links, so this only styles markup the catalog emits.
+   * -------------------------------------------------------------------- */
+
+  .docs-prose {
+    color: var(--ui-fg-muted);
+    font-size: 0.9375rem;
+    line-height: 1.75;
+  }
+
+  .docs-prose > * + * {
+    margin-top: 1.25em;
+  }
+
+  .docs-prose :is(h2, h3, h4) {
+    color: var(--ui-fg);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    scroll-margin-top: 6rem;
+  }
+
+  .docs-prose h2 {
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  .docs-prose h3 {
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  .docs-prose h4 {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .docs-prose > * + :is(h2, h3, h4) {
+    margin-top: 2.5em;
+  }
+
+  .docs-prose :is(h2, h3, h4) + * {
+    margin-top: 0.75em;
+  }
+
+  .docs-prose p {
+    max-width: 72ch;
+  }
+
+  .docs-prose strong {
+    color: var(--ui-fg);
+    font-weight: 600;
+  }
+
+  .docs-prose a {
+    color: var(--ui-primary);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--ui-primary) 35%, transparent);
+    text-underline-offset: 3px;
+    transition: text-decoration-color var(--ui-duration) var(--ui-ease);
+  }
+
+  .docs-prose a:hover {
+    text-decoration-color: var(--ui-primary);
+  }
+
+  .docs-prose :not(pre) > code {
+    background-color: var(--ui-bg-muted);
+    border: 1px solid var(--ui-border-subtle);
+    border-radius: var(--ui-radius-sm);
+    padding: 0.125em 0.375em;
+    font-size: 0.875em;
+    color: var(--ui-fg);
+    white-space: nowrap;
+  }
+
+  .docs-prose ul,
+  .docs-prose ol {
+    padding-inline-start: 1.25rem;
+    max-width: 72ch;
+  }
+
+  .docs-prose ul {
+    list-style: disc;
+  }
+
+  .docs-prose ol {
+    list-style: decimal;
+  }
+
+  .docs-prose li::marker {
+    color: var(--ui-fg-subtle);
+  }
+
+  .docs-prose li + li {
+    margin-top: 0.5em;
+  }
+
+  /* ----------------------------------------------------------------------
+   | Markdown tables
+   |
+   | The box is `components/markdown/table.edge`; these are the internals.
+   | Cells size to their content and the box scrolls, so a wide table keeps
+   | its columns legible instead of crushing them to fit the column.
+   * -------------------------------------------------------------------- */
+
+  .docs-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .docs-prose thead th {
+    background-color: var(--ui-bg-subtle);
+    color: var(--ui-fg);
+    font-weight: 600;
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  .docs-prose :is(th, td) {
+    padding: 0.625rem 0.875rem;
+    vertical-align: top;
+    border-bottom: 1px solid var(--ui-border-subtle);
+  }
+
+  .docs-prose tbody tr:last-child :is(th, td) {
+    border-bottom: 0;
+  }
+
+  .docs-prose td:first-child {
+    white-space: nowrap;
+  }
+
+  .docs-table-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ui-border) transparent;
+  }
+
+  /* ----------------------------------------------------------------------
+   | Section anchors
+   * -------------------------------------------------------------------- */
+
+  .anchor-heading .anchor-link,
+  .docs-prose :is(h2, h3) .anchor-link {
+    opacity: 0;
+    transition: opacity var(--ui-duration) var(--ui-ease);
+  }
+
+  .anchor-heading:hover .anchor-link,
+  .docs-prose :is(h2, h3):hover .anchor-link,
+  .anchor-link:focus-visible {
+    opacity: 1;
+  }
+
+  /*
+    In prose the anchor is a "#" appended to the heading text. It is laid out
+    in the margin so revealing it on hover does not shift the heading.
+  */
+  .docs-prose :is(h2, h3) {
+    position: relative;
+  }
+
+  .docs-prose :is(h2, h3) .anchor-link {
+    position: absolute;
+    inset-inline-start: -1.25rem;
+    /*
+      The box spans the whole offset so that it meets the heading text. Sized to
+      the glyph instead, it would leave a gap the pointer crosses on its way in,
+      and the icon flickers out mid-travel.
+    */
+    width: 1.25rem;
+    color: var(--ui-fg-subtle);
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  .docs-prose :is(h2, h3) .anchor-link:hover {
+    color: var(--ui-primary);
+  }
+}

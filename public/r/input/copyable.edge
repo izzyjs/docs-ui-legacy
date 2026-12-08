@@ -1,0 +1,22 @@
+@let(value = $props.get('value') || null)
+@let(styles = $ui.variants({
+  base: 'inline-flex items-center justify-center text-ui-fg-subtle hover:text-ui-fg focus:outline-none transition-colors cursor-pointer',
+}))
+
+<ui-input-copyable
+  data-ui-input-copyable
+  {{
+    $props
+      .except(['value', 'class'])
+      .merge({ class: styles({ class: $props.get('class') }) })
+      .mergeIf(value, { 'data-value': value })
+      .toAttrs()
+  }}
+>
+  <span data-copy-icon>
+    @svg($ui.iconName('ph:clipboard'), { class: 'size-4', 'aria-hidden': 'true' })
+  </span>
+  <span data-copied-icon class="hidden">
+    @svg($ui.iconName('ph:check'), { class: 'size-4', 'aria-hidden': 'true' })
+  </span>
+</ui-input-copyable>

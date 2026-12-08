@@ -1,0 +1,20 @@
+@let(label = $props.get('label') || 'Collapse sidebar')
+@let(styles = $ui.variants({
+  base: 'shrink-0 rounded-ui-lg p-2 text-ui-fg-muted hover:bg-ui-bg-muted hover:text-ui-fg transition-colors cursor-pointer',
+}))
+
+<ui::tooltip content="{{ label }}">
+  <button
+    type="button"
+    aria-label="{{ label }}"
+    data-ui-sidebar-collapse
+    {{
+      $props
+        .except(['label', 'class'])
+        .merge({ class: styles({ class: $props.get('class') }) })
+        .toAttrs()
+    }}
+  >
+    @svg($ui.iconName('ph:sidebar'), { class: 'size-5' })
+  </button>
+</ui::tooltip>

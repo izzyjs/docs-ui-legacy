@@ -1,0 +1,37 @@
+@let(align = $props.get('align') || 'start')
+@let(variant = $props.get('variant') || 'default')
+@let(sticky = $ui.bool($props.get('sticky')))
+@let(styles = $ui.variants({
+  base: 'py-3 px-3 first:ps-0 last:pe-0 text-sm not-in-[tr:first-child]:border-t border-ui-border',
+  variants: {
+    align: {
+      start: '',
+      center: 'text-center [&>*]:mx-auto',
+      end: 'text-end [&>*]:ms-auto',
+      right: 'text-end [&>*]:ms-auto',
+    },
+    variant: {
+      default: 'text-ui-fg-muted',
+      strong: 'font-medium text-ui-fg',
+    },
+    sticky: {
+      true: 'z-10 first:sticky first:left-0 last:sticky last:right-0 first:after:w-8 first:after:absolute first:after:inset-y-0 first:after:right-0 first:after:translate-x-full first:after:pointer-events-none last:after:w-8 last:after:absolute last:after:inset-y-0 last:after:left-0 last:after:-translate-x-full last:after:pointer-events-none in-data-scrolled-right:first:after:inset-shadow-[8px_0px_8px_-8px_rgba(0,0,0,0.05)] in-data-scrolled-left:last:after:inset-shadow-[-8px_0px_8px_-8px_rgba(0,0,0,0.05)]',
+      false: '',
+    },
+  },
+  defaultVariants: { align: 'start', variant: 'default', sticky: false },
+}))
+
+<td
+  data-ui-cell
+  {{
+    $props
+      .except(['align', 'variant', 'sticky', 'class'])
+      .merge({
+        class: styles({ align, variant, sticky, class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  {{{ await $slots.main() }}}
+</td>

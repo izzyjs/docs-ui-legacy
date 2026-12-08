@@ -1,0 +1,28 @@
+@layouts.default({ title: 'Sign in' })
+  <div class="mx-auto flex min-h-[60vh] max-w-sm flex-col justify-center gap-6">
+    <div class="space-y-2 text-center">
+      <ui::heading level="1" size="lg" class="text-2xl">Sign in to Izzy UI</ui::heading>
+      <ui::text size="sm">Use your GitHub account to reach your Pro licence.</ui::text>
+    </div>
+
+    {{--
+      `danger` is a variant, not a colour. Passed as `color` it falls through
+      to the neutral surface and the error renders with no error signal.
+    --}}
+    @if(flashMessages.has('error'))
+      <ui::callout variant="danger" icon="ph:warning-circle">
+        {{ flashMessages.get('error') }}
+      </ui::callout>
+    @end
+
+    <ui::button
+      href="{{ route('auth.github.redirect') }}"
+      icon="ph:github-logo"
+      variant="primary"
+      size="base"
+      class="w-full"
+    >
+      Continue with GitHub
+    </ui::button>
+  </div>
+@end

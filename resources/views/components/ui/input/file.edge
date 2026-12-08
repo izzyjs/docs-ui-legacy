@@ -1,0 +1,88 @@
+@let(placeholder = $props.get('placeholder') || 'Choose file...')
+@let(multiple = $ui.bool($props.get('multiple')))
+@let(disabled = $ui.bool($props.get('disabled')))
+@let(allProps = $ui.props.all())
+@let(wireModelEntry = Object.entries(allProps).find(([key]) => key.startsWith('wire:model')))
+@let(name = $props.get('name') ?? (wireModelEntry ? wireModelEntry[1] : null))
+@let(componentProps = [
+  'placeholder',
+  'multiple',
+  'disabled',
+  'label',
+  'badge',
+  'description',
+  'descriptionTrailing',
+  'labelBadge',
+  'labelAside',
+  'labelTrailing',
+  'labelSrOnly',
+  'fieldVariant',
+  'fieldClass',
+  'labelClass',
+  'descriptionClass',
+  'descriptionSrOnly',
+  'errorMessage',
+  'error',
+  'errorIcon',
+  'errorClass',
+  'class',
+])
+@let(fieldProps = {
+  name,
+  label: $props.get('label') || null,
+  badge: $props.get('badge') || null,
+  description: $props.get('description') || null,
+  descriptionTrailing: $props.get('descriptionTrailing') || null,
+  labelBadge: $props.get('labelBadge') || null,
+  labelAside: $props.get('labelAside') || null,
+  labelTrailing: $props.get('labelTrailing') || null,
+  labelSrOnly: $props.get('labelSrOnly') || null,
+  errorMessage: $props.get('errorMessage') || $props.get('error') || null,
+  errorIcon: $props.get('errorIcon') || null,
+  ...$ui.scopedProps('field', componentProps),
+  ...$ui.scopedProps('label', componentProps),
+  ...$ui.scopedProps('description', componentProps),
+  ...$ui.scopedProps('error', componentProps),
+})
+@let(styles = $ui.variants({
+  slots: {
+    container:
+      'relative flex items-center w-full rounded-ui-lg border border-ui-border bg-ui-bg px-3 py-2 text-sm text-ui-fg shadow-xs focus-within:ring-2 focus-within:ring-ui-ring focus-within:ring-offset-2 focus-within:ring-offset-ui-bg data-[disabled]:opacity-50 data-[disabled]:pointer-events-none',
+    button:
+      'inline-flex items-center gap-x-2 rounded-ui-sm bg-ui-bg-muted px-2.5 py-1 text-xs font-medium text-ui-fg hover:bg-ui-bg-subtle transition-colors select-none me-3 cursor-pointer',
+    label: 'text-ui-fg-muted truncate flex-1',
+    input: 'sr-only',
+  },
+}))
+@let(parts = styles())
+@component('ui::with-field', fieldProps)
+  <ui-input-file
+    data-ui-input-file
+    {{
+      $props
+        .except(componentProps)
+        .merge({ class: parts.container({ class: $props.get('class') }) })
+        .mergeIf(disabled, { 'data-disabled': true })
+        .toAttrs()
+    }}
+  >
+    <label class="{{ parts.button() }}">
+      @svg($ui.iconName('ph:upload-simple'), { class: 'size-4' })
+      <span>Choose</span>
+      <input
+        type="file"
+        class="{{ parts.input() }}"
+        data-ui-control
+        {{
+          $props
+            .only(['accept', 'id'])
+            .mergeIf(name, { name })
+            .mergeIf(multiple, { multiple })
+            .mergeIf(disabled, { disabled })
+            .toAttrs()
+        }}
+      />
+    </label>
+    <span class="{{ parts.label() }}" data-file-label>{{ placeholder }}</span>
+  </ui-input-file>
+@end

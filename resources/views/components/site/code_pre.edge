@@ -1,0 +1,12 @@
+{{--
+  A bare <pre> for `site.code`.
+
+  The markdown pipeline renders fenced code through `components/markdown/pre`,
+  which is a whole code block — border, surface, copy control. `site.code`
+  already owns all of that, so rendering a snippet through the default put one
+  code block inside another. This is the same <pre> with nothing around it.
+--}}
+
+<pre{{{ $markdown.utils.stringifyAttributes(node.properties) }}}>
+@markdownSlot()
+</pre>

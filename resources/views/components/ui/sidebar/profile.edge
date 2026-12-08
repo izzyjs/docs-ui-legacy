@@ -1,0 +1,65 @@
+@let(name = $props.get('name') || null)
+@let(avatar = $props.get('avatar') || null)
+@let(initials = $props.get('initials') || null)
+@let(circle = $ui.bool($props.get('circle')))
+@let(chevron = $props.get('chevron') === undefined ? true : $ui.bool($props.get('chevron')))
+@let(iconTrailing = $props.get('iconTrailing') || (chevron ? 'ph:caret-down' : null))
+@let(iconVariant = $props.get('iconVariant') || 'micro')
+@let(avatarSlot = $slots.avatar ? await $slots.avatar() : null)
+@let(styles = $ui.variants({
+  slots: {
+    base: 'group flex items-center rounded-lg p-1 text-start transition hover:bg-ui-muted has-data-[circle=true]:rounded-full',
+    avatar: 'shrink-0',
+    name: 'mx-2 flex-1 truncate text-sm font-medium text-ui-muted-fg group-hover:text-ui-fg in-data-ui-sidebar-collapsed-desktop:hidden',
+    trailing:
+      'ms-auto flex size-8 shrink-0 items-center justify-center in-data-ui-sidebar-collapsed-desktop:hidden',
+    icon: 'text-ui-muted-fg group-hover:text-ui-fg',
+  },
+  variants: {
+    circle: { true: { base: 'rounded-full' }, false: { base: '' } },
+    iconVariant: { outline: { icon: 'size-4' }, micro: { icon: '' } },
+  },
+  defaultVariants: { circle: false, iconVariant: 'micro' },
+}))
+@let(parts = styles({ circle, iconVariant }))
+
+<button
+  type="button"
+  data-ui-component
+  data-ui-sidebar-profile
+  {{
+    $props
+      .except([
+        'name',
+        'avatar',
+        'initials',
+        'circle',
+        'chevron',
+        'iconTrailing',
+        'iconVariant',
+        'class',
+      ])
+      .mergeIf(circle, { 'data-circle': 'true' })
+      .merge({
+        class: parts.base({ class: $props.get('class') }),
+      })
+      .toAttrs()
+  }}
+>
+  <span class="{{ parts.avatar() }}">
+    @if(avatarSlot)
+      {{{ avatarSlot }}}
+    @else
+      @component('ui::avatar', { src: avatar, initials, name, size: 'sm', circle })
+      @end
+    @end
+  </span>
+  @if(name)
+    <span class="{{ parts.name() }}">{{ name }}</span>
+  @end
+  @if(iconTrailing)
+    <span class="{{ parts.trailing() }}">
+      @svg($ui.iconName(iconTrailing), { class: parts.icon(), variant: iconVariant })
+    </span>
+  @end
+</button>

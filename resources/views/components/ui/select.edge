@@ -1,0 +1,97 @@
+@let(variant = $props.get('variant') || 'default')
+@let(placeholder = $props.get('placeholder') || null)
+@let(size = $props.get('size') || 'base')
+@let(allProps = $ui.props.all())
+@let(wireModelEntry = Object.entries(allProps).find(([key]) => key.startsWith('wire:model')))
+@let(name = $props.get('name') ?? (wireModelEntry ? wireModelEntry[1] : null))
+@let(invalid =
+  $ui.bool($props.get('invalid')) ||
+  !!$props.get('error') ||
+  (name && typeof $ui.hasError === 'function' && $ui.hasError(name)))
+@let(componentProps = [
+  'variant',
+  'name',
+  'placeholder',
+  'invalid',
+  'size',
+  'label',
+  'badge',
+  'description',
+  'descriptionTrailing',
+  'labelBadge',
+  'labelAside',
+  'labelTrailing',
+  'labelSrOnly',
+  'fieldVariant',
+  'fieldClass',
+  'labelClass',
+  'descriptionClass',
+  'descriptionSrOnly',
+  'error',
+  'errorMessage',
+  'errorIcon',
+  'errorClass',
+  'class',
+])
+@let(fieldProps = {
+  name,
+  label: $props.get('label') || null,
+  badge: $props.get('badge') || null,
+  description: $props.get('description') || null,
+  descriptionTrailing: $props.get('descriptionTrailing') || null,
+  labelBadge: $props.get('labelBadge') || null,
+  labelAside: $props.get('labelAside') || null,
+  labelTrailing: $props.get('labelTrailing') || null,
+  labelSrOnly: $props.get('labelSrOnly') || null,
+  errorMessage: $props.get('errorMessage') || $props.get('error') || null,
+  errorIcon: $props.get('errorIcon') || null,
+  ...$ui.scopedProps('field', componentProps),
+  ...$ui.scopedProps('label', componentProps),
+  ...$ui.scopedProps('description', componentProps),
+  ...$ui.scopedProps('error', componentProps),
+})
+@let(selectPropExclusions = [
+  ...componentProps,
+  'errorName',
+  'errorBag',
+  'errorNested',
+  'errorDeep',
+])
+@let(styles = $ui.variants({
+  base: 'appearance-none [:where(&)]:w-full ps-3 pe-10 block shadow-xs border disabled:shadow-none focus:outline-none focus:ring-2 focus:ring-ui-ring focus:ring-offset-2 focus:ring-offset-ui-bg dark:[&_option]:bg-zinc-700 dark:[&_option]:text-white',
+  variants: {
+    variant: { default: '' },
+    size: {
+      base: 'h-10 py-2 text-base sm:text-sm leading-[1.375rem] rounded-ui-lg',
+      sm: 'h-8 py-1.5 text-sm leading-[1.125rem] rounded-ui-sm',
+      xs: 'h-6 text-xs leading-[1.125rem] rounded-ui-sm',
+    },
+    invalid: {
+      true: 'bg-ui-bg text-ui-fg border-ui-destructive',
+      false:
+        'bg-ui-bg text-ui-fg disabled:bg-ui-bg-muted disabled:text-ui-fg-muted has-[option.placeholder:checked]:text-ui-fg-muted border-ui-border',
+    },
+  },
+  defaultVariants: { variant: 'default', size: 'base', invalid: false },
+}))
+@component('ui::with-field', fieldProps)
+  <select
+    data-ui-control
+    data-ui-select-native
+    data-ui-group-target
+    {{
+      $props
+        .except(selectPropExclusions)
+        .merge({ class: styles({ variant, size, invalid, class: $props.get('class') }) })
+        .mergeIf(invalid, { 'aria-invalid': 'true', 'data-invalid': true })
+        .mergeIf(name, { name })
+        .mergeIf(Number.isFinite(Number($props.get('size'))), { size: $props.get('size') })
+        .toAttrs()
+    }}
+  >
+    @if(placeholder)
+      <option value="" disabled selected class="placeholder">{{ placeholder }}</option>
+    @end
+    {{{ await $slots.main() }}}
+  </select>
+@end
